@@ -9,14 +9,12 @@ tools (Claude, Codex, Gemini) under my direction; each report states what was AI
 
 ## Start here
 
-| | What | Where |
-|---|---|---|
-| 1 | One-page proposal and open questions | [study/MEETING_BRIEF.md](study/MEETING_BRIEF.md) |
-| 2 | Status update of 6 December (pilot with 36 items, 3 models) | [PDF](study/status/Status_Update_2026-12-06.pdf) |
-| 3 | Senior SWE-Bench-style pilot: design, checks and evidence | [study/senior_pilot/STUDY.md](study/senior_pilot/STUDY.md) |
-| 4 | The 7 ms example explained (wrong method, right number) | [study/senior_pilot/README.md](study/senior_pilot/README.md); interactive version: download [lesson.html](study/senior_pilot/lesson.html) and open it in a browser |
-| 5 | First prototype report (30 November) | [proto/REPORT.md](proto/REPORT.md) |
-| 6 | Literature review and first verification framework | [docs/NC_Proof_Verification_Findings.pdf](docs/NC_Proof_Verification_Findings.pdf) |
+In the order the work happened:
+
+- **November — literature review and a first verification framework:** [PDF](docs/NC_Proof_Verification_Findings.pdf)
+- **30 November — first prototype** (36 tasks, three GPT models, value, step and Lean checks): [proto/REPORT.md](proto/REPORT.md)
+- **6 December — status update:** [PDF](study/status/Status_Update_2026-12-06.pdf)
+- **13 December — Senior SWE-Bench-style pilot:** design, checks and evidence in [study/senior_pilot/STUDY.md](study/senior_pilot/STUDY.md); the 7 ms example (wrong method, right number) in [study/senior_pilot/README.md](study/senior_pilot/README.md)
 
 ## What is where
 
