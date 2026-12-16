@@ -1,6 +1,6 @@
 # Can an AI get the right delay for the wrong reason?
 
-**A teaching pilot for the network calculus thesis · 13 December 2026**
+**A small pilot for the network calculus thesis · 13 December 2026**
 
 Start with [the interactive example](lesson.html). Change the second server's latency. Predict which calculation will change before you move the slider.
 
@@ -48,7 +48,7 @@ A permitted input sends a single 20 kbit burst just after zero. The first server
 |---|---|---|
 | Initial research | [Findings](../../docs/findings.html) | Why running a formula only tests that calculation. The mathematical statement and the reasoning need their own checks. |
 | First Lean work | [Warm-ups](../../NCProofs/Basic.lean), [definitions](../../NCProofs/NC/Core.lean), [statements](../../NCProofs/NC/Statements.lean) | A proposition states a claim. A proof establishes it from specified assumptions. The checker cannot decide whether we translated the intended claim faithfully. |
-| Early pilot | [Seven problems](../../pilot/RESULTS.md) | The first tasks were easy for the tested models. The definition of service and the zero-flow case mattered. This folder is local. |
+| Early pilot | Seven problems (local folder `pilot/`) | The first tasks were easy for the tested models. The definition of service and the zero-flow case mattered. This folder is local. |
 | Larger prototype | [Report](../../proto/REPORT.md), [scorer](../../proto/check/score.py) | 36 items, three configurations with three samples each, plus 88 extra responses to test changes in context. The saved 412 scores can be reproduced. |
 | Proof standard | [Draft rubric](../phase0/RUBRIC.md), [decisions](../phase0/GATE.md) | Eight decisions remain open. Three AI raters agreed on 7 of 10 worked examples. Human judgement is still needed. |
 | This pilot | [Study design and evidence](STUDY.md) | We test whether the grader can distinguish submissions even when the final answer is held fixed. |
@@ -72,7 +72,7 @@ The old four levels have different jobs. **L1** compares the reported value with
 
 A deliberate difference is that the math assumptions stay explicit. Hiding a needed hypothesis can change whether a proposition is true. The pilot uses a restricted formula language to get exact checks. It is an experiment in grading, with six development tasks and no hidden holdout.
 
-## 4. Run and explain it yourself
+## 4. Run it
 
 From the Lean project root, run these offline commands with Python 3.12. The Python pilot needs only the standard library.
 
@@ -109,10 +109,8 @@ Expected verdict is PASS. The pilot sits outside the default library build, so t
 
 This is stronger than trying three nearby points. For a sufficient upper bound, each coefficient of the difference from the required expression must be nonnegative because the parameters can grow independently. The [tests](test_pilot.py) include a wrong method that passes the displayed point and all three perturbations.
 
-For independent practice, explain why doubling the burst gives 11 ms by the service formula and 13 ms by the faulty formula. Then explain why 13 ms can still be safe while the claimed equality is false. If you can do both, you can explain the main research question to Dr. Debnath.
-
 ## Reading and attribution
 
 - Le Boudec and Thiran, [Network Calculus](https://leboudec.github.io/netcal/latex/netCalBook.pdf), Definition 1.1.1, Theorems 1.4.2–1.4.4 and 1.4.6, and §1.4.3, especially printed pages 28–29. The local [source index](../sources/CITATIONS.md) records the edition and page offset.
 - Henry Kiss Ehrenberg, [How Senior SWE-Bench works](https://senior-swe-bench.snorkel.ai/blog/2026-06-16-how-it-works) and [the July 30 update](https://senior-swe-bench.snorkel.ai/blog/2026-07-30-refresh). The update describes repeated trials and a judge panel.
-- This is an AI-assisted development artifact. Codex implemented and tested the pilot. Claude Opus 5.5 proposed the coincidence example and participated in separate solver and transcription trials. The earlier [Neon rubric critique](../phase0/review_neon.md) informed the model conventions. On 13 December Gemini 4 Neon and GPT-6.3 Astra reviewed the pilot independently ([Neon](review_neon_2026-12-13.md), [Astra](review_astra_2026-12-13.md)); Claude Opus 5.5 reproduced and fixed the checker defects they found. No human expert approval is implied.
+- This is an AI-assisted development artifact. Codex implemented and tested the pilot. Claude Opus 5.5 proposed the coincidence example and participated in separate solver and transcription trials. The earlier [Neon rubric critique](../phase0/review_neon.md) informed the model conventions. On 13 December Gemini 4 Neon and GPT-6.3 Astra reviewed the pilot independently (reviews available on request); Claude Opus 5.5 reproduced and fixed the checker defects they found. No human expert approval is implied.

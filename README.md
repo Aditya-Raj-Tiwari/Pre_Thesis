@@ -1,53 +1,42 @@
-# Pre-thesis: verifying LLM-generated network calculus proofs
+# Right delay, wrong proof? Verifying LLM-generated network calculus proofs
 
-## System Overview
+Preparation work for my bachelor thesis. LLMs can give the correct worst-case
+delay in network calculus (NC) while the derivation behind it is missing or wrong.
+This repository builds and tests ways to check the **derivation**, not only the final value.
 
-Preparation work for my bachelor thesis on checking network calculus (NC)
-proofs written by LLMs:
+Nothing here is a final thesis result. Much of the code and text was produced with AI
+tools (Claude, Codex, Gemini) under my direction; each report states what was AI-built.
 
-- `docs/NC_Proof_Verification_Findings.pdf`: findings, related work and the
-  proposed verification framework (source: `docs/findings.html`).
-- A Lean 4 + Mathlib project (`NCProofs`) defining warm-up bounds, a minimal
-  network calculus specification core, and frozen benchmark statements, paired
-  with a shell proof-checker (`scripts/check.sh`) and negative-case examples
-  (`Examples/`).
-- A Python environment (`nc-proofs-tools`, non-packaged `uv` project) with
-  numeric and symbolic NC tools (`sympy`, `z3-solver`, `panco`) for answer
-  checking (`tools/smoke_test.py`).
+## Start here
 
-## Local Interface & Invariants
+| | What | Where |
+|---|---|---|
+| 1 | One-page proposal and open questions | [study/MEETING_BRIEF.md](study/MEETING_BRIEF.md) |
+| 2 | Status update of 6 December (pilot with 36 items, 3 models) | [PDF](study/status/Status_Update_2026-12-06.pdf) |
+| 3 | Senior SWE-Bench-style pilot: design, checks and evidence | [study/senior_pilot/STUDY.md](study/senior_pilot/STUDY.md) |
+| 4 | The 7 ms example explained (wrong method, right number) | [study/senior_pilot/README.md](study/senior_pilot/README.md); interactive version: download [lesson.html](study/senior_pilot/lesson.html) and open it in a browser |
+| 5 | First prototype report (30 November) | [proto/REPORT.md](proto/REPORT.md) |
+| 6 | Literature review and first verification framework | [docs/NC_Proof_Verification_Findings.pdf](docs/NC_Proof_Verification_Findings.pdf) |
 
-- `[NCProofs.lean:import NCProofs.Basic]`, `[NCProofs.lean:import NCProofs.NC.Core]`, and `[NCProofs.lean:import NCProofs.NC.Statements]`: Root library module re-exporting the warm-up lemmas, core NC definitions, and frozen benchmark statements.
-- `[lakefile.toml:name]`, `[lakefile.toml:defaultTargets]`, and `[lakefile.toml:lean_lib]`: Declares Lake package and default library target `NCProofs` (version `0.1.0`, keywords `["math"]`).
-- `[lakefile.toml:require]` and `[lean-toolchain:leanprover/lean4:v4.36.0]`: Pins Lean to `v4.36.0` and `mathlib` (`leanprover-community`) to matching `rev = "v4.36.0"`.
-- `[lakefile.toml:leanOptions.pp.unicode.fun]`, `[lakefile.toml:leanOptions.relaxedAutoImplicit]`, and `[lakefile.toml:leanOptions.maxSynthPendingDepth]`: Enforces `pp.unicode.fun = true`, `relaxedAutoImplicit = false`, and `maxSynthPendingDepth = 3`.
-- `[pyproject.toml:project]` and `[pyproject.toml:tool.uv.package]`: Declares Python environment `nc-proofs-tools` (`requires-python = ">=3.12,<3.14"`, `package = false`) with dependencies `sympy`, `z3-solver`, and `panco @ git+https://github.com/anne-bou/panco`.
-- Local Side Effects: None.
+## What is where
 
-## Subdirectories & System Boundaries
+| Folder | Contents |
+|---|---|
+| `NCProofs/` | Lean 4 definitions for NC (arrival and service curves, delay) and fixed benchmark statements |
+| `scripts/check.sh`, `Examples/` | Lean proof checker, and proofs it must reject (error, `sorry`, extra axiom) |
+| `proto/` | First prototype: task generator, L1/L2/L3 checkers, model answers, LLM judges, statistics |
+| `study/phase0/` | Draft rubric for a valid NC derivation (v0.2) and its open decisions |
+| `study/senior_pilot/` | Six two-server tasks, an exact step checker with 48 control answers and 12 tests, and a Lean proof of the 7 ms example |
+| `docs/` | Findings report (PDF and HTML source) |
+| `tools/` | Smoke test for the Python NC tools (panco, SymPy, Z3) |
 
-- `NCProofs`: [./NCProofs/README.md](./NCProofs/README.md) - Lean 4 `NCProofs` library containing real-arithmetic warm-up bounds (`Basic.lean`) and the `./NC/` network calculus core and frozen benchmark statements ([./NCProofs/NC/README.md](./NCProofs/NC/README.md)).
-- `Examples`: [./Examples/README.md](./Examples/README.md) - Standalone negative-case Lean files (`Axiom.lean`, `Broken.lean`, `Sorry.lean`) excluded from `defaultTargets` to test proof-checker failure modes.
-- `scripts`: [./scripts/README.md](./scripts/README.md) - Shell proof verifier (`check.sh`) checking Lean compilation, absence of `sorry`, and standard-axiom-only dependencies.
+**Not in this repository:** reference answers, judge keys and the blind-label mapping
+(kept private so they cannot leak into model training data), and the textbook copy
+(Le Boudec & Thiran is cited instead).
 
-## Global Invariants
+## Setup
 
-- `[lakefile.toml:require.rev]` and `[lean-toolchain:leanprover/lean4:v4.36.0]`: Lean toolchain and `mathlib` revisions remain locked to `v4.36.0` across the library.
-- `[lakefile.toml:defaultTargets]`: Only `NCProofs` is built by default; intentionally invalid proof examples in `Examples/` stay outside `[lakefile.toml:lean_lib]` so `lake build` remains clean.
-- `[Core.lean:@[expose] public section]`, `[Statements.lean:@[expose] public section]`, and `[Basic.lean:@[expose] public section]`: Library definitions and statements are publicly exposed under Lean's `module` system so candidate proof files can unfold definitions without modifying frozen statements.
-- `[check.sh:status]`, `[check.sh:out]`, `[check.sh:line]`, and `[check.sh:axioms]`: Verification accepts a proof only when `lake env lean` exits `0`, emits no `sorry` warning, reports axioms for every named theorem, and depends solely on `propext`, `Classical.choice`, and `Quot.sound`.
-
-## Global Side Effects
-
-- `[check.sh:tmpdir]`, `[check.sh:tmp]`, `[check.sh:out]`, and `[check.sh:trap]`: Running `scripts/check.sh` creates a temporary directory (`mktemp -d`), copies the target `.lean` file with `#print axioms` commands appended, executes `lake env lean` in the repository root, writes compiler output and verdict (`PASS`/`FAIL`) to stdout (or usage to stderr), and removes the temporary directory on shell `EXIT`.
-
-## System Verification
-
-- Run: `lake build`
-- Run: `scripts/check.sh NCProofs/Basic.lean NCProofs.delay_ge_latency`
-- Run: `uv run python tools/smoke_test.py`
-
-## What is installed
+### What is installed
 
 | Piece | Version | Purpose |
 |---|---|---|
@@ -58,7 +47,7 @@ proofs written by LLMs:
 | Python 3.12 venv (`uv`) | | `sympy`, `z3-solver`, `panco` |
 | lp_solve (Homebrew) | 5.5.2.14 | LP solver that panco calls |
 
-## Layout
+### Layout
 
 ```
 docs/                 findings report (PDF + HTML source)
@@ -70,7 +59,7 @@ scripts/check.sh      the verifier: PASS / FAIL for a file + theorem names
 tools/smoke_test.py   panco delay bound vs T + b/R, plus a SymPy and a Z3 check
 ```
 
-## Everyday commands
+### Everyday commands
 
 ```sh
 lake build                                   # check the whole library
@@ -86,14 +75,14 @@ named theorem depends on nothing beyond `propext`, `Classical.choice` and
 `Quot.sound`. Checking that the LLM did not change the theorem *statement* is
 not done yet; that belongs to the benchmark harness.
 
-## In VS Code
+### In VS Code
 
 Open this folder (not a parent folder) in VS Code, open `NCProofs/Basic.lean`,
 and put the cursor inside a proof. The "Lean Infoview" panel shows the current
 goal; "No goals" after the last tactic means the proof is done.
 The first open takes a few seconds while Mathlib loads.
 
-## Notes
+### Notes
 
 - `NCProofs/Basic.lean` starts with `module` / `public import` / `public section`.
   That is Lean's new module system; it silences a build warning and has no

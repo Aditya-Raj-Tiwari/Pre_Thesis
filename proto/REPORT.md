@@ -5,13 +5,13 @@
 > **What this is, and what it is not.** This is an AI-built feasibility prototype. It runs the whole pipeline once, at small scale, to show which parts work, which are hard, and where the thesis effort should go.
 > - **Built by:** Claude Opus 5.5 as coordinator, with Codex models as test subjects and Codex and Gemini as verifiers.
 > - **What it is not:** the thesis, or thesis results.
-> - **Not done here, and must be your own work:**
+> - **Not done here, and still to be done by me:**
 >   - the NC expert's gold labels;
 >   - your own blind labels on 25 answers (sheet in `human_labels/`);
 >   - the rubric decisions listed in §6;
 >   - the design decisions;
 >   - the thesis text.
-> - **Disclose it:** tell your supervisor how this was produced before showing any number from it.
+> - **AI assistance:** the prototype and this report were produced with the AI tools named above. No number here is a thesis result.
 >
 > Every number below was audited independently by Codex (gpt-6.2-astra) and Gemini 4 Neon against the raw files, and corrected afterwards (§8).
 
@@ -295,7 +295,7 @@ Leak control: pilot proofs, atlas-lean and the reference refutations were moved 
 |---|---|---|---|
 | L2 engine | Nancy recomputation; Z3 too slow on nonlinear terms | Z3 with model-supplied witnesses | Instance-level exact checking works, but matching against an enumerated valid set was the main source of L2 errors. Prefer step recomputation from inputs. |
 | atlas-lean v1 licence | "Share-Alike" | – | Contradicted by our repository check (`verify/final_report.md`): `v1/LICENSE:1-2` is "CC BY-NC 4.0 with a no-training rider … evaluate … prohibited". |
-| CBS reference | panco CBS; calibrate against the in-house solver | 86/100 TSNBench CBS cases reproduced by a reconstruction | Not tested here; the key open question for your supervisor. |
+| CBS reference | panco CBS; calibrate against the in-house solver | 86/100 TSNBench CBS cases reproduced by a reconstruction | Not tested here. The 86/100 count has not been reproduced since, so it is not relied on. |
 
 ---
 
@@ -326,9 +326,9 @@ Not independently verifiable within the audits' evidence:
 ## 9. What you have to do yourself
 
 1. **Label the 25 blind answers** in `human_labels/sheet.md` (into `labels.csv`) before opening `results/` or `judges/`, and record the minutes per answer.
-2. Settle the four rubric decisions in §6, with your supervisor or the NC expert.
+2. Settle the four rubric decisions in §6, with the supervisor or the NC expert.
 3. Be able to explain `check/score.py` and `l3/check_l3.py` line by line.
-4. Take the design's Part F decisions to your supervisor: CBS reference, framing, expert hours, L3 scope, atlas-lean, budget.
+4. Take the design's Part F decisions to the supervisor: CBS reference, framing, expert hours, L3 scope, atlas-lean, budget.
 5. Disclose that this prototype was AI-built.
 
 ## 10. Limitations

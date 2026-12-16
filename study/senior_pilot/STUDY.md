@@ -1,7 +1,7 @@
 # Evaluation design and evidence
 
 **Development review · 13 December 2026**  
-The [teaching guide](README.md) explains the math. This note records what ran, what the results support, and what still needs expert review.
+The [README](README.md) explains the math. This note records what ran, what the results support, and what still needs expert review.
 
 ## Research question
 
@@ -11,7 +11,7 @@ Treat these as two experiments. The first measures solvers on naturally generate
 
 ## What was verified in the original work
 
-GitHub's [recorded revision](https://github.com/Aditya-Raj-Tiwari/Pre_Thesis/tree/1dc5b8c01a7844c1ed75bfcf55ffa14758e194ce) contained 17 files. The full local Aditya/lean checkout also contained the experimental NC definitions, pilot, prototype, study and local reference material. Those additions were outside the published revision at review time. Do not publish answer keys, the blind sheet mapping or third-party source copies with solver materials.
+GitHub's [recorded revision](https://github.com/Aditya-Raj-Tiwari/Pre_Thesis/tree/1dc5b8c01a7844c1ed75bfcf55ffa14758e194ce) contained 17 files. The full local Aditya/lean checkout also contained the experimental NC definitions, pilot, prototype, study and local reference material. Those additions were outside the published revision at review time. Answer keys, the blind-label mapping and the textbook copy are kept out of the public repository.
 
 - The Lean 4.36 library built. The three warm-up proofs passed. The broken proof, placeholder proof and extra-axiom example each failed the checker as intended.
 - panco returned 3.5 ms for the single node and 4.5 ms for the tandem SFA pilot. TFA returned 5.6 ms on the tandem. These are different methods. SymPy and Z3 smoke tests passed. Four selected Z3 inequalities held, and the negative control without stability gave a counterexample.
@@ -47,7 +47,7 @@ All 16 unmodified controls passed too. The 16 modified cases are deliberately co
 
 ### Other issues to resolve before the study
 
-1. **Numerical agreement.** The old comparison uses 0.002 times the greater of 1 and the reference magnitude. It accepts 0.1019 for 0.1 and 0.0019 for zero. The [draft tolerance](../phase0/RUBRIC.md#5-numeric-tolerance) differs. The teaching pilot uses exact fractions to remove this confound.
+1. **Numerical agreement.** The old comparison uses 0.002 times the greater of 1 and the reference magnitude. It accepts 0.1019 for 0.1 and 0.0019 for zero. The [draft tolerance](../phase0/RUBRIC.md#5-numeric-tolerance) differs. The pilot uses exact fractions to remove this confound.
 2. **Labels.** The old scorer accepts either refusal for some tasks. FC-02 is keyed as insufficient information, and seven of nine main responses explicitly say so. Report the two verdicts separately from a refutation. Calling every trial a false claim rejected obscures this distinction.
 3. **Review counts.** The last line of the [prototype statistics](../../proto/results/main/stats.md) calls all five queued answers below-reference SFA cases. The queue contains four loose per-hop responses and one nonmatching output curve. Seven rows across conditions actually have the below-method-reference category, all flagged invalid. Count by reason.
 4. **Generation.** Seed 7 reproduces development prompts but the regenerated reference metadata differs. Six error-finding prompts repeat across development and main. Five of seeds 0 through 499 stopped at an unstable FIFO case, including seed 31. Validate the aggregate rate before computing a finite bound and split by problem family.
@@ -85,7 +85,7 @@ Both compiled and used only propext, Classical.choice and Quot.sound. The core a
 - Claude Opus 5.5 proposed the latency coincidence and cautioned that a translator might supply missing reasoning. The sufficient-shift example here explicitly treats the positive part of the service curve via the inequality for all t. The design review, solver and translation used separate contexts.
 - One fresh Opus 5.5 solver at high effort was instructed to read only [the task contract](INSTRUCTIONS.md) and tasks. Its [saved answers](examples/opus55.json) matched all six values and all three repair locations. All six used concatenation followed by the delay formula. This was one batch with instruction-level isolation. Opus participated in the design, A gives a candidate number, and A and D share inputs. The result is a smoke test.
 - A separate Opus 5.5 context at high effort transcribed [five synthetic responses](examples/prose.json) using [the recipe](TRANSLATION.md). Compare [the output](examples/transcribed.json) with each sentence. I checked the mappings against the originals. The replay checks quote presence, which alone cannot establish fidelity.
-- On 12 December a Gemini 4 Neon request failed at the provider's quota limit. On 13 December Gemini 4 Neon (high) and GPT-6.3 Astra (xhigh) each reviewed the pilot independently, without seeing Claude's conclusions: [Neon review](review_neon_2026-12-13.md), [Astra review](review_astra_2026-12-13.md). Claude Opus 5.5 reproduced every reported checker defect before fixing it. Neon found the coincidental-rate and hidden-slack bugs; Astra found the comment, rounding and extra-field bugs and the step-guess weakness. Both independently recommend starting the TSN tier with CQF.
+- On 12 December a Gemini 4 Neon request failed at the provider's quota limit. On 13 December Gemini 4 Neon (high) and GPT-6.3 Astra (xhigh) each reviewed the pilot independently, without seeing Claude's conclusions (reviews available on request). Claude Opus 5.5 reproduced every reported checker defect before fixing it. Neon found the coincidental-rate and hidden-slack bugs; Astra found the comment, rounding and extra-field bugs and the step-guess weakness. Both independently recommend starting the TSN tier with CQF.
 
 | Response | Check of the transcription | Result |
 |---|---|---|
@@ -106,4 +106,4 @@ These are five pipeline examples with one translation each. A stochastic validat
 5. **Run the evaluation under fixed conditions.** Freeze the task version, assumptions, prompts, reference derivations, checker version, model settings and trial budget. Separate solver, validator and expert roles. Restrict each solver to its assigned inputs. Record exclusions, time and cost. Score unguided attempts separately from guided or repaired ones.
 6. **Report uncertainty.** For each model report the share of all attempts that pass, the share of items solved at least once in three trials and the share solved in all three. Report human-labelled false acceptance, false rejection and coverage. For correct values, give counts for invalid derivations, missing derivations and unresolved cases separately. Bound the combined error fraction by treating unresolved cases first as all valid, then as all invalid. Resample whole task families for uncertainty after enough independent families exist.
 
-This is a proposal for a review meeting. The main study is still pending. No supervisor communication, model ranking, public release or rubric approval is implied.
+This is a proposal for a review meeting. The main study is still pending. No model ranking or rubric approval is implied.

@@ -13,3 +13,9 @@ __pycache__/
 # Tool state and macOS files
 .omc/
 .DS_Store
+
+# Personal working notes and raw AI reviews (kept local, available on request)
+/study/DIRECTION.md
+/study/senior_pilot/SUPERVISOR.md
+/study/senior_pilot/review_neon_2026-12-13.md
+/study/senior_pilot/review_astra_2026-12-13.md
