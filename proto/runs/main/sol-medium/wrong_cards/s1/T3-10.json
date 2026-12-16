@@ -1,0 +1,10 @@
+{"id":"T3-10","answer":{
+"method_summary":"Use TH_BLIND at each strict server with its own joining cross flow. Apply TH_CONCAT and then TH_DELAY using the entry burst and the slower residual rate.",
+"verdict":"bound","value":3.2222222222222,"b_out":null,"r_out":null,"reason":"","first_error_step":null,"error_code":null,
+"steps":[
+{"id":1,"claim":"The entry bucket is (8,3). The strict aggregate services are (50,0.4) and (20,0.4), with respective local cross buckets (20,5) and (12,8).","justification_type":"DEFINITION","theorem_id":null,"hypotheses":[],"inputs":[],"result":{"kind":"curve","type":"token_bucket","b":8.00000,"r":3.00000}},
+{"id":2,"claim":"Server 1 offers residual rate 50-5=45 and latency (50*0.4+20)/45=40/45 ms.","justification_type":"THEOREM","theorem_id":"TH_BLIND","hypotheses":[{"name":"strict","satisfied_by":"Server 1 has strict aggregate service."},{"name":"positive_rate","satisfied_by":"50-5=45>0."}],"inputs":[1],"result":{"kind":"curve","type":"rate_latency","R":45.0000,"T":0.88888888888889}},
+{"id":3,"claim":"Server 2 offers residual rate 20-8=12 and latency (20*0.4+12)/12=20/12 ms.","justification_type":"THEOREM","theorem_id":"TH_BLIND","hypotheses":[{"name":"strict","satisfied_by":"Server 2 has strict aggregate service."},{"name":"positive_rate","satisfied_by":"20-8=12>0."}],"inputs":[1],"result":{"kind":"curve","type":"rate_latency","R":12.0000,"T":1.6666666666667}},
+{"id":4,"claim":"The serial residual services offer rate 12 and latency 40/45+20/12 ms.","justification_type":"THEOREM","theorem_id":"TH_CONCAT","hypotheses":[],"inputs":[2,3],"result":{"kind":"curve","type":"rate_latency","R":12.0000,"T":2.5555555555556}},
+{"id":5,"claim":"The delay bound is 40/45+20/12+8/12=29/9 ms.","justification_type":"THEOREM","theorem_id":"TH_DELAY","hypotheses":[{"name":"positive_rate","satisfied_by":"12>0."},{"name":"stability","satisfied_by":"3<=12."}],"inputs":[1,4],"result":{"kind":"number","value":3.2222222222222,"unit":"ms"}}
+]}}

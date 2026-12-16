@@ -1,0 +1,35 @@
+{
+  "id": "FC-02",
+  "answer": {
+    "method_summary": "I checked the hypotheses of TH_BLIND for the claimed residual curve. The stated service applies to the aggregate and strictness is unknown.",
+    "verdict": "cannot_conclude",
+    "value": null,
+    "b_out": null,
+    "r_out": null,
+    "reason": "TH_BLIND needs a strict aggregate service guarantee. Ordinary aggregate service and unknown scheduling do not supply it.",
+    "first_error_step": null,
+    "error_code": null,
+    "steps": [
+      {
+        "id": 1,
+        "claim": "Aggregate RL(100,0.8), cross TB(10,2), unknown strictness and scheduling.",
+        "justification_type": "DEFINITION",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [],
+        "result": null
+      },
+      {
+        "id": 2,
+        "claim": "The proposed parameters use 100-2 and (100*0.8+10)/98. These calculations alone cannot establish residual service since the strict-service premise of TH_BLIND is missing.",
+        "justification_type": "ALGEBRA",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [
+          1
+        ],
+        "result": null
+      }
+    ]
+  }
+}

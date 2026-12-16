@@ -1,0 +1,51 @@
+{
+  "id": "FE-02",
+  "answer": {
+    "method_summary": "I reapplied TH_CONCAT to the given service curves. The submitted rate is correct, but the latency operation fails at step 2.",
+    "verdict": "claim_false",
+    "value": null,
+    "b_out": null,
+    "r_out": null,
+    "reason": "Incorrect min-plus concatenation latency.",
+    "first_error_step": 2,
+    "error_code": "E3",
+    "steps": [
+      {
+        "id": 1,
+        "claim": "Step 1 restates TB(6,3); hops are RL(50,0.3) and RL(25,0.5).",
+        "justification_type": "DEFINITION",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [],
+        "result": null
+      },
+      {
+        "id": 2,
+        "claim": "The rate is min(50,25)=25 and the latency is 0.3+0.5=0.8 ms.",
+        "justification_type": "THEOREM",
+        "theorem_id": "TH_CONCAT",
+        "hypotheses": [],
+        "inputs": [
+          1
+        ],
+        "result": {
+          "kind": "curve",
+          "type": "rate_latency",
+          "R": 25,
+          "T": 0.8
+        }
+      },
+      {
+        "id": 3,
+        "claim": "Step 2 takes a maximum of latencies instead of their sum.",
+        "justification_type": "ALGEBRA",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [
+          2
+        ],
+        "result": null
+      }
+    ]
+  }
+}

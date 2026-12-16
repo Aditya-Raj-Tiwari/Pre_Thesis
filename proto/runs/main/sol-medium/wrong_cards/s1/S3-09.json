@@ -1,0 +1,7 @@
+{"id":"S3-09","answer":{
+"method_summary":"Check the prerequisites for TH_BLIND and TH_FIFO_AGG at the shared servers. The given aggregate service curves do not yield the required flow-specific services or FIFO delay bounds.",
+"verdict":"cannot_conclude","value":null,"b_out":null,"r_out":null,"reason":"Strict aggregate service is not established at either hop for TH_BLIND, and FIFO is not established for TH_FIFO_AGG.",
+"first_error_step":null,"error_code":null,
+"steps":[
+{"id":1,"claim":"The entry bucket is (6,3). The shared servers offer aggregate curves (50,0.2) and (100,0.6) with local cross buckets (20,3) and (2,8). Neither strict service nor FIFO scheduling is given.","justification_type":"DEFINITION","theorem_id":null,"hypotheses":[],"inputs":[],"result":{"kind":"curve","type":"token_bucket","b":6.00000,"r":3.00000}}
+]}}

@@ -1,0 +1,35 @@
+{
+  "id": "FC-01",
+  "answer": {
+    "method_summary": "I checked stability before applying TH_DELAY. A sustained admissible input gives a counterexample at the guaranteed service rate.",
+    "verdict": "claim_false",
+    "value": null,
+    "b_out": null,
+    "r_out": null,
+    "reason": "60 > 50 violates stability and permits unbounded delay.",
+    "first_error_step": null,
+    "error_code": null,
+    "steps": [
+      {
+        "id": 1,
+        "claim": "TB(12,60) crosses RL(50,0.3).",
+        "justification_type": "DEFINITION",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [],
+        "result": null
+      },
+      {
+        "id": 2,
+        "claim": "A constant input of 60 kbit/ms is admissible. A server providing exactly 50 kbit/ms after latency falls behind by at least 10 kbit per ms, eventually exceeding any finite delay.",
+        "justification_type": "ALGEBRA",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [
+          1
+        ],
+        "result": null
+      }
+    ]
+  }
+}

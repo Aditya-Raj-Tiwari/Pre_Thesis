@@ -1,0 +1,11 @@
+{"id":"S2-22","answer":{
+"method_summary":"Apply TH_CONCAT and check the stability requirement of TH_DELAY. Show by arithmetic that an admissible constant-rate arrival and a bottleneck serving at its stated rate make the worst-case delay unbounded.",
+"verdict":"no_finite_bound","value":null,"b_out":null,"r_out":null,"reason":"The permitted arrival rate 60 Mbit/s exceeds the bottleneck service rate 50 Mbit/s, so TH_DELAY is inapplicable and there are admissible traces with unbounded delay.",
+"first_error_step":null,"error_code":null,
+"steps":[
+{"id":1,"claim":"The entry bucket is (3,60) and the two causal service curves are (80,0.6) and (50,0.3).","justification_type":"DEFINITION","theorem_id":null,"hypotheses":[],"inputs":[],"result":{"kind":"curve","type":"token_bucket","b":3.00000,"r":60.0000}},
+{"id":2,"claim":"The tandem service curve has rate min(80,50)=50 and latency 0.6+0.3=0.9 ms.","justification_type":"THEOREM","theorem_id":"TH_CONCAT","hypotheses":[],"inputs":[1],"result":{"kind":"curve","type":"rate_latency","R":50.0000,"T":0.900000}},
+{"id":3,"claim":"The rate comparison 60>50 violates the stability condition for TH_DELAY.","justification_type":"ALGEBRA","theorem_id":null,"hypotheses":[],"inputs":[1,2],"result":null},
+{"id":4,"claim":"Consider a constant 60 kbit/ms arrival without an initial burst. It conforms to (3,60). Two causal FIFO servers that immediately serve at constant rates 80 and 50 when backlogged meet the respective given rate-latency guarantees, since an interval of backlogged service of length u supplies R*u, which is at least R*max(0,u-T).","justification_type":"DEFINITION","theorem_id":null,"hypotheses":[],"inputs":[1],"result":null},
+{"id":5,"claim":"By time t the source has sent 60*t kbit. If every bit had delay at most D, at least 60*t kbit would have departed the tandem by t+D. The second server can have served at most 50*(t+D), requiring 10*t<=50*D for every t. This fails for any fixed finite D.","justification_type":"ALGEBRA","theorem_id":null,"hypotheses":[],"inputs":[4],"result":null}
+]}}

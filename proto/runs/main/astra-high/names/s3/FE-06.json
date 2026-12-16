@@ -1,0 +1,60 @@
+{
+  "id": "FE-06",
+  "answer": {
+    "method_summary": "I checked strictness and the residual rate before recomputing TH_BLIND latency. The first arithmetic error is in the numerator of step 3.",
+    "verdict": "claim_false",
+    "value": null,
+    "b_out": null,
+    "r_out": null,
+    "reason": "The numerator must be R*T+b_cross.",
+    "first_error_step": 3,
+    "error_code": "E3",
+    "steps": [
+      {
+        "id": 1,
+        "claim": "Strict RL(40,0.5); through TB(12,2), cross TB(8,10). Steps 1 and 2 match these data.",
+        "justification_type": "DEFINITION",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [],
+        "result": null
+      },
+      {
+        "id": 2,
+        "claim": "Residual rate 40-10=30 and latency (40*0.5+8)/30=28/30 ms.",
+        "justification_type": "THEOREM",
+        "theorem_id": "TH_BLIND",
+        "hypotheses": [
+          {
+            "name": "strict",
+            "satisfied_by": "Given strict service."
+          },
+          {
+            "name": "positive_rate",
+            "satisfied_by": "40-10=30 > 0"
+          }
+        ],
+        "inputs": [
+          1
+        ],
+        "result": {
+          "kind": "curve",
+          "type": "rate_latency",
+          "R": 30,
+          "T": 0.933333333333
+        }
+      },
+      {
+        "id": 3,
+        "claim": "Step 3 adds latency to a burst directly, omitting the factor 40.",
+        "justification_type": "ALGEBRA",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [
+          2
+        ],
+        "result": null
+      }
+    ]
+  }
+}

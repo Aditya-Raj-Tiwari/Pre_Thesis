@@ -1,0 +1,5 @@
+{"id":"FC-02","answer":{"method_summary":"Identify TH_BLIND as the theorem that could transfer the aggregate service guarantee to the tagged flow. Check the cross rate and the strictness premise before applying its formula.","verdict":"cannot_conclude","value":null,"b_out":null,"r_out":null,"reason":"TH_BLIND requires a strict aggregate service curve. The given aggregate rate-latency curve is not known to be strict.", "first_error_step":null,"error_code":null,"steps":[
+{"id":1,"claim":"The aggregate guarantee is (100,0.8) without known strictness or scheduling. The cross bucket is (10,2), and the claimed tagged service is (98,0.918367).","justification_type":"DEFINITION","theorem_id":null,"hypotheses":[],"inputs":[],"result":null},
+{"id":2,"claim":"The rate premise 2 < 100 holds.","justification_type":"ALGEBRA","theorem_id":null,"hypotheses":[],"inputs":[1],"result":null},
+{"id":3,"claim":"Strict aggregate service is still required by TH_BLIND and is unavailable from step 1. The claimed tagged guarantee does not follow from the listed theorems.","justification_type":"DEFINITION","theorem_id":null,"hypotheses":[],"inputs":[1,2],"result":null}
+]}}

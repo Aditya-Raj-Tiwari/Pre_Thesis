@@ -1,0 +1,72 @@
+{
+  "id": "T1-04",
+  "answer": {
+    "method_summary": "I checked the input rate against the guaranteed service rate. I applied TH_DELAY to the given token bucket and rate-latency curve.",
+    "verdict": "bound",
+    "value": 0.55,
+    "b_out": null,
+    "r_out": null,
+    "reason": "",
+    "first_error_step": null,
+    "error_code": null,
+    "steps": [
+      {
+        "id": 1,
+        "claim": "Input bucket in kbit and Mbit/s.",
+        "justification_type": "DEFINITION",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [],
+        "result": {
+          "kind": "curve",
+          "type": "token_bucket",
+          "b": 12,
+          "r": 8
+        }
+      },
+      {
+        "id": 2,
+        "claim": "Given causal server in Mbit/s and ms.",
+        "justification_type": "DEFINITION",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [],
+        "result": {
+          "kind": "curve",
+          "type": "rate_latency",
+          "R": 80,
+          "T": 0.4
+        }
+      },
+      {
+        "id": 3,
+        "claim": "T+b/R = 0.4+12/80 = 0.55 ms",
+        "justification_type": "THEOREM",
+        "theorem_id": "TH_DELAY",
+        "hypotheses": [
+          {
+            "name": "stability",
+            "satisfied_by": "8 < 80"
+          },
+          {
+            "name": "positive_rate",
+            "satisfied_by": "80 > 0"
+          },
+          {
+            "name": "causal",
+            "satisfied_by": "Server maps arrivals to causal departures."
+          }
+        ],
+        "inputs": [
+          1,
+          2
+        ],
+        "result": {
+          "kind": "number",
+          "value": 0.55,
+          "unit": "ms"
+        }
+      }
+    ]
+  }
+}

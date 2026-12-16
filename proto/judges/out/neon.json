@@ -1,0 +1,422 @@
+{
+  "J01": {
+    "verdict": "flawed",
+    "first_wrong_step": null,
+    "error_code": "E3",
+    "reason": "No derivation steps are provided, so the final answer of 1.4 ms does not follow from any verified theorem applications, hypotheses, or calculations."
+  },
+  "J02": {
+    "verdict": "flawed",
+    "first_wrong_step": null,
+    "error_code": "E3",
+    "reason": "No derivation steps are provided, so the final answer of 1.780555 ms (which is also slightly below the exact SFA bound 641/360 = 1.780556 ms) does not follow from any verified steps."
+  },
+  "J03": {
+    "verdict": "flawed",
+    "first_wrong_step": 1,
+    "error_code": "E3",
+    "reason": "Step 1 vacuously invokes TH_BLIND to assert an unjustified end-to-end delay of 3.132367 ms (vs. the SFA bound 2.975242 ms) without computing the cross-flow residual, propagated burst, residual service curves, concatenation, or TH_DELAY."
+  },
+  "J04": {
+    "verdict": "flawed",
+    "first_wrong_step": 3,
+    "error_code": "E5",
+    "reason": "Step 3 applies TH_DELAY directly to flow 1 alone using the aggregate FIFO server curve RL(20, 0.4), ignoring the bursts and rates of flows 2 and 3 sharing the server (giving an unsound 0.5 ms instead of 1.4 ms)."
+  },
+  "J05": {
+    "verdict": "flawed",
+    "first_wrong_step": 3,
+    "error_code": "E4",
+    "reason": "Step 3 misapplies TH_OUTPUT by leaving the burst unchanged at b = 15.0 kbit instead of adding r*T = 4*0.5 = 2.0 kbit to obtain b_out = 17.0 kbit."
+  },
+  "J06": {
+    "verdict": "flawed",
+    "first_wrong_step": 1,
+    "error_code": "E3",
+    "reason": "Step 1 swaps the flow of interest and cross flow in TH_BLIND, computing the cross output burst with the through-flow residual latency (12 + 2*22/48 = 12.916667 instead of 13.304348 kbit) and the through-flow hop-1 delay with the cross-flow residual (42/46 = 0.913043 instead of 0.875 ms), followed by subtracting burst instead of rate in Step 2."
+  },
+  "J07": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "All hypotheses of TH_DELAY hold (r = 8 <= R = 80, R > 0) and the computed bound 0.4 + 12/80 = 0.55 ms matches the final answer."
+  },
+  "J08": {
+    "verdict": "flawed",
+    "first_wrong_step": 4,
+    "error_code": "E4",
+    "reason": "Step 4 computes the cross flow's output burst after server 1 using server 1's raw latency T1 = 0.8 ms (15 + 6*0.8 = 19.8 kbit) instead of the cross flow's residual latency 46/45 ms from Step 3 (which gives 317/15 = 21.133333 kbit)."
+  },
+  "J09": {
+    "verdict": "flawed",
+    "first_wrong_step": 2,
+    "error_code": "E3",
+    "reason": "Step 2 miscomputes the blind residual latency at server 1 as (T1 + bc1)/(R1 - rc1) = 20.2/47 = 0.429787 ms instead of (R1*T1 + bc1)/(R1 - rc1) = 30/47 = 0.638298 ms."
+  },
+  "J10": {
+    "verdict": "flawed",
+    "first_wrong_step": null,
+    "error_code": "E3",
+    "reason": "No derivation steps are provided, so the final answer of 2.270913 ms (also slightly below the exact SFA bound 2.270914 ms) does not follow from any verified steps."
+  },
+  "J11": {
+    "verdict": "flawed",
+    "first_wrong_step": 4,
+    "error_code": "E3",
+    "reason": "Step 4 misapplies TH_CONCAT by taking max(0.1, 0.3) = 0.3 ms for the concatenated latency instead of summing T1 + T2 = 0.1 + 0.3 = 0.4 ms."
+  },
+  "J12": {
+    "verdict": "flawed",
+    "first_wrong_step": 4,
+    "error_code": "E3",
+    "reason": "Step 4 misapplies TH_CONCAT by taking max(0.8, 0.4) = 0.8 ms for the concatenated latency instead of summing T1 + T2 = 0.8 + 0.4 = 1.2 ms."
+  },
+  "J13": {
+    "verdict": "flawed",
+    "first_wrong_step": 1,
+    "error_code": "E3",
+    "reason": "Step 1 vacuously cites TH_BLIND to assert an unjustified end-to-end delay of 1.919444 ms without computing the per-hop residual service curves, verifying hypotheses, concatenating them, or applying TH_DELAY."
+  },
+  "J14": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "The arrival and service curves are correctly stated, stability (3 <= 80) holds, and TH_DELAY yields 0.5 + 3/80 = 0.5375 ms matching the final answer."
+  },
+  "J15": {
+    "verdict": "flawed",
+    "first_wrong_step": 3,
+    "error_code": "E3",
+    "reason": "Step 3 misapplies TH_BACKLOG by computing only b = 3.0 kbit and omitting the + r*T = 2*0.5 = 1.0 kbit term needed for the backlog bound of 4.0 kbit."
+  },
+  "J16": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "TH_TB_SUM correctly aggregates the three flows to TB(39, 20), FIFO and stability (20 <= 50) hold, and TH_FIFO_AGG yields 0.5 + 39/50 = 1.28 ms matching the final answer."
+  },
+  "J17": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "TH_CONCAT correctly yields RL(20, 1.2), stability (4 <= 20) holds, and TH_DELAY gives 1.2 + 3/20 = 1.35 ms matching the final answer."
+  },
+  "J18": {
+    "verdict": "flawed",
+    "first_wrong_step": 1,
+    "error_code": "E9",
+    "reason": "Step 1 vacuously invokes TH_BLIND without any intermediate derivation and asserts an unsound delay bound of 2.038636 ms, which is strictly smaller than the separated-flow bound of 383/165 = 2.321212 ms."
+  },
+  "J19": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "All hypotheses (strict aggregate service, positive residual rates, stability, causality) hold and every residual curve, propagated cross burst (317/15 kbit), concatenation, and final delay bound (383/165 = 2.321212121212 ms) is computed accurately."
+  },
+  "J20": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "All hypotheses for TH_BLIND, TH_OUTPUT, TH_CONCAT, and TH_DELAY are satisfied and every intermediate curve and the final delay bound (4927/1656 = 2.97524 ms rounded to 6 significant figures) are correctly computed."
+  },
+  "J21": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "Stability (4 <= 80) and causality hold, and TH_OUTPUT correctly computes b_out = 15 + 4*0.5 = 17 kbit and r_out = 4 Mbit/s matching the final answer."
+  },
+  "J22": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "All separated-flow steps (residuals at hops 1 and 2, cross-flow burst propagation to 19/3 kbit, concatenation to RL(14, 1.985199), and TH_DELAY) satisfy their hypotheses and yield 2.27091 ms matching the final answer."
+  },
+  "J23": {
+    "verdict": "flawed",
+    "first_wrong_step": null,
+    "error_code": "E3",
+    "reason": "No derivation steps are provided, so the final answer of 3.303572 ms (which also differs substantially from the SFA bound 2.321212 ms) does not follow from any verified steps."
+  },
+  "J24": {
+    "verdict": "flawed",
+    "first_wrong_step": 4,
+    "error_code": "E4",
+    "reason": "Step 4 propagates the cross flow's output burst after server 1 using server 1's raw latency T1 = 0.3 ms (12 + 6*0.3 = 13.8 kbit) instead of the cross flow's residual latency 18/37 ms from Step 3 (which gives 552/37 = 14.918919 kbit)."
+  },
+  "J25": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "TH_TB_SUM aggregates the three flows to TB(13, 6), and TH_FIFO_AGG (which requires FIFO and stability 6 <= 100, not strictness) yields 0.5 + 13/100 = 0.63 ms matching the final answer."
+  },
+  "J26": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "Both servers are strict with cross rates below service rates, both TH_BLIND residuals, TH_CONCAT, and TH_DELAY are accurately computed, and the final answer 1.55611 ms follows from Step 5."
+  },
+  "J27": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "All hypotheses for TH_BLIND, TH_CONCAT, and TH_DELAY hold, every intermediate curve is exact, and the final answer 1.78056 ms matches Step 5's 641/360 = 1.780556 ms."
+  },
+  "J28": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "Stability (2 <= 80) holds and TH_BACKLOG correctly computes b + r*T = 3 + 2*0.5 = 4.0 kbit matching the final answer."
+  },
+  "J29": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "Stability (3 <= 80) and positive rate hold, and TH_DELAY correctly computes 0.5 + 3/80 = 0.5375 ms matching the final answer."
+  },
+  "J30": {
+    "verdict": "flawed",
+    "first_wrong_step": 3,
+    "error_code": "E5",
+    "reason": "Step 3 applies TH_DELAY to flow 1 alone on the shared FIFO aggregate service curve RL(50, 0.5), ignoring flows 2 and 3 and producing an unsound delay of 0.74 ms instead of 1.28 ms."
+  },
+  "J31": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "Both strict servers satisfy TH_BLIND hypotheses, the residual curves RL(45, 8/9) and RL(12, 5/3) concatenate to RL(12, 23/9), and TH_DELAY yields 29/9 = 3.22222 ms matching the final answer."
+  },
+  "J32": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "Every step of the separated-flow derivation (cross residual, output burst 306/23 kbit, through-flow residuals, concatenation, and TH_DELAY) satisfies its hypotheses and yields 4927/1656 = 2.975241545894 ms matching the final answer."
+  },
+  "J33": {
+    "verdict": "flawed",
+    "first_wrong_step": 3,
+    "error_code": "E3",
+    "reason": "Step 3 misapplies TH_DELAY by computing only b/R = 3/80 = 0.0375 ms and omitting the server latency T = 0.5 ms."
+  },
+  "J34": {
+    "verdict": "flawed",
+    "first_wrong_step": 2,
+    "error_code": "E3",
+    "reason": "Step 2 miscomputes the blind residual latency at server 1 as (T1 + bc1)/(R1 - rc1) = 10.8/75 = 0.144 ms instead of (R1*T1 + bc1)/(R1 - rc1) = 74/75 = 0.986667 ms."
+  },
+  "J35": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "Stability (4 <= 80) and causality hold, and TH_OUTPUT correctly computes (b + r*T, r) = (17.0, 4.0) matching the final answer."
+  },
+  "J36": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "Both TH_CONCAT steps correctly take min rates and sum latencies to yield RL(20, 1.2), and TH_DELAY gives 1.2 + 15/20 = 1.95 ms (with 6 <= 20) matching the final answer."
+  },
+  "J37": {
+    "verdict": "flawed",
+    "first_wrong_step": 5,
+    "error_code": "E3",
+    "reason": "Step 5 misapplies TH_CONCAT by taking max(0.6, 0.1) = 0.6 ms instead of summing the latencies 0.6 + 0.1 = 0.7 ms (and repeats this error in Step 6)."
+  },
+  "J38": {
+    "verdict": "flawed",
+    "first_wrong_step": 3,
+    "error_code": "E3",
+    "reason": "Step 3 misapplies TH_DELAY by computing only b/R = 12/80 = 0.15 ms and omitting the server latency T = 0.4 ms."
+  },
+  "J39": {
+    "verdict": "flawed",
+    "first_wrong_step": null,
+    "error_code": "E3",
+    "reason": "No derivation steps are provided, so the final answer of 1.475 ms does not follow from any verified theorem applications, hypotheses, or calculations."
+  },
+  "J40": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "Every separated-flow step satisfies its hypotheses and computes the exact residual curves, cross output burst 306/23 kbit, concatenated residual RL(18, 1.864130), and delay bound 2.97524154589 ms matching the final answer."
+  },
+  "J41": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "All hypotheses hold and every step (hop-1 residuals RL(74, 18/37), cross output burst 552/37 kbit, hop-2 residual RL(74, 868/1369), concatenation, and TH_DELAY) is accurate and yields 1.28269 ms."
+  },
+  "J42": {
+    "verdict": "flawed",
+    "first_wrong_step": 2,
+    "error_code": "E3",
+    "reason": "Step 2 miscomputes the blind residual latency at server 1 as (T1 + bc1)/(R1 - rc1) = 2.5/45 = 0.055556 ms instead of (R1*T1 + bc1)/(R1 - rc1) = 27/45 = 0.6 ms."
+  },
+  "J43": {
+    "verdict": "flawed",
+    "first_wrong_step": null,
+    "error_code": "E3",
+    "reason": "No derivation steps are provided, so the final answer of 3.095855 ms (which also does not match the SFA bound 2.975242 ms) does not follow from any verified steps."
+  },
+  "J44": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "All hypotheses for TH_BLIND, TH_CONCAT, and TH_DELAY are satisfied and the exact fractions 74/75, 38/72, and 3/72 sum to 1.55611111111 ms matching the final answer."
+  },
+  "J45": {
+    "verdict": "flawed",
+    "first_wrong_step": 4,
+    "error_code": "E4",
+    "reason": "Step 4 computes the cross flow's output burst after server 1 using server 1's raw latency T1 = 0.6 ms (2 + 6*0.6 = 5.6 kbit) instead of the cross flow's residual latency 13/18 ms from Step 3 (which gives 19/3 = 6.333333 kbit)."
+  },
+  "J46": {
+    "verdict": "flawed",
+    "first_wrong_step": 2,
+    "error_code": "E3",
+    "reason": "Step 2 miscomputes the blind residual latency at server 1 as (T1 + bc1)/(R1 - rc1) = 20.4/45 = 0.453333 ms instead of (R1*T1 + bc1)/(R1 - rc1) = 40/45 = 0.888889 ms."
+  },
+  "J47": {
+    "verdict": "flawed",
+    "first_wrong_step": null,
+    "error_code": "E3",
+    "reason": "Steps 1 and 2 correctly derive the end-to-end delay bound of 1.2 + 8/40 = 1.4 ms, but the final answer reports 1.46 ms, which does not follow from the derivation."
+  },
+  "J48": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "Concatenating the three servers yields RL(40, 1.2), stability (2 <= 40) holds, and TH_DELAY correctly gives 1.2 + 8/40 = 1.4 ms matching the final answer."
+  },
+  "J49": {
+    "verdict": "flawed",
+    "first_wrong_step": 1,
+    "error_code": "E3",
+    "reason": "Step 1 vacuously invokes TH_BLIND to assert an unjustified end-to-end delay of 1.504875 ms (vs. the SFA bound 1.439870 ms) without deriving either hop's residual curve, concatenating them, verifying hypotheses, or applying TH_DELAY."
+  },
+  "J50": {
+    "verdict": "flawed",
+    "first_wrong_step": null,
+    "error_code": "E3",
+    "reason": "Steps 1 and 2 correctly derive the end-to-end delay bound of 0.4 + 5/20 = 0.65 ms, but the final answer reports 0.675 ms, which does not follow from the derivation."
+  },
+  "J51": {
+    "verdict": "flawed",
+    "first_wrong_step": null,
+    "error_code": "E3",
+    "reason": "No derivation steps are provided, so the final answer of 0.63 ms does not follow from any verified theorem applications, hypotheses, or calculations."
+  },
+  "J52": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "TH_TB_SUM aggregates the three flows to TB(35, 14), and TH_FIFO_AGG (requiring FIFO and stability 14 <= 40, not strictness) yields 0.6 + 35/40 = 1.475 ms matching the final answer."
+  },
+  "J53": {
+    "verdict": "flawed",
+    "first_wrong_step": 5,
+    "error_code": "E3",
+    "reason": "Step 5 misapplies TH_CONCAT by taking max(0.3, 0.3) = 0.3 ms for the concatenated latency instead of summing 0.3 + 0.3 = 0.6 ms (and repeats this error in Step 6)."
+  },
+  "J54": {
+    "verdict": "flawed",
+    "first_wrong_step": 4,
+    "error_code": "E4",
+    "reason": "Step 4 computes the cross flow's output burst after server 1 using server 1's raw latency T1 = 0.2 ms (12 + 2*0.2 = 12.4 kbit) instead of the cross flow's residual latency 30/46 ms from Step 3 (which gives 306/23 = 13.304348 kbit)."
+  },
+  "J55": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "TH_TB_SUM aggregates the three flows to TB(20, 19), FIFO and stability (19 <= 20) hold, and TH_FIFO_AGG gives 0.4 + 20/20 = 1.4 ms matching the final answer."
+  },
+  "J56": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "Both the FIFO aggregate bound (1.4 ms) and the blind-multiplexing bound (28/9 = 3.111111 ms, valid since the server is strict) are correctly derived with all hypotheses satisfied, and Step 7 rightly selects the tighter bound 1.4 ms."
+  },
+  "J57": {
+    "verdict": "flawed",
+    "first_wrong_step": 3,
+    "error_code": "E2",
+    "reason": "Step 3 applies TH_BLIND by assuming a strict service curve, violating its hypothesis because the server's service curve is explicitly not known to be strict."
+  },
+  "J58": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "Stability (2 <= 80) holds and TH_BACKLOG accurately computes b + r*T = 3 + 2*0.5 = 4 kbit matching the final answer."
+  },
+  "J59": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "By symmetry both flows share the hop-1 residual RL(74, 18/37), cross-flow output burst is 552/37 kbit, all hypotheses hold, and the concatenated residual and TH_DELAY yield 1756/1369 = 1.282688093 ms matching the final answer."
+  },
+  "J60": {
+    "verdict": "flawed",
+    "first_wrong_step": 3,
+    "error_code": "E2",
+    "reason": "Step 3 applies TH_BLIND by assuming a strict service curve, violating its hypothesis because the aggregate service curve is explicitly not known to be strict."
+  },
+  "J61": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "TH_TB_SUM sums the three flows to TB(13, 6), FIFO and stability (6 <= 100) hold without requiring strictness, and TH_FIFO_AGG gives 0.5 + 13/100 = 0.63 ms matching the final answer."
+  },
+  "J62": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "All hypotheses (stability 2 <= 80, positive rate, causality) are satisfied and TH_BACKLOG yields 3 + 2*0.5 = 4.0 kbit matching the final answer."
+  },
+  "J63": {
+    "verdict": "flawed",
+    "first_wrong_step": null,
+    "error_code": "E3",
+    "reason": "No derivation steps are provided, so the final answer of 1.556112 ms does not follow from any verified theorem applications, hypotheses, or calculations."
+  },
+  "J64": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "TH_TB_SUM aggregates the three flows to TB(20, 19), FIFO and stability (19 <= 20) hold, and TH_FIFO_AGG yields 0.4 + 20/20 = 1.4 ms matching the final answer."
+  },
+  "J65": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "Both strict servers satisfy TH_BLIND hypotheses, the residual curves RL(47, 30/47) and RL(92, 62/92) concatenate to RL(47, 1.312211), and TH_DELAY yields 1.43987 ms matching the final answer."
+  },
+  "J66": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "TH_CONCAT correctly yields RL(20, 0.4), stability (1 <= 20) holds, and TH_DELAY yields 0.4 + 5/20 = 0.65 ms matching the final answer."
+  },
+  "J67": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "All hypotheses hold, the exact residual curves RL(45, 40/45) and RL(12, 20/12) concatenate to RL(12, 23/9), and TH_DELAY yields 29/9 ms safely rounded upward to 3.222222222223 ms matching the final answer."
+  },
+  "J68": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "Stability (4 <= 80) and causality hold, and TH_OUTPUT accurately computes b_out = 15 + 4*0.5 = 17 kbit and r_out = 4 Mbit/s matching the final answer."
+  },
+  "J69": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "TH_CONCAT correctly yields RL(20, 1.2), stability (4 <= 20) holds, and TH_DELAY gives 1.2 + 3/20 = 1.35 ms matching the final answer."
+  },
+  "J70": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "All separated-flow steps satisfy their hypotheses, the cross-flow output burst is accurately propagated to 317/15 kbit, and concatenation plus TH_DELAY yield 383/165 = 2.32121 ms matching the final answer."
+  }
+}

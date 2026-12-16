@@ -1,0 +1,8 @@
+{"id":"FC-02","answer":{
+"method_summary":"Check TH_BLIND as the candidate theorem for the claimed individual service curve. The rate subtraction is positive, but the required strict aggregate service guarantee is missing.",
+"verdict":"cannot_conclude","value":null,"b_out":null,"r_out":null,"reason":"The aggregate rate-latency service is not known to be strict, so TH_BLIND does not justify the claimed leftover service curve.",
+"first_error_step":null,"error_code":null,
+"steps":[
+{"id":1,"claim":"The aggregate has service (100,0.8) with unspecified strictness and scheduling. The cross bucket is (10,2), and the claimed residual service is (98,0.918367).","justification_type":"DEFINITION","theorem_id":null,"hypotheses":[],"inputs":[],"result":{"kind":"curve","type":"rate_latency","R":100.000,"T":0.800000}},
+{"id":2,"claim":"The candidate residual rate 100-2=98 is positive. This arithmetic alone gives no residual curve because the strictness hypothesis of TH_BLIND is not established.","justification_type":"ALGEBRA","theorem_id":null,"hypotheses":[],"inputs":[1],"result":null}
+]}}

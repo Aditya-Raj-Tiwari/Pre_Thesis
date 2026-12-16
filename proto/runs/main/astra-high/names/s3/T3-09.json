@@ -1,0 +1,130 @@
+{
+  "id": "T3-09",
+  "answer": {
+    "method_summary": "I applied TH_BLIND at each hop using its local cross traffic. TH_CONCAT combines the two residual services, and TH_DELAY bounds the through flow against this tandem.",
+    "verdict": "bound",
+    "value": 1.43987049029,
+    "b_out": null,
+    "r_out": null,
+    "reason": "",
+    "first_error_step": null,
+    "error_code": null,
+    "steps": [
+      {
+        "id": 1,
+        "claim": "Through flow.",
+        "justification_type": "DEFINITION",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [],
+        "result": {
+          "kind": "curve",
+          "type": "token_bucket",
+          "b": 6,
+          "r": 3
+        }
+      },
+      {
+        "id": 2,
+        "claim": "Strict aggregate services (50,0.2),(100,0.6) with respective local cross buckets (20,3),(2,8).",
+        "justification_type": "DEFINITION",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [],
+        "result": null
+      },
+      {
+        "id": 3,
+        "claim": "First residual rate and latency: 50-3=47; (50*0.2+20)/47=30/47",
+        "justification_type": "THEOREM",
+        "theorem_id": "TH_BLIND",
+        "hypotheses": [
+          {
+            "name": "strict",
+            "satisfied_by": "Hop 1 is strict."
+          },
+          {
+            "name": "positive_rate",
+            "satisfied_by": "47 > 0"
+          }
+        ],
+        "inputs": [
+          2
+        ],
+        "result": {
+          "kind": "curve",
+          "type": "rate_latency",
+          "R": 47,
+          "T": 0.63829787234
+        }
+      },
+      {
+        "id": 4,
+        "claim": "Second residual rate and latency: 100-8=92; (100*0.6+2)/92=62/92",
+        "justification_type": "THEOREM",
+        "theorem_id": "TH_BLIND",
+        "hypotheses": [
+          {
+            "name": "strict",
+            "satisfied_by": "Hop 2 is strict."
+          },
+          {
+            "name": "positive_rate",
+            "satisfied_by": "92 > 0"
+          }
+        ],
+        "inputs": [
+          2
+        ],
+        "result": {
+          "kind": "curve",
+          "type": "rate_latency",
+          "R": 92,
+          "T": 0.67391304348
+        }
+      },
+      {
+        "id": 5,
+        "claim": "The through flow traverses both residual services. Take their minimum rate and sum their latencies.",
+        "justification_type": "THEOREM",
+        "theorem_id": "TH_CONCAT",
+        "hypotheses": [],
+        "inputs": [
+          3,
+          4
+        ],
+        "result": {
+          "kind": "curve",
+          "type": "rate_latency",
+          "R": 47,
+          "T": 1.31221091582
+        }
+      },
+      {
+        "id": 6,
+        "claim": "T+b/R = 30/47+62/92+6/47 ms.",
+        "justification_type": "THEOREM",
+        "theorem_id": "TH_DELAY",
+        "hypotheses": [
+          {
+            "name": "stability",
+            "satisfied_by": "3 < 47"
+          },
+          {
+            "name": "positive_rate",
+            "satisfied_by": "47 > 0"
+          }
+        ],
+        "inputs": [
+          1,
+          5
+        ],
+        "result": {
+          "kind": "number",
+          "value": 1.43987049029,
+          "unit": "ms"
+        }
+      }
+    ]
+  }
+}

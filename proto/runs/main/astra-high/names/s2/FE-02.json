@@ -1,0 +1,40 @@
+{
+  "id": "FE-02",
+  "answer": {
+    "method_summary": "I checked TH_CONCAT on the tandem. The submitted latency calculation uses the wrong operation.",
+    "verdict": "claim_false",
+    "value": null,
+    "b_out": null,
+    "r_out": null,
+    "reason": "Step 2 takes the maximum of the latencies instead of their sum.",
+    "first_error_step": 2,
+    "error_code": "E3",
+    "steps": [
+      {
+        "id": 1,
+        "claim": "TB(6,3) crosses RL(50,0.3) then RL(25,0.5).",
+        "justification_type": "DEFINITION",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [],
+        "result": null
+      },
+      {
+        "id": 2,
+        "claim": "min(50,25)=25 and 0.3+0.5=0.8, contradicting the 0.5 ms latency in step 2.",
+        "justification_type": "THEOREM",
+        "theorem_id": "TH_CONCAT",
+        "hypotheses": [],
+        "inputs": [
+          1
+        ],
+        "result": {
+          "kind": "curve",
+          "type": "rate_latency",
+          "R": 25,
+          "T": 0.8
+        }
+      }
+    ]
+  }
+}

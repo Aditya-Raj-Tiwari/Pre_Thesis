@@ -1,0 +1,35 @@
+{
+  "id": "FE-05",
+  "answer": {
+    "method_summary": "I checked TH_DELAY stability before its formula. The first step already fails because admitted arrivals can exceed service indefinitely.",
+    "verdict": "claim_false",
+    "value": null,
+    "b_out": null,
+    "r_out": null,
+    "reason": "The input rate exceeds the service rate.",
+    "first_error_step": 1,
+    "error_code": "E2",
+    "steps": [
+      {
+        "id": 1,
+        "claim": "TB(5,30) crosses RL(20,0.5).",
+        "justification_type": "DEFINITION",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [],
+        "result": null
+      },
+      {
+        "id": 2,
+        "claim": "30>20 violates stability in submitted step 1. For exact service at rate 20 and sustained arrivals at 30, a fixed delay d would require 30t<=20(t+d) for all t.",
+        "justification_type": "ALGEBRA",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [
+          1
+        ],
+        "result": null
+      }
+    ]
+  }
+}

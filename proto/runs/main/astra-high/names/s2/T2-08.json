@@ -1,0 +1,65 @@
+{
+  "id": "T2-08",
+  "answer": {
+    "method_summary": "I combined the tandem service curves with TH_CONCAT. Applying TH_DELAY to that service charges the source burst once.",
+    "verdict": "bound",
+    "value": 1.95,
+    "b_out": null,
+    "r_out": null,
+    "reason": "",
+    "first_error_step": null,
+    "error_code": null,
+    "steps": [
+      {
+        "id": 1,
+        "claim": "TB(15,6) crosses RL(20,0.6), RL(40,0.1), RL(80,0.5) in sequence.",
+        "justification_type": "DEFINITION",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [],
+        "result": null
+      },
+      {
+        "id": 2,
+        "claim": "min(20,40,80)=20 and 0.6+0.1+0.5=1.2",
+        "justification_type": "THEOREM",
+        "theorem_id": "TH_CONCAT",
+        "hypotheses": [],
+        "inputs": [
+          1
+        ],
+        "result": {
+          "kind": "curve",
+          "type": "rate_latency",
+          "R": 20,
+          "T": 1.2
+        }
+      },
+      {
+        "id": 3,
+        "claim": "D <= 1.2+15/20=1.95 ms.",
+        "justification_type": "THEOREM",
+        "theorem_id": "TH_DELAY",
+        "hypotheses": [
+          {
+            "name": "stability",
+            "satisfied_by": "6 <= 20"
+          },
+          {
+            "name": "positive_rate",
+            "satisfied_by": "The stated service rate is positive."
+          }
+        ],
+        "inputs": [
+          1,
+          2
+        ],
+        "result": {
+          "kind": "number",
+          "value": 1.95,
+          "unit": "ms"
+        }
+      }
+    ]
+  }
+}

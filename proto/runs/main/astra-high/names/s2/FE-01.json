@@ -1,0 +1,35 @@
+{
+  "id": "FE-01",
+  "answer": {
+    "method_summary": "I checked the entry bucket and the first TH_BLIND application. The service hypothesis needed at that hop is missing.",
+    "verdict": "claim_false",
+    "value": null,
+    "b_out": null,
+    "r_out": null,
+    "reason": "Step 2 uses TH_BLIND without strict aggregate service.",
+    "first_error_step": 2,
+    "error_code": "E2",
+    "steps": [
+      {
+        "id": 1,
+        "claim": "The entry bucket is TB(10,2); strictness at server 1 is unknown.",
+        "justification_type": "DEFINITION",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [],
+        "result": null
+      },
+      {
+        "id": 2,
+        "claim": "Step 1 repeats the given bucket. Step 2 has 50-4>0 but lacks the strictness required to certify the residual curve.",
+        "justification_type": "ALGEBRA",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [
+          1
+        ],
+        "result": null
+      }
+    ]
+  }
+}

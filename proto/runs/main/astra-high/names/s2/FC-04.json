@@ -1,0 +1,77 @@
+{
+  "id": "FC-04",
+  "answer": {
+    "method_summary": "I convolved the tandem with TH_CONCAT and applied TH_DELAY at the bottleneck rate. A full burst through exact delayed constant-rate servers attains the result.",
+    "verdict": "claim_false",
+    "value": null,
+    "b_out": null,
+    "r_out": null,
+    "reason": "The burst needs 12/25 ms at the first server and incurs both latencies, exceeding 1.42 ms.",
+    "first_error_step": null,
+    "error_code": null,
+    "steps": [
+      {
+        "id": 1,
+        "claim": "TB(12,5) crosses RL(25,0.5) then RL(100,0.8).",
+        "justification_type": "DEFINITION",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [],
+        "result": null
+      },
+      {
+        "id": 2,
+        "claim": "min(25,100)=25 and 0.5+0.8=1.3.",
+        "justification_type": "THEOREM",
+        "theorem_id": "TH_CONCAT",
+        "hypotheses": [],
+        "inputs": [
+          1
+        ],
+        "result": {
+          "kind": "curve",
+          "type": "rate_latency",
+          "R": 25,
+          "T": 1.3
+        }
+      },
+      {
+        "id": 3,
+        "claim": "D <= 1.3+12/25=1.78 ms.",
+        "justification_type": "THEOREM",
+        "theorem_id": "TH_DELAY",
+        "hypotheses": [
+          {
+            "name": "stability",
+            "satisfied_by": "5 <= 25"
+          },
+          {
+            "name": "positive_rate",
+            "satisfied_by": "The stated service rate is positive."
+          }
+        ],
+        "inputs": [
+          1,
+          2
+        ],
+        "result": {
+          "kind": "number",
+          "value": 1.78,
+          "unit": "ms"
+        }
+      },
+      {
+        "id": 4,
+        "claim": "Feed one 12 kbit burst. A constant-rate 25 server followed by a 0.5 ms propagation delay emits its tail at 0.98 ms. A 100-rate server followed by 0.8 ms propagation passes this stream at its incoming rate and delivers the tail at 1.78 ms.",
+        "justification_type": "ALGEBRA",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [
+          1,
+          3
+        ],
+        "result": null
+      }
+    ]
+  }
+}

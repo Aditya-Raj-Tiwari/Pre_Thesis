@@ -1,0 +1,35 @@
+{
+  "id": "S3-10",
+  "answer": {
+    "method_summary": "I checked whether TH_BLIND provides service to the individual flow. I also checked whether TH_FIFO_AGG transfers an aggregate delay guarantee.",
+    "verdict": "cannot_conclude",
+    "value": null,
+    "b_out": null,
+    "r_out": null,
+    "reason": "TH_BLIND requires strict aggregate service. TH_FIFO_AGG requires FIFO. Neither hypothesis is supplied, so no individual delay bound follows from the listed theorems.",
+    "first_error_step": null,
+    "error_code": null,
+    "steps": [
+      {
+        "id": 1,
+        "claim": "Aggregate hops (50,0.4),(20,0.4) carry distinct local cross flows. Strictness is unknown and there is no FIFO guarantee.",
+        "justification_type": "DEFINITION",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [],
+        "result": null
+      },
+      {
+        "id": 2,
+        "claim": "TH_BLIND requires strict aggregate service. TH_FIFO_AGG requires FIFO. Neither hypothesis is supplied, so no individual delay bound follows from the listed theorems.",
+        "justification_type": "ALGEBRA",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [
+          1
+        ],
+        "result": null
+      }
+    ]
+  }
+}

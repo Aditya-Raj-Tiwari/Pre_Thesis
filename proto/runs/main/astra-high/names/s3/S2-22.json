@@ -1,0 +1,57 @@
+{
+  "id": "S2-22",
+  "answer": {
+    "method_summary": "I concatenated the two services and checked TH_DELAY at the bottleneck. A sustained admissible arrival stream shows that delay can grow indefinitely.",
+    "verdict": "no_finite_bound",
+    "value": null,
+    "b_out": null,
+    "r_out": null,
+    "reason": "The sustained rate 60 exceeds the bottleneck rate 50, violating TH_DELAY stability.",
+    "first_error_step": null,
+    "error_code": null,
+    "steps": [
+      {
+        "id": 1,
+        "claim": "The causal tandem has service pairs (80,0.6),(50,0.3); the input is TB(3,60).",
+        "justification_type": "DEFINITION",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [],
+        "result": null
+      },
+      {
+        "id": 2,
+        "claim": "Minimum rate is 50 and total latency is 0.6+0.3.",
+        "justification_type": "THEOREM",
+        "theorem_id": "TH_CONCAT",
+        "hypotheses": [
+          {
+            "name": "causal",
+            "satisfied_by": "Server maps arrivals to causal departures."
+          }
+        ],
+        "inputs": [
+          1
+        ],
+        "result": {
+          "kind": "curve",
+          "type": "rate_latency",
+          "R": 50,
+          "T": 0.9
+        }
+      },
+      {
+        "id": 3,
+        "claim": "Take arrivals of 60t kbit and exact rate-latency servers. Departures by t+d cannot exceed 50(t+d), so a fixed delay d would require 60t <= 50(t+d) for every t. This fails when t>5d.",
+        "justification_type": "ALGEBRA",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [
+          1,
+          2
+        ],
+        "result": null
+      }
+    ]
+  }
+}

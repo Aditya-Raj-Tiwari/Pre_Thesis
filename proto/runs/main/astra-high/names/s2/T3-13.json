@@ -1,0 +1,168 @@
+{
+  "id": "T3-13",
+  "answer": {
+    "method_summary": "I used TH_BLIND to isolate the cross flow at hop 1, then TH_OUTPUT to propagate its burst. With that downstream bucket I applied TH_BLIND at each hop for the interest flow, TH_CONCAT to its residual services, and TH_DELAY end to end.",
+    "verdict": "bound",
+    "value": 2.27091377091,
+    "b_out": null,
+    "r_out": null,
+    "reason": "",
+    "first_error_step": null,
+    "error_code": null,
+    "steps": [
+      {
+        "id": 1,
+        "claim": "Interest TB(4,8), cross TB(2,6), strict RL(80,0.6) then RL(20,0.6).",
+        "justification_type": "DEFINITION",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [],
+        "result": null
+      },
+      {
+        "id": 2,
+        "claim": "Hop 1 service to cross flow: latency (48+4)/72",
+        "justification_type": "THEOREM",
+        "theorem_id": "TH_BLIND",
+        "hypotheses": [
+          {
+            "name": "strict",
+            "satisfied_by": "The aggregate service is strict at this hop."
+          },
+          {
+            "name": "positive_rate",
+            "satisfied_by": "80-8=72 > 0"
+          }
+        ],
+        "inputs": [
+          1
+        ],
+        "result": {
+          "kind": "curve",
+          "type": "rate_latency",
+          "R": 72,
+          "T": 0.722222222222
+        }
+      },
+      {
+        "id": 3,
+        "claim": "Cross burst at hop 2 = 2+6*(52/72)=19/3; rate unchanged.",
+        "justification_type": "THEOREM",
+        "theorem_id": "TH_OUTPUT",
+        "hypotheses": [
+          {
+            "name": "causal",
+            "satisfied_by": "Departures are those of the traversed server."
+          },
+          {
+            "name": "stability",
+            "satisfied_by": "6 <= 72"
+          }
+        ],
+        "inputs": [
+          1,
+          2
+        ],
+        "result": {
+          "kind": "curve",
+          "type": "token_bucket",
+          "b": 6.33333333333,
+          "r": 6
+        }
+      },
+      {
+        "id": 4,
+        "claim": "Interest hop 1 latency (48+2)/74",
+        "justification_type": "THEOREM",
+        "theorem_id": "TH_BLIND",
+        "hypotheses": [
+          {
+            "name": "strict",
+            "satisfied_by": "The aggregate service is strict at this hop."
+          },
+          {
+            "name": "positive_rate",
+            "satisfied_by": "80-6=74 > 0"
+          }
+        ],
+        "inputs": [
+          1
+        ],
+        "result": {
+          "kind": "curve",
+          "type": "rate_latency",
+          "R": 74,
+          "T": 0.675675675676
+        }
+      },
+      {
+        "id": 5,
+        "claim": "Interest hop 2 latency (12+19/3)/14",
+        "justification_type": "THEOREM",
+        "theorem_id": "TH_BLIND",
+        "hypotheses": [
+          {
+            "name": "strict",
+            "satisfied_by": "The aggregate service is strict at this hop."
+          },
+          {
+            "name": "positive_rate",
+            "satisfied_by": "20-6=14 > 0"
+          }
+        ],
+        "inputs": [
+          1,
+          3
+        ],
+        "result": {
+          "kind": "curve",
+          "type": "rate_latency",
+          "R": 14,
+          "T": 1.30952380952
+        }
+      },
+      {
+        "id": 6,
+        "claim": "Take the minimum residual rate and add the residual latencies.",
+        "justification_type": "THEOREM",
+        "theorem_id": "TH_CONCAT",
+        "hypotheses": [],
+        "inputs": [
+          4,
+          5
+        ],
+        "result": {
+          "kind": "curve",
+          "type": "rate_latency",
+          "R": 14,
+          "T": 1.9851994852
+        }
+      },
+      {
+        "id": 7,
+        "claim": "D <= 50/74+(12+19/3)/14+4/14 ms.",
+        "justification_type": "THEOREM",
+        "theorem_id": "TH_DELAY",
+        "hypotheses": [
+          {
+            "name": "stability",
+            "satisfied_by": "8 <= 14"
+          },
+          {
+            "name": "positive_rate",
+            "satisfied_by": "The stated service rate is positive."
+          }
+        ],
+        "inputs": [
+          1,
+          6
+        ],
+        "result": {
+          "kind": "number",
+          "value": 2.27091377091,
+          "unit": "ms"
+        }
+      }
+    ]
+  }
+}

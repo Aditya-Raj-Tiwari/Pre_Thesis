@@ -1,0 +1,60 @@
+{
+  "id": "FC-03",
+  "answer": {
+    "method_summary": "I used TH_DELAY to compute the latency plus burst service time. An isolated full burst attains this delay at an exact rate-latency server.",
+    "verdict": "claim_false",
+    "value": null,
+    "b_out": null,
+    "r_out": null,
+    "reason": "The last bit of a 12 kbit burst can wait 0.7 ms, exceeding 0.6 ms.",
+    "first_error_step": null,
+    "error_code": null,
+    "steps": [
+      {
+        "id": 1,
+        "claim": "Input TB(12,1); service RL(20,0.1).",
+        "justification_type": "DEFINITION",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [],
+        "result": null
+      },
+      {
+        "id": 2,
+        "claim": "D <= 0.1+12/20=0.7 ms.",
+        "justification_type": "THEOREM",
+        "theorem_id": "TH_DELAY",
+        "hypotheses": [
+          {
+            "name": "stability",
+            "satisfied_by": "1 <= 20"
+          },
+          {
+            "name": "positive_rate",
+            "satisfied_by": "The stated service rate is positive."
+          }
+        ],
+        "inputs": [
+          1
+        ],
+        "result": {
+          "kind": "number",
+          "value": 0.7,
+          "unit": "ms"
+        }
+      },
+      {
+        "id": 3,
+        "claim": "An allowed server that waits 0.1 ms then drains the burst at 20 finishes at 0.7 ms.",
+        "justification_type": "ALGEBRA",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [
+          1,
+          2
+        ],
+        "result": null
+      }
+    ]
+  }
+}

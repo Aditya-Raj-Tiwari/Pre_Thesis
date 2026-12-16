@@ -1,0 +1,9 @@
+{"id":"FC-06","answer":{
+"method_summary":"Apply TH_BACKLOG after checking rate and stability. Construct a conforming arrival that continues during the allowed latency to exhibit backlog above the initial burst.",
+"verdict":"claim_false","value":null,"b_out":null,"r_out":null,"reason":"The 2 kbit burst can be followed by arrivals at 8 Mbit/s during the 0.3 ms latency. An admissible server with no service during that interval can accumulate 4.4 kbit of backlog.",
+"first_error_step":null,"error_code":null,
+"steps":[
+{"id":1,"claim":"The flow has bucket (2,8), the service is (80,0.3), and the claim is backlog at most 2 kbit.","justification_type":"DEFINITION","theorem_id":null,"hypotheses":[],"inputs":[],"result":{"kind":"curve","type":"token_bucket","b":2.00000,"r":8.00000}},
+{"id":2,"claim":"The backlog bound is 2+8*0.3=4.4 kbit.","justification_type":"THEOREM","theorem_id":"TH_BACKLOG","hypotheses":[{"name":"positive_rate","satisfied_by":"80>0."},{"name":"stability","satisfied_by":"8<=80."}],"inputs":[1],"result":{"kind":"number","value":4.40000,"unit":"kbit"}},
+{"id":3,"claim":"Send a 2 kbit burst at time zero and then send at 8 kbit/ms, which conforms to the bucket. A server on vacation for the first 0.3 ms and serving at 80 kbit/ms thereafter whenever backlogged meets the service curve because at most 0.3 ms of any backlogged interval is lost. At 0.3 ms backlog is 2+8*0.3=4.4 kbit.","justification_type":"ALGEBRA","theorem_id":null,"hypotheses":[],"inputs":[1],"result":{"kind":"number","value":4.40000,"unit":"kbit"}}
+]}}

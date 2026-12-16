@@ -1,0 +1,9 @@
+{"id":"FC-03","answer":{
+"method_summary":"Apply TH_DELAY after checking positive rate and stability. Verify that a conforming full burst and a server that waits through the allowed latency can achieve the resulting delay.",
+"verdict":"claim_false","value":null,"b_out":null,"r_out":null,"reason":"The stable rate-latency bound is 0.7 ms and a conforming burst can attain it at the specified service rate and latency. This exceeds 0.6 ms.",
+"first_error_step":null,"error_code":null,
+"steps":[
+{"id":1,"claim":"The flow bucket is (12,1), the service is (20,0.1), and the claim is delay at most 0.6 ms.","justification_type":"DEFINITION","theorem_id":null,"hypotheses":[],"inputs":[],"result":{"kind":"curve","type":"token_bucket","b":12.0000,"r":1.00000}},
+{"id":2,"claim":"The guaranteed delay bound is 0.1+12/20=0.7 ms.","justification_type":"THEOREM","theorem_id":"TH_DELAY","hypotheses":[{"name":"positive_rate","satisfied_by":"20>0."},{"name":"stability","satisfied_by":"1<=20."}],"inputs":[1],"result":{"kind":"number","value":0.700000,"unit":"ms"}},
+{"id":3,"claim":"A single 12 kbit burst at time zero conforms. A FIFO server on vacation for the initial 0.1 ms and serving at 20 kbit/ms thereafter whenever backlogged meets the service curve: at most 0.1 ms of any backlogged interval is lost. The burst completes at 0.1+12/20=0.7 ms, and even at 0.6 ms only 10 kbit has departed.","justification_type":"ALGEBRA","theorem_id":null,"hypotheses":[],"inputs":[1,2],"result":{"kind":"number","value":0.700000,"unit":"ms"}}
+]}}

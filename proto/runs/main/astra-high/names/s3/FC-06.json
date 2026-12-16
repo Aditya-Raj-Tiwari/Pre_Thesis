@@ -1,0 +1,60 @@
+{
+  "id": "FC-06",
+  "answer": {
+    "method_summary": "I applied TH_BACKLOG to include arrivals during service latency. A burst followed by sustained arrivals attains this backlog.",
+    "verdict": "claim_false",
+    "value": null,
+    "b_out": null,
+    "r_out": null,
+    "reason": "The proposed bound omits the additional 2.4 kbit arriving during latency.",
+    "first_error_step": null,
+    "error_code": null,
+    "steps": [
+      {
+        "id": 1,
+        "claim": "TB(2,8) crosses RL(80,0.3).",
+        "justification_type": "DEFINITION",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [],
+        "result": null
+      },
+      {
+        "id": 2,
+        "claim": "Backlog <= 2+8*0.3=4.4 kbit.",
+        "justification_type": "THEOREM",
+        "theorem_id": "TH_BACKLOG",
+        "hypotheses": [
+          {
+            "name": "stability",
+            "satisfied_by": "8 < 80"
+          },
+          {
+            "name": "positive_rate",
+            "satisfied_by": "80 > 0"
+          }
+        ],
+        "inputs": [
+          1
+        ],
+        "result": {
+          "kind": "number",
+          "value": 4.4,
+          "unit": "kbit"
+        }
+      },
+      {
+        "id": 3,
+        "claim": "An initial 2 kbit burst and 8 Mbit/s sustained input can accumulate for 0.3 ms before service starts, reaching 4.4 kbit.",
+        "justification_type": "ALGEBRA",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [
+          1,
+          2
+        ],
+        "result": null
+      }
+    ]
+  }
+}

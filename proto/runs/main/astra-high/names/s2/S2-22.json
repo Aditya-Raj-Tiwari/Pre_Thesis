@@ -1,0 +1,52 @@
+{
+  "id": "S2-22",
+  "answer": {
+    "method_summary": "I combined the two service curves with TH_CONCAT and checked stability for TH_DELAY. A sustained admissible input overloads a second server operating at its guaranteed rate.",
+    "verdict": "no_finite_bound",
+    "value": null,
+    "b_out": null,
+    "r_out": null,
+    "reason": "The input rate 60 exceeds the bottleneck rate 50.",
+    "first_error_step": null,
+    "error_code": null,
+    "steps": [
+      {
+        "id": 1,
+        "claim": "TB(3,60) crosses causal RL(80,0.6) then RL(50,0.3).",
+        "justification_type": "DEFINITION",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [],
+        "result": null
+      },
+      {
+        "id": 2,
+        "claim": "min(80,50)=50 and 0.6+0.3=0.9.",
+        "justification_type": "THEOREM",
+        "theorem_id": "TH_CONCAT",
+        "hypotheses": [],
+        "inputs": [
+          1
+        ],
+        "result": {
+          "kind": "curve",
+          "type": "rate_latency",
+          "R": 50,
+          "T": 0.9
+        }
+      },
+      {
+        "id": 3,
+        "claim": "60>50 violates TH_DELAY stability. With constant input 60, first server passing that rate after its latency, and second server serving at 50, the queue grows at 10 kbit/ms and delay grows without bound.",
+        "justification_type": "ALGEBRA",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [
+          1,
+          2
+        ],
+        "result": null
+      }
+    ]
+  }
+}

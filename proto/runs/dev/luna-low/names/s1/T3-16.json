@@ -1,0 +1,1 @@
+{"id":"T3-16","answer":{"verdict":"bound","value":5.20842,"b_out":null,"r_out":null,"reason":"","first_error_step":null,"error_code":null,"steps":[{"id":1,"claim":"Apply the listed theorem to the given curves.","justification_type":"THEOREM","theorem_id":"TH_DELAY","hypotheses":[],"inputs":[],"result":{"kind":"number","value":5.20842,"unit":"ms"}}]}}

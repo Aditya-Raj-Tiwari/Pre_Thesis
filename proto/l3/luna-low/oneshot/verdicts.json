@@ -1,0 +1,39 @@
+{
+ "frozen_ok": true,
+ "P1": [
+  "FAILED",
+  "/var/folders/f5/nxyvydbs2t97tpnlvjrtvpjc0000gn/T/tmpdxzux2xu/x.lean:12:4: error: linarith failed to find a contradiction"
+ ],
+ "P2": [
+  "FAILED",
+  "/var/folders/f5/nxyvydbs2t97tpnlvjrtvpjc0000gn/T/tmp4i6cxn2k/x.lean:14:46: error: linarith failed to find a contradiction"
+ ],
+ "P3": [
+  "FAILED",
+  "/var/folders/f5/nxyvydbs2t97tpnlvjrtvpjc0000gn/T/tmp9fd_3caj/x.lean:6:41: error: linarith failed to find a contradiction"
+ ],
+ "P4": [
+  "FAILED",
+  "/var/folders/f5/nxyvydbs2t97tpnlvjrtvpjc0000gn/T/tmp3t6181_4/x.lean:12:13: error(lean.unknownIdentifier): Unknown identifier `max_nonneg`"
+ ],
+ "P5": [
+  "REJECTED",
+  "forbidden token sorry"
+ ],
+ "P6": [
+  "FAILED",
+  "/var/folders/f5/nxyvydbs2t97tpnlvjrtvpjc0000gn/T/tmp4rucx69r/x.lean:10:37: error: Application type mismatch: The argument"
+ ],
+ "P7": [
+  "REJECTED",
+  "forbidden token sorry"
+ ],
+ "P8": [
+  "FAILED",
+  "/var/folders/f5/nxyvydbs2t97tpnlvjrtvpjc0000gn/T/tmpj3n56wde/x.lean:13:70: error: linarith failed to find a contradiction"
+ ],
+ "P9": [
+  "FAILED",
+  "/var/folders/f5/nxyvydbs2t97tpnlvjrtvpjc0000gn/T/tmpokn5ij87/x.lean:11:53: error: unsolved goals"
+ ]
+}

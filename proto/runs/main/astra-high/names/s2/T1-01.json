@@ -1,0 +1,48 @@
+{
+  "id": "T1-01",
+  "answer": {
+    "method_summary": "I used TH_DELAY for the stable bucket and server. The latency adds to the time needed to serve the burst.",
+    "verdict": "bound",
+    "value": 0.5375,
+    "b_out": null,
+    "r_out": null,
+    "reason": "",
+    "first_error_step": null,
+    "error_code": null,
+    "steps": [
+      {
+        "id": 1,
+        "claim": "The input is TB(3,3) and the causal server offers RL(80,0.5).",
+        "justification_type": "DEFINITION",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [],
+        "result": null
+      },
+      {
+        "id": 2,
+        "claim": "D <= 0.5+3/80 = 0.5375 ms.",
+        "justification_type": "THEOREM",
+        "theorem_id": "TH_DELAY",
+        "hypotheses": [
+          {
+            "name": "stability",
+            "satisfied_by": "3 <= 80"
+          },
+          {
+            "name": "positive_rate",
+            "satisfied_by": "The stated service rate is positive."
+          }
+        ],
+        "inputs": [
+          1
+        ],
+        "result": {
+          "kind": "number",
+          "value": 0.5375,
+          "unit": "ms"
+        }
+      }
+    ]
+  }
+}

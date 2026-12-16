@@ -1,0 +1,11 @@
+{"id":"FC-05","answer":{
+"method_summary":"Use TH_TB_SUM and then TH_FIFO_AGG to compute the guarantee for flow 1. Check the claim against a FIFO trace in which the second flow's burst is already queued when flow 1 arrives.",
+"verdict":"claim_false","value":null,"b_out":null,"r_out":null,"reason":"FIFO can place the second flow's burst ahead of flow 1. In a conforming trace this gives flow 1 a delay of 0.89 ms, above 0.65 ms.",
+"first_error_step":null,"error_code":null,
+"steps":[
+{"id":1,"claim":"Flows 1 and 2 have buckets (3,5) and (5,2), and share FIFO aggregate service (20,0.5). The claim is 0.65 ms for flow 1.","justification_type":"DEFINITION","theorem_id":null,"hypotheses":[],"inputs":[],"result":null},
+{"id":2,"claim":"The two buckets sum to (3+5,5+2)=(8,7).","justification_type":"THEOREM","theorem_id":"TH_TB_SUM","hypotheses":[],"inputs":[1],"result":{"kind":"curve","type":"token_bucket","b":8.00000,"r":7.00000}},
+{"id":3,"claim":"The FIFO aggregate delay bound for flow 1 is 0.5+8/20=0.9 ms.","justification_type":"THEOREM","theorem_id":"TH_FIFO_AGG","hypotheses":[{"name":"fifo","satisfied_by":"The server is FIFO."},{"name":"positive_rate","satisfied_by":"20>0."},{"name":"stability","satisfied_by":"7<=20."}],"inputs":[1,2],"result":{"kind":"number","value":0.900000,"unit":"ms"}},
+{"id":4,"claim":"Take one 5 kbit flow 2 burst at time zero and one 3 kbit flow 1 burst at 0.01 ms. Both conform. Use a FIFO server on vacation for the first 0.5 ms and serving at 20 kbit/ms thereafter whenever backlogged. This meets the service curve since no backlogged interval loses more than 0.5 ms of rate-20 service.","justification_type":"ALGEBRA","theorem_id":null,"hypotheses":[],"inputs":[1],"result":null},
+{"id":5,"claim":"FIFO puts the entire flow 2 burst ahead of flow 1. Flow 1 finishes at 0.5+(5+3)/20=0.9 ms, and its last bit has delay 0.9-0.01=0.89 ms, which exceeds 0.65 ms.","justification_type":"ALGEBRA","theorem_id":null,"hypotheses":[],"inputs":[4],"result":{"kind":"number","value":0.890000,"unit":"ms"}}
+]}}

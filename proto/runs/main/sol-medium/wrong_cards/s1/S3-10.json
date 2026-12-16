@@ -1,0 +1,7 @@
+{"id":"S3-10","answer":{
+"method_summary":"Check whether the shared aggregate services support TH_BLIND or TH_FIFO_AGG. Neither theorem can transfer these guarantees to the individual flow under the stated hypotheses.",
+"verdict":"cannot_conclude","value":null,"b_out":null,"r_out":null,"reason":"TH_BLIND needs strict aggregate service, which is unspecified at both servers. TH_FIFO_AGG needs FIFO scheduling, which is also unspecified.",
+"first_error_step":null,"error_code":null,
+"steps":[
+{"id":1,"claim":"The entry bucket is (8,3). The shared servers offer aggregate curves (50,0.4) and (20,0.4) with local cross buckets (20,5) and (12,8). Neither strict service nor FIFO scheduling is given.","justification_type":"DEFINITION","theorem_id":null,"hypotheses":[],"inputs":[],"result":{"kind":"curve","type":"token_bucket","b":8.00000,"r":3.00000}}
+]}}

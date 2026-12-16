@@ -1,0 +1,48 @@
+{
+  "id": "T1-02",
+  "answer": {
+    "method_summary": "I applied TH_BACKLOG to the stable input. During latency the arrivals can add to the initial burst.",
+    "verdict": "bound",
+    "value": 4,
+    "b_out": null,
+    "r_out": null,
+    "reason": "",
+    "first_error_step": null,
+    "error_code": null,
+    "steps": [
+      {
+        "id": 1,
+        "claim": "The input is TB(3,2) and service is RL(80,0.5).",
+        "justification_type": "DEFINITION",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [],
+        "result": null
+      },
+      {
+        "id": 2,
+        "claim": "B <= 3+2*0.5 = 4 kbit.",
+        "justification_type": "THEOREM",
+        "theorem_id": "TH_BACKLOG",
+        "hypotheses": [
+          {
+            "name": "stability",
+            "satisfied_by": "2 <= 80"
+          },
+          {
+            "name": "positive_rate",
+            "satisfied_by": "80 > 0"
+          }
+        ],
+        "inputs": [
+          1
+        ],
+        "result": {
+          "kind": "number",
+          "value": 4,
+          "unit": "kbit"
+        }
+      }
+    ]
+  }
+}

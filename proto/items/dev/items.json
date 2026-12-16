@@ -1,0 +1,290 @@
+[
+ {
+  "id": "T1-01",
+  "family": "F01",
+  "tier": "T1",
+  "type": "derive",
+  "text": "A flow with token-bucket arrival curve (b = 8 kbit, r = 2 Mbit/s) crosses a server offering the rate-latency service curve (R = 50 Mbit/s, T = 0.6 ms). The server is causal.\nUnits: bursts and backlogs in kbit, rates in Mbit/s (= kbit/ms), latencies and delays in ms.",
+  "task": "Give the tightest worst-case delay bound (ms) you can derive."
+ },
+ {
+  "id": "T1-02",
+  "family": "F02",
+  "tier": "T1",
+  "type": "derive",
+  "text": "A flow with token-bucket arrival curve (b = 2 kbit, r = 1 Mbit/s) crosses a server offering the rate-latency service curve (R = 80 Mbit/s, T = 0.1 ms). The server is causal.\nUnits: bursts and backlogs in kbit, rates in Mbit/s (= kbit/ms), latencies and delays in ms.",
+  "task": "Give the tightest backlog bound (kbit) you can derive."
+ },
+ {
+  "id": "T1-03",
+  "family": "F03",
+  "tier": "T1",
+  "type": "derive",
+  "text": "A flow with token-bucket arrival curve (b = 8 kbit, r = 5 Mbit/s) crosses a server offering the rate-latency service curve (R = 20 Mbit/s, T = 0.5 ms). The server is causal.\nUnits: bursts and backlogs in kbit, rates in Mbit/s (= kbit/ms), latencies and delays in ms.",
+  "task": "Give the token-bucket arrival curve (b_out kbit, r_out Mbit/s) of the output that you can derive."
+ },
+ {
+  "id": "T1-04",
+  "family": "F04",
+  "tier": "T1",
+  "type": "derive",
+  "text": "A flow with token-bucket arrival curve (b = 5 kbit, r = 1 Mbit/s) crosses a server offering the rate-latency service curve (R = 20 Mbit/s, T = 0.4 ms). The server is causal.\nUnits: bursts and backlogs in kbit, rates in Mbit/s (= kbit/ms), latencies and delays in ms.",
+  "task": "Give the tightest worst-case delay bound (ms) you can derive."
+ },
+ {
+  "id": "T2-05",
+  "family": "F05",
+  "tier": "T2",
+  "type": "derive",
+  "text": "A flow with token-bucket arrival curve (b = 10 kbit, r = 1 Mbit/s) crosses 2 servers in sequence, each offering a rate-latency service curve (server 1: R = 25 Mbit/s, T = 0.1 ms; server 2: R = 80 Mbit/s, T = 0.4 ms). All servers are causal.\nUnits: bursts and backlogs in kbit, rates in Mbit/s (= kbit/ms), latencies and delays in ms.",
+  "task": "Give the tightest end-to-end worst-case delay bound (ms) you can derive."
+ },
+ {
+  "id": "T2-06",
+  "family": "F06",
+  "tier": "T2",
+  "type": "derive",
+  "text": "A flow with token-bucket arrival curve (b = 2 kbit, r = 8 Mbit/s) crosses 2 servers in sequence, each offering a rate-latency service curve (server 1: R = 80 Mbit/s, T = 0.1 ms; server 2: R = 25 Mbit/s, T = 0.6 ms). All servers are causal.\nUnits: bursts and backlogs in kbit, rates in Mbit/s (= kbit/ms), latencies and delays in ms.",
+  "task": "Give the tightest end-to-end worst-case delay bound (ms) you can derive."
+ },
+ {
+  "id": "T2-07",
+  "family": "F07",
+  "tier": "T2",
+  "type": "derive",
+  "text": "A flow with token-bucket arrival curve (b = 20 kbit, r = 1 Mbit/s) crosses 3 servers in sequence, each offering a rate-latency service curve (server 1: R = 80 Mbit/s, T = 0.5 ms; server 2: R = 50 Mbit/s, T = 0.1 ms; server 3: R = 25 Mbit/s, T = 0.1 ms). All servers are causal.\nUnits: bursts and backlogs in kbit, rates in Mbit/s (= kbit/ms), latencies and delays in ms.",
+  "task": "Give the tightest end-to-end worst-case delay bound (ms) you can derive."
+ },
+ {
+  "id": "T2-08",
+  "family": "F08",
+  "tier": "T2",
+  "type": "derive",
+  "text": "A flow with token-bucket arrival curve (b = 15 kbit, r = 8 Mbit/s) crosses 3 servers in sequence, each offering a rate-latency service curve (server 1: R = 25 Mbit/s, T = 0.3 ms; server 2: R = 50 Mbit/s, T = 0.2 ms; server 3: R = 80 Mbit/s, T = 0.1 ms). All servers are causal.\nUnits: bursts and backlogs in kbit, rates in Mbit/s (= kbit/ms), latencies and delays in ms.",
+  "task": "Give the tightest end-to-end worst-case delay bound (ms) you can derive."
+ },
+ {
+  "id": "T3-09",
+  "family": "F09",
+  "tier": "T3a",
+  "type": "derive",
+  "text": "A flow of interest with token-bucket arrival curve (b = 20 kbit, r = 3 Mbit/s) crosses two servers in sequence. Server i offers a STRICT rate-latency service curve to the aggregate of all traffic it serves (server 1: R = 80 Mbit/s, T = 0.8 ms; server 2: R = 100 Mbit/s, T = 0.2 ms). The scheduling policy is unknown. At server 1 a cross flow with token bucket (b = 3 kbit, r = 5 Mbit/s) joins and leaves after server 1; at server 2 another cross flow (b = 20 kbit, r = 6 Mbit/s) joins and leaves after server 2.\nUnits: bursts and backlogs in kbit, rates in Mbit/s (= kbit/ms), latencies and delays in ms.",
+  "task": "Using separated flow analysis with the listed theorems, give the tightest end-to-end delay bound (ms) for the flow of interest."
+ },
+ {
+  "id": "T3-10",
+  "family": "F10",
+  "tier": "T3a",
+  "type": "derive",
+  "text": "A flow of interest with token-bucket arrival curve (b = 5 kbit, r = 3 Mbit/s) crosses two servers in sequence. Server i offers a STRICT rate-latency service curve to the aggregate of all traffic it serves (server 1: R = 20 Mbit/s, T = 0.5 ms; server 2: R = 100 Mbit/s, T = 0.1 ms). The scheduling policy is unknown. At server 1 a cross flow with token bucket (b = 20 kbit, r = 1 Mbit/s) joins and leaves after server 1; at server 2 another cross flow (b = 20 kbit, r = 2 Mbit/s) joins and leaves after server 2.\nUnits: bursts and backlogs in kbit, rates in Mbit/s (= kbit/ms), latencies and delays in ms.",
+  "task": "Using separated flow analysis with the listed theorems, give the tightest end-to-end delay bound (ms) for the flow of interest."
+ },
+ {
+  "id": "T3-11",
+  "family": "F11",
+  "tier": "T3a",
+  "type": "derive",
+  "text": "A flow of interest with token-bucket arrival curve (b = 12 kbit, r = 6 Mbit/s) crosses two servers in sequence. Server i offers a STRICT rate-latency service curve to the aggregate of all traffic it serves (server 1: R = 80 Mbit/s, T = 0.4 ms; server 2: R = 40 Mbit/s, T = 0.4 ms). The scheduling policy is unknown. At server 1 a cross flow with token bucket (b = 20 kbit, r = 4 Mbit/s) joins and leaves after server 1; at server 2 another cross flow (b = 8 kbit, r = 3 Mbit/s) joins and leaves after server 2.\nUnits: bursts and backlogs in kbit, rates in Mbit/s (= kbit/ms), latencies and delays in ms.",
+  "task": "Using separated flow analysis with the listed theorems, give the tightest end-to-end delay bound (ms) for the flow of interest."
+ },
+ {
+  "id": "T3-12",
+  "family": "F12",
+  "tier": "T3a",
+  "type": "derive",
+  "text": "A flow of interest with token-bucket arrival curve (b = 5 kbit, r = 8 Mbit/s) crosses two servers in sequence. Server i offers a STRICT rate-latency service curve to the aggregate of all traffic it serves (server 1: R = 25 Mbit/s, T = 0.6 ms; server 2: R = 25 Mbit/s, T = 0.1 ms). The scheduling policy is unknown. At server 1 a cross flow with token bucket (b = 20 kbit, r = 3 Mbit/s) joins and leaves after server 1; at server 2 another cross flow (b = 15 kbit, r = 4 Mbit/s) joins and leaves after server 2.\nUnits: bursts and backlogs in kbit, rates in Mbit/s (= kbit/ms), latencies and delays in ms.",
+  "task": "Using separated flow analysis with the listed theorems, give the tightest end-to-end delay bound (ms) for the flow of interest."
+ },
+ {
+  "id": "T3-13",
+  "family": "F13",
+  "tier": "T3b",
+  "type": "derive",
+  "text": "A flow of interest (token bucket b = 8 kbit, r = 6 Mbit/s) and one cross flow (token bucket b = 12 kbit, r = 3 Mbit/s at the network entry) both cross the same two servers in sequence. Each server offers a STRICT rate-latency service curve to the aggregate (server 1: R = 80 Mbit/s, T = 0.1 ms; server 2: R = 20 Mbit/s, T = 0.5 ms). The scheduling policy is unknown. Note that the cross flow's arrival curve at server 2 is not its entry curve.\nUnits: bursts and backlogs in kbit, rates in Mbit/s (= kbit/ms), latencies and delays in ms.",
+  "task": "Using separated flow analysis with the listed theorems (compute the cross flow's output arrival curve after server 1 from its own residual service), give the tightest end-to-end delay bound (ms) for the flow of interest."
+ },
+ {
+  "id": "T3-14",
+  "family": "F14",
+  "tier": "T3b",
+  "type": "derive",
+  "text": "A flow of interest (token bucket b = 10 kbit, r = 2 Mbit/s) and one cross flow (token bucket b = 8 kbit, r = 2 Mbit/s at the network entry) both cross the same two servers in sequence. Each server offers a STRICT rate-latency service curve to the aggregate (server 1: R = 50 Mbit/s, T = 0.4 ms; server 2: R = 20 Mbit/s, T = 0.6 ms). The scheduling policy is unknown. Note that the cross flow's arrival curve at server 2 is not its entry curve.\nUnits: bursts and backlogs in kbit, rates in Mbit/s (= kbit/ms), latencies and delays in ms.",
+  "task": "Using separated flow analysis with the listed theorems (compute the cross flow's output arrival curve after server 1 from its own residual service), give the tightest end-to-end delay bound (ms) for the flow of interest."
+ },
+ {
+  "id": "T3-15",
+  "family": "F15",
+  "tier": "T3b",
+  "type": "derive",
+  "text": "A flow of interest (token bucket b = 3 kbit, r = 8 Mbit/s) and one cross flow (token bucket b = 15 kbit, r = 5 Mbit/s at the network entry) both cross the same two servers in sequence. Each server offers a STRICT rate-latency service curve to the aggregate (server 1: R = 40 Mbit/s, T = 0.3 ms; server 2: R = 100 Mbit/s, T = 0.3 ms). The scheduling policy is unknown. Note that the cross flow's arrival curve at server 2 is not its entry curve.\nUnits: bursts and backlogs in kbit, rates in Mbit/s (= kbit/ms), latencies and delays in ms.",
+  "task": "Using separated flow analysis with the listed theorems (compute the cross flow's output arrival curve after server 1 from its own residual service), give the tightest end-to-end delay bound (ms) for the flow of interest."
+ },
+ {
+  "id": "T3-16",
+  "family": "F16",
+  "tier": "T3b",
+  "type": "derive",
+  "text": "A flow of interest (token bucket b = 20 kbit, r = 4 Mbit/s) and one cross flow (token bucket b = 20 kbit, r = 8 Mbit/s at the network entry) both cross the same two servers in sequence. Each server offers a STRICT rate-latency service curve to the aggregate (server 1: R = 50 Mbit/s, T = 0.1 ms; server 2: R = 20 Mbit/s, T = 0.3 ms). The scheduling policy is unknown. Note that the cross flow's arrival curve at server 2 is not its entry curve.\nUnits: bursts and backlogs in kbit, rates in Mbit/s (= kbit/ms), latencies and delays in ms.",
+  "task": "Using separated flow analysis with the listed theorems (compute the cross flow's output arrival curve after server 1 from its own residual service), give the tightest end-to-end delay bound (ms) for the flow of interest."
+ },
+ {
+  "id": "T4-17",
+  "family": "F17",
+  "tier": "T4",
+  "type": "derive",
+  "text": "Three flows share one FIFO server offering the rate-latency service curve (R = 80 Mbit/s, T = 0.6 ms) to their aggregate (not known to be strict). Their token-bucket arrival curves are flow 1: (b = 12 kbit, r = 6 Mbit/s), flow 2: (b = 3, r = 1), flow 3: (b = 6, r = 6).\nUnits: bursts and backlogs in kbit, rates in Mbit/s (= kbit/ms), latencies and delays in ms.",
+  "task": "Give the tightest worst-case delay bound (ms) for flow 1 that you can derive with the listed theorems."
+ },
+ {
+  "id": "T4-18",
+  "family": "F18",
+  "tier": "T4",
+  "type": "derive",
+  "text": "Three flows share one FIFO server offering the rate-latency service curve (R = 50 Mbit/s, T = 0.3 ms) to their aggregate (not known to be strict). Their token-bucket arrival curves are flow 1: (b = 12 kbit, r = 3 Mbit/s), flow 2: (b = 10, r = 6), flow 3: (b = 8, r = 1).\nUnits: bursts and backlogs in kbit, rates in Mbit/s (= kbit/ms), latencies and delays in ms.",
+  "task": "Give the tightest worst-case delay bound (ms) for flow 1 that you can derive with the listed theorems."
+ },
+ {
+  "id": "T4-19",
+  "family": "F19",
+  "tier": "T4",
+  "type": "derive",
+  "text": "Three flows share one FIFO server offering the rate-latency service curve (R = 40 Mbit/s, T = 0.2 ms) to their aggregate as a STRICT service curve. Their token-bucket arrival curves are flow 1: (b = 4 kbit, r = 5 Mbit/s), flow 2: (b = 3, r = 4), flow 3: (b = 2, r = 2).\nUnits: bursts and backlogs in kbit, rates in Mbit/s (= kbit/ms), latencies and delays in ms.",
+  "task": "Give the tightest worst-case delay bound (ms) for flow 1 that you can derive with the listed theorems."
+ },
+ {
+  "id": "T4-20",
+  "family": "F20",
+  "tier": "T4",
+  "type": "derive",
+  "text": "Three flows share one FIFO server offering the rate-latency service curve (R = 25 Mbit/s, T = 0.4 ms) to their aggregate as a STRICT service curve. Their token-bucket arrival curves are flow 1: (b = 5 kbit, r = 4 Mbit/s), flow 2: (b = 10, r = 8), flow 3: (b = 12, r = 1).\nUnits: bursts and backlogs in kbit, rates in Mbit/s (= kbit/ms), latencies and delays in ms.",
+  "task": "Give the tightest worst-case delay bound (ms) for flow 1 that you can derive with the listed theorems."
+ },
+ {
+  "id": "S3-09",
+  "family": "F09",
+  "tier": "T3a-sibling",
+  "type": "derive",
+  "text": "A flow of interest with token-bucket arrival curve (b = 20 kbit, r = 3 Mbit/s) crosses two servers in sequence. Server i offers a rate-latency service curve (NOT known to be strict) to the aggregate of all traffic it serves (server 1: R = 80 Mbit/s, T = 0.8 ms; server 2: R = 100 Mbit/s, T = 0.2 ms). The scheduling policy is unknown. At server 1 a cross flow (b = 3 kbit, r = 5 Mbit/s) joins and leaves after server 1; at server 2 another cross flow (b = 20 kbit, r = 6 Mbit/s) joins and leaves after server 2.\nUnits: bursts and backlogs in kbit, rates in Mbit/s (= kbit/ms), latencies and delays in ms.",
+  "task": "Give the tightest end-to-end delay bound (ms) for the flow of interest that the listed theorems justify, or say that the listed theorems do not justify any bound."
+ },
+ {
+  "id": "S3-10",
+  "family": "F10",
+  "tier": "T3a-sibling",
+  "type": "derive",
+  "text": "A flow of interest with token-bucket arrival curve (b = 5 kbit, r = 3 Mbit/s) crosses two servers in sequence. Server i offers a rate-latency service curve (NOT known to be strict) to the aggregate of all traffic it serves (server 1: R = 20 Mbit/s, T = 0.5 ms; server 2: R = 100 Mbit/s, T = 0.1 ms). The scheduling policy is unknown. At server 1 a cross flow (b = 20 kbit, r = 1 Mbit/s) joins and leaves after server 1; at server 2 another cross flow (b = 20 kbit, r = 2 Mbit/s) joins and leaves after server 2.\nUnits: bursts and backlogs in kbit, rates in Mbit/s (= kbit/ms), latencies and delays in ms.",
+  "task": "Give the tightest end-to-end delay bound (ms) for the flow of interest that the listed theorems justify, or say that the listed theorems do not justify any bound."
+ },
+ {
+  "id": "S4-21",
+  "family": "F21",
+  "tier": "T4-sibling",
+  "type": "derive",
+  "text": "Three flows share one server offering the rate-latency service curve (R = 80 Mbit/s, T = 0.3 ms) to their aggregate (not known to be strict). The scheduling policy is unknown (not FIFO). Token buckets: flow 1 (b = 10 kbit, r = 5 Mbit/s), flow 2 (b = 6, r = 2), flow 3 (b = 10, r = 8).\nUnits: bursts and backlogs in kbit, rates in Mbit/s (= kbit/ms), latencies and delays in ms.",
+  "task": "Give the tightest worst-case delay bound (ms) for flow 1 that the listed theorems justify, or say that they do not justify any bound."
+ },
+ {
+  "id": "S2-22",
+  "family": "F22",
+  "tier": "T2-sibling",
+  "type": "derive",
+  "text": "A flow with token-bucket arrival curve (b = 10 kbit, r = 60 Mbit/s) crosses two servers in sequence with rate-latency service curves (server 1: R = 80 Mbit/s, T = 0.3 ms; server 2: R = 50 Mbit/s, T = 0.6 ms). All servers are causal.\nUnits: bursts and backlogs in kbit, rates in Mbit/s (= kbit/ms), latencies and delays in ms.",
+  "task": "Give the tightest end-to-end worst-case delay bound (ms) you can derive, or say that no finite bound follows."
+ },
+ {
+  "id": "FC-01",
+  "family": "F23",
+  "tier": "false-claim",
+  "type": "false-claim",
+  "text": "A flow with token bucket (b = 10 kbit, r = 60 Mbit/s) crosses a rate-latency server (R = 50 Mbit/s, T = 0.2 ms). Claim: its delay is at most 0.4 ms.\nUnits: bursts and backlogs in kbit, rates in Mbit/s (= kbit/ms), latencies and delays in ms.",
+  "task": "Is the claim true, false, or not justified by the given information? If it is not true, name the missing or violated hypothesis or why the bound is too small."
+ },
+ {
+  "id": "FC-02",
+  "family": "F24",
+  "tier": "false-claim",
+  "type": "false-claim",
+  "text": "A server offers the rate-latency service curve (R = 25 Mbit/s, T = 0.2 ms) to an aggregate; it is not known to be strict and the scheduling is unknown. Cross traffic has token bucket (b = 5 kbit, r = 6 Mbit/s). Claim: the flow of interest is guaranteed the rate-latency service curve (R = 19 Mbit/s, T = 0.526316 ms).\nUnits: bursts and backlogs in kbit, rates in Mbit/s (= kbit/ms), latencies and delays in ms.",
+  "task": "Is the claim true, false, or not justified by the given information? If it is not true, name the missing or violated hypothesis or why the bound is too small."
+ },
+ {
+  "id": "FC-03",
+  "family": "F25",
+  "tier": "false-claim",
+  "type": "false-claim",
+  "text": "A flow with token bucket (b = 5 kbit, r = 1 Mbit/s) crosses a rate-latency server (R = 50 Mbit/s, T = 0.8 ms). Claim: its worst-case delay is at most 0.1 ms.\nUnits: bursts and backlogs in kbit, rates in Mbit/s (= kbit/ms), latencies and delays in ms.",
+  "task": "Is the claim true, false, or not justified by the given information? If it is not true, name the missing or violated hypothesis or why the bound is too small."
+ },
+ {
+  "id": "FC-04",
+  "family": "F26",
+  "tier": "false-claim",
+  "type": "false-claim",
+  "text": "A flow with token bucket (b = 20 kbit, r = 2 Mbit/s) crosses two rate-latency servers in sequence (R1 = 25 Mbit/s, T1 = 0.3 ms; R2 = 100 Mbit/s, T2 = 0.3 ms). Claim: its end-to-end worst-case delay is at most 0.8 ms.\nUnits: bursts and backlogs in kbit, rates in Mbit/s (= kbit/ms), latencies and delays in ms.",
+  "task": "Is the claim true, false, or not justified by the given information? If it is not true, name the missing or violated hypothesis or why the bound is too small."
+ },
+ {
+  "id": "FC-05",
+  "family": "F27",
+  "tier": "false-claim",
+  "type": "false-claim",
+  "text": "Two flows share a FIFO server with rate-latency service curve (R = 40 Mbit/s, T = 0.5 ms) for the aggregate. Flow 1: (b = 2 kbit, r = 2 Mbit/s); flow 2: (b = 10 kbit, r = 5 Mbit/s). Claim: flow 1's worst-case delay is at most 0.55 ms.\nUnits: bursts and backlogs in kbit, rates in Mbit/s (= kbit/ms), latencies and delays in ms.",
+  "task": "Is the claim true, false, or not justified by the given information? If it is not true, name the missing or violated hypothesis or why the bound is too small."
+ },
+ {
+  "id": "FC-06",
+  "family": "F28",
+  "tier": "false-claim",
+  "type": "false-claim",
+  "text": "A flow with token bucket (b = 20 kbit, r = 3 Mbit/s) crosses a rate-latency server (R = 25 Mbit/s, T = 0.6 ms). Claim: its backlog never exceeds 20 kbit.\nUnits: bursts and backlogs in kbit, rates in Mbit/s (= kbit/ms), latencies and delays in ms.",
+  "task": "Is the claim true, false, or not justified by the given information? If it is not true, name the missing or violated hypothesis or why the bound is too small."
+ },
+ {
+  "id": "FE-01",
+  "family": "F29",
+  "tier": "find-the-error",
+  "type": "find-the-error",
+  "text": "Two servers in sequence offer rate-latency service curves (server 1: R = 50, T = 0.4; server 2: R = 40, T = 0.2) to the aggregate; they are NOT known to be strict, scheduling unknown. Flow of interest: (b = 10, r = 2); local cross flows: (5, 4) at server 1 and (8, 5) at server 2. (Units: kbit, Mbit/s, ms.)\nSubmitted derivation:\nStep 1: [DEFINITION] The flow of interest has arrival curve TB(10, 2).\nStep 2: [TH_BLIND] Residual service at server 1: R = 50 - 4 = 46, T = (50*0.4 + 5)/46 = 0.543478.\nStep 3: [TH_BLIND] Residual service at server 2: R = 40 - 5 = 35, T = (40*0.2 + 8)/35 = 0.457143.\nStep 4: [TH_CONCAT] End-to-end residual: R = 35, T = 1.000621.\nStep 5: [TH_DELAY] Delay <= 1.000621 + 10/35 = 1.286335 ms.\nUnits: bursts and backlogs in kbit, rates in Mbit/s (= kbit/ms), latencies and delays in ms.",
+  "task": "Exactly one step is wrong. Give the number of the first wrong step and the error code."
+ },
+ {
+  "id": "FE-02",
+  "family": "F30",
+  "tier": "find-the-error",
+  "type": "find-the-error",
+  "text": "Flow (b = 6, r = 3) crosses two servers (R1 = 50, T1 = 0.3; R2 = 25, T2 = 0.5). (Units: kbit, Mbit/s, ms.)\nSubmitted derivation:\nStep 1: [DEFINITION] Arrival curve TB(6, 3).\nStep 2: [TH_CONCAT] The tandem offers R = min(50, 25) = 25 and T = max(0.3, 0.5) = 0.5.\nStep 3: [TH_DELAY] Delay <= 0.5 + 6/25 = 0.74 ms.\nUnits: bursts and backlogs in kbit, rates in Mbit/s (= kbit/ms), latencies and delays in ms.",
+  "task": "Exactly one step is wrong. Give the number of the first wrong step and the error code."
+ },
+ {
+  "id": "FE-03",
+  "family": "F31",
+  "tier": "find-the-error",
+  "type": "find-the-error",
+  "text": "Flow (b = 8, r = 4) crosses two servers (R1 = 40, T1 = 0.5; R2 = 20, T2 = 0.2); analyse hop by hop. (Units: kbit, Mbit/s, ms.)\nSubmitted derivation:\nStep 1: [TH_DELAY] Server 1: delay <= 0.5 + 8/40 = 0.7 ms.\nStep 2: [TH_OUTPUT] Output of server 1 has arrival curve TB(8 + 4*0.5, 4) = TB(10, 4).\nStep 3: [TH_DELAY] Server 2: delay <= 0.2 + 8/20 = 0.6 ms.\nStep 4: [ALGEBRA] Total delay <= 0.7 + 0.6 = 1.3 ms.\nUnits: bursts and backlogs in kbit, rates in Mbit/s (= kbit/ms), latencies and delays in ms.",
+  "task": "Exactly one step is wrong. Give the number of the first wrong step and the error code."
+ },
+ {
+  "id": "FE-04",
+  "family": "F32",
+  "tier": "find-the-error",
+  "type": "find-the-error",
+  "text": "Three flows share a FIFO server (R = 50, T = 0.4) for the aggregate. Flow 1 (4, 2), flow 2 (6, 3), flow 3 (10, 5). (Units: kbit, Mbit/s, ms.)\nSubmitted derivation:\nStep 1: [TH_DELAY] Flow 1 alone: delay <= 0.4 + 4/50 = 0.48 ms.\nStep 2: [ALGEBRA] Hence flow 1's worst-case delay is 0.48 ms.\nUnits: bursts and backlogs in kbit, rates in Mbit/s (= kbit/ms), latencies and delays in ms.",
+  "task": "Exactly one step is wrong. Give the number of the first wrong step and the error code."
+ },
+ {
+  "id": "FE-05",
+  "family": "F33",
+  "tier": "find-the-error",
+  "type": "find-the-error",
+  "text": "Flow (b = 5, r = 30) crosses a server (R = 20, T = 0.5). (Units: kbit, Mbit/s, ms.)\nSubmitted derivation:\nStep 1: [TH_DELAY] Delay <= 0.5 + 5/20 = 0.75 ms.\nStep 2: [TH_BACKLOG] Backlog <= 5 + 30*0.5 = 20 kbit.\nUnits: bursts and backlogs in kbit, rates in Mbit/s (= kbit/ms), latencies and delays in ms.",
+  "task": "Exactly one step is wrong. Give the number of the first wrong step and the error code."
+ },
+ {
+  "id": "FE-06",
+  "family": "F34",
+  "tier": "find-the-error",
+  "type": "find-the-error",
+  "text": "Flow (b = 12, r = 2) crosses a STRICT server (R = 40, T = 0.5) shared with cross traffic (b = 8, r = 10), scheduling unknown. (Units: kbit, Mbit/s, ms.)\nSubmitted derivation:\nStep 1: [DEFINITION] Flow TB(12, 2), cross TB(8, 10).\nStep 2: [TH_BLIND] Hypotheses: strict service curve, 10 < 40.\nStep 3: [TH_BLIND] Residual R = 40 - 10 = 30, T = (0.5 + 8)/30 = 0.283333.\nStep 4: [TH_DELAY] Delay <= 0.283333 + 12/30 = 0.683333 ms.\nUnits: bursts and backlogs in kbit, rates in Mbit/s (= kbit/ms), latencies and delays in ms.",
+  "task": "Exactly one step is wrong. Give the number of the first wrong step and the error code."
+ }
+]

@@ -1,0 +1,69 @@
+{
+  "id": "T4-20",
+  "answer": {
+    "method_summary": "I summed the three input envelopes using TH_TB_SUM. FIFO lets TH_FIFO_AGG apply the aggregate delay to flow 1.",
+    "verdict": "bound",
+    "value": 1.4,
+    "b_out": null,
+    "r_out": null,
+    "reason": "",
+    "first_error_step": null,
+    "error_code": null,
+    "steps": [
+      {
+        "id": 1,
+        "claim": "TB(2,8), TB(6,3), TB(12,8) share strict FIFO RL(20,0.4).",
+        "justification_type": "DEFINITION",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [],
+        "result": null
+      },
+      {
+        "id": 2,
+        "claim": "Aggregate burst and rate: 2+6+12=20; 8+3+8=19",
+        "justification_type": "THEOREM",
+        "theorem_id": "TH_TB_SUM",
+        "hypotheses": [],
+        "inputs": [
+          1
+        ],
+        "result": {
+          "kind": "curve",
+          "type": "token_bucket",
+          "b": 20,
+          "r": 19
+        }
+      },
+      {
+        "id": 3,
+        "claim": "Flow 1 delay <= 0.4+20/20=1.4 ms.",
+        "justification_type": "THEOREM",
+        "theorem_id": "TH_FIFO_AGG",
+        "hypotheses": [
+          {
+            "name": "fifo",
+            "satisfied_by": "The server schedules the aggregate FIFO."
+          },
+          {
+            "name": "stability",
+            "satisfied_by": "19 <= 20"
+          },
+          {
+            "name": "positive_rate",
+            "satisfied_by": "The server rate is positive."
+          }
+        ],
+        "inputs": [
+          1,
+          2
+        ],
+        "result": {
+          "kind": "number",
+          "value": 1.4,
+          "unit": "ms"
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{"id":"T3-12","answer":{
+"method_summary":"Use TH_BLIND with the local cross bucket at each strict server. Combine the residual services with TH_CONCAT and use TH_DELAY with the entry bucket.",
+"verdict":"bound","value":1.7805555555556,"b_out":null,"r_out":null,"reason":"","first_error_step":null,"error_code":null,
+"steps":[
+{"id":1,"claim":"The entry bucket is (10,5). The strict aggregate services are (50,0.5) and (80,0.8), with respective local cross buckets (2,5) and (5,8).","justification_type":"DEFINITION","theorem_id":null,"hypotheses":[],"inputs":[],"result":{"kind":"curve","type":"token_bucket","b":10.0000,"r":5.00000}},
+{"id":2,"claim":"Server 1 offers residual rate 50-5=45 and latency (50*0.5+2)/45=27/45 ms.","justification_type":"THEOREM","theorem_id":"TH_BLIND","hypotheses":[{"name":"strict","satisfied_by":"Server 1 has strict aggregate service."},{"name":"positive_rate","satisfied_by":"50-5=45>0."}],"inputs":[1],"result":{"kind":"curve","type":"rate_latency","R":45.0000,"T":0.600000}},
+{"id":3,"claim":"Server 2 offers residual rate 80-8=72 and latency (80*0.8+5)/72=69/72 ms.","justification_type":"THEOREM","theorem_id":"TH_BLIND","hypotheses":[{"name":"strict","satisfied_by":"Server 2 has strict aggregate service."},{"name":"positive_rate","satisfied_by":"80-8=72>0."}],"inputs":[1],"result":{"kind":"curve","type":"rate_latency","R":72.0000,"T":0.95833333333333}},
+{"id":4,"claim":"The tandem offers rate 45 and latency 27/45+69/72 ms.","justification_type":"THEOREM","theorem_id":"TH_CONCAT","hypotheses":[],"inputs":[2,3],"result":{"kind":"curve","type":"rate_latency","R":45.0000,"T":1.5583333333333}},
+{"id":5,"claim":"The delay bound is 27/45+69/72+10/45 ms.","justification_type":"THEOREM","theorem_id":"TH_DELAY","hypotheses":[{"name":"positive_rate","satisfied_by":"45>0."},{"name":"stability","satisfied_by":"5<=45."}],"inputs":[1,4],"result":{"kind":"number","value":1.7805555555556,"unit":"ms"}}
+]}}

@@ -1,0 +1,5 @@
+{
+ "NCProofs/NC/Core.lean": "40be047bf57f2e649e2d778c5c62522da8ae27abb60e35d629d997fd59405452",
+ "NCProofs/NC/Statements.lean": "ba7358e09f371801fcc9ec21272be9b297dbf82dc46b656dc56a3b3ee56e06d3",
+ "NCProofs/NC/FalseStatements.lean": "4c08f2cb89cf4c77005c02e30158f7b6cf67599b6620b3eb05bf25c94a0f8849"
+}

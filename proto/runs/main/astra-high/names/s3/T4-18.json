@@ -1,0 +1,74 @@
+{
+  "id": "T4-18",
+  "answer": {
+    "method_summary": "TH_TB_SUM bounds the combined arrivals. TH_FIFO_AGG transfers the aggregate delay guarantee to flow 1 because FIFO preserves arrival order.",
+    "verdict": "bound",
+    "value": 1.475,
+    "b_out": null,
+    "r_out": null,
+    "reason": "",
+    "first_error_step": null,
+    "error_code": null,
+    "steps": [
+      {
+        "id": 1,
+        "claim": "Input buckets (12,8),(15,4),(8,2) share this FIFO aggregate service.",
+        "justification_type": "DEFINITION",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [],
+        "result": {
+          "kind": "curve",
+          "type": "rate_latency",
+          "R": 40,
+          "T": 0.6
+        }
+      },
+      {
+        "id": 2,
+        "claim": "Sum the three bursts and the three rates.",
+        "justification_type": "THEOREM",
+        "theorem_id": "TH_TB_SUM",
+        "hypotheses": [],
+        "inputs": [
+          1
+        ],
+        "result": {
+          "kind": "curve",
+          "type": "token_bucket",
+          "b": 35,
+          "r": 14
+        }
+      },
+      {
+        "id": 3,
+        "claim": "Flow 1 delay <= T+b_agg/R = 0.6+35/40 ms.",
+        "justification_type": "THEOREM",
+        "theorem_id": "TH_FIFO_AGG",
+        "hypotheses": [
+          {
+            "name": "fifo",
+            "satisfied_by": "FIFO scheduling is given."
+          },
+          {
+            "name": "stability",
+            "satisfied_by": "14 < 40"
+          },
+          {
+            "name": "positive_rate",
+            "satisfied_by": "40 > 0"
+          }
+        ],
+        "inputs": [
+          1,
+          2
+        ],
+        "result": {
+          "kind": "number",
+          "value": 1.475,
+          "unit": "ms"
+        }
+      }
+    ]
+  }
+}

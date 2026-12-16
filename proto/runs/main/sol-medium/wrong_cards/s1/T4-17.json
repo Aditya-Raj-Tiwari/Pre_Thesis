@@ -1,0 +1,8 @@
+{"id":"T4-17","answer":{
+"method_summary":"Sum all three arrival curves with TH_TB_SUM. Then use TH_FIFO_AGG with the stable aggregate to get the flow 1 delay bound.",
+"verdict":"bound","value":0.630000,"b_out":null,"r_out":null,"reason":"","first_error_step":null,"error_code":null,
+"steps":[
+{"id":1,"claim":"The arrival buckets are (5,3), (6,1) and (2,2), and the FIFO server offers the aggregate (100,0.5). Strictness is unspecified.","justification_type":"DEFINITION","theorem_id":null,"hypotheses":[],"inputs":[],"result":null},
+{"id":2,"claim":"The three arrival curves sum to b=5+6+2=13 kbit and r=3+1+2=6 Mbit/s.","justification_type":"THEOREM","theorem_id":"TH_TB_SUM","hypotheses":[],"inputs":[1],"result":{"kind":"curve","type":"token_bucket","b":13.0000,"r":6.00000}},
+{"id":3,"claim":"Every flow, including flow 1, has delay at most 0.5+13/100=0.63 ms.","justification_type":"THEOREM","theorem_id":"TH_FIFO_AGG","hypotheses":[{"name":"fifo","satisfied_by":"FIFO scheduling is given."},{"name":"stability","satisfied_by":"The aggregate rate is 6<=100."},{"name":"positive_rate","satisfied_by":"100>0."}],"inputs":[1,2],"result":{"kind":"number","value":0.630000,"unit":"ms"}}
+]}}

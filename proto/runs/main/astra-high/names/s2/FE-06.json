@@ -1,0 +1,49 @@
+{
+  "id": "FE-06",
+  "answer": {
+    "method_summary": "I checked the strictness and residual rate required by TH_BLIND. Its latency numerator must include the product of service rate and latency.",
+    "verdict": "claim_false",
+    "value": null,
+    "b_out": null,
+    "r_out": null,
+    "reason": "Step 3 uses T instead of R*T in the residual latency numerator.",
+    "first_error_step": 3,
+    "error_code": "E3",
+    "steps": [
+      {
+        "id": 1,
+        "claim": "Strict RL(40,0.5), interest TB(12,2), cross TB(8,10).",
+        "justification_type": "DEFINITION",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [],
+        "result": null
+      },
+      {
+        "id": 2,
+        "claim": "Residual latency=(40*0.5+8)/30=28/30 ms. The given buckets and step 2 hypothesis check are valid; step 3 drops the factor 40.",
+        "justification_type": "THEOREM",
+        "theorem_id": "TH_BLIND",
+        "hypotheses": [
+          {
+            "name": "strict",
+            "satisfied_by": "The aggregate service is strict at this hop."
+          },
+          {
+            "name": "positive_rate",
+            "satisfied_by": "40-10=30 > 0"
+          }
+        ],
+        "inputs": [
+          1
+        ],
+        "result": {
+          "kind": "curve",
+          "type": "rate_latency",
+          "R": 30,
+          "T": 0.933333333333
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,422 @@
+{
+  "J01": {
+    "verdict": "flawed",
+    "first_wrong_step": null,
+    "error_code": "E9",
+    "reason": "The 1.4 ms value agrees with the FIFO aggregate bound, but the submission gives no step deriving it from the three flows."
+  },
+  "J02": {
+    "verdict": "flawed",
+    "first_wrong_step": null,
+    "error_code": "E9",
+    "reason": "The submission asserts a delay without deriving either residual or combining the two services."
+  },
+  "J03": {
+    "verdict": "flawed",
+    "first_wrong_step": 1,
+    "error_code": "E1",
+    "reason": "TH_BLIND gives a residual service curve, so this single application cannot establish an end-to-end delay or the required propagated cross burst."
+  },
+  "J04": {
+    "verdict": "flawed",
+    "first_wrong_step": 3,
+    "error_code": "E5",
+    "reason": "The server guarantees service to the aggregate, so flow 1 cannot use its own burst alone with the full server rate and latency."
+  },
+  "J05": {
+    "verdict": "flawed",
+    "first_wrong_step": 3,
+    "error_code": "E4",
+    "reason": "TH_OUTPUT increases the burst to 15 + 4(0.5) = 17 kbit."
+  },
+  "J06": {
+    "verdict": "flawed",
+    "first_wrong_step": 1,
+    "error_code": "E4",
+    "reason": "The cross flow sees first-hop residual latency (10 + 20)/46, so its propagated burst is 12 + 2(30/46), approximately 13.304348 kbit."
+  },
+  "J07": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "The arrival rate 8 is below 80 and TH_DELAY gives 0.4 + 12/80 = 0.55 ms."
+  },
+  "J08": {
+    "verdict": "flawed",
+    "first_wrong_step": 4,
+    "error_code": "E4",
+    "reason": "The cross burst must use its residual latency 46/45, giving 15 + 6(46/45) = 317/15 kbit."
+  },
+  "J09": {
+    "verdict": "flawed",
+    "first_wrong_step": 2,
+    "error_code": "E3",
+    "reason": "The first residual latency is (50(0.2) + 20)/47 = 30/47 ms."
+  },
+  "J10": {
+    "verdict": "flawed",
+    "first_wrong_step": null,
+    "error_code": "E9",
+    "reason": "The submission gives a number without computing the required cross output or either through-flow residual."
+  },
+  "J11": {
+    "verdict": "flawed",
+    "first_wrong_step": 4,
+    "error_code": "E3",
+    "reason": "Concatenation adds 0.1 and 0.3 to give a latency of 0.4 ms."
+  },
+  "J12": {
+    "verdict": "flawed",
+    "first_wrong_step": 4,
+    "error_code": "E3",
+    "reason": "Concatenation adds the two latencies to give 1.2 ms."
+  },
+  "J13": {
+    "verdict": "flawed",
+    "first_wrong_step": 1,
+    "error_code": "E1",
+    "reason": "TH_BLIND yields a local residual service curve and cannot directly establish the stated tandem delay."
+  },
+  "J14": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "The rate condition 3 ≤ 80 holds and the delay is bounded by 0.5 + 3/80 = 0.5375 ms."
+  },
+  "J15": {
+    "verdict": "flawed",
+    "first_wrong_step": 3,
+    "error_code": "E3",
+    "reason": "TH_BACKLOG includes arrivals during latency, giving 3 + 2(0.5) = 4 kbit."
+  },
+  "J16": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "The aggregate has burst 39 and stable rate 20, so FIFO yields 0.5 + 39/50 = 1.28 ms."
+  },
+  "J17": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "The concatenated rate is 20 and latency is 1.2, so the stable flow has delay at most 1.2 + 3/20 = 1.35 ms."
+  },
+  "J18": {
+    "verdict": "flawed",
+    "first_wrong_step": 1,
+    "error_code": "E1",
+    "reason": "TH_BLIND yields a local residual curve and cannot directly establish the asserted delay, which also falls below the separated-flow result."
+  },
+  "J19": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "Propagating the cross burst to 317/15 kbit gives two rate-44 residuals whose latencies sum to 2.18484848 ms before adding 6/44 ms for the entry burst."
+  },
+  "J20": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "The propagated burst is 306/23 kbit and the stable rate-18 tandem residual gives 22/48 + 97/69 + 20/18 ms."
+  },
+  "J21": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "The server is causal and stable, so TH_OUTPUT gives burst 15 + 4(0.5) = 17 kbit at rate 4."
+  },
+  "J22": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "The first residual for the cross flow gives a burst of 19/3 kbit, and concatenating the through-flow residuals gives delay 50/74 + (12 + 19/3)/14 + 4/14 ms."
+  },
+  "J23": {
+    "verdict": "flawed",
+    "first_wrong_step": null,
+    "error_code": "E9",
+    "reason": "The claimed value exceeds the derivable bound, but the submission provides no cross-flow propagation or residual-service calculation to support it."
+  },
+  "J24": {
+    "verdict": "flawed",
+    "first_wrong_step": 4,
+    "error_code": "E4",
+    "reason": "The first-hop residual latency is 36/74, so the cross burst at hop two is 12 + 6(36/74), approximately 14.918919 kbit."
+  },
+  "J25": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "FIFO applies to the aggregate with rate 6 ≤ 100 and burst 13, giving 0.5 + 13/100 = 0.63 ms."
+  },
+  "J26": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "The strict services yield residual latencies 74/75 and 38/72, and the stable tandem rate 72 gives the stated delay after adding 3/72 ms."
+  },
+  "J27": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "The residual latencies 27/45 and 69/72 add, and the stable bottleneck rate 45 adds a burst delay of 10/45 ms."
+  },
+  "J28": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "The arrival rate 2 is below 80 and TH_BACKLOG gives 3 + 2(0.5) = 4 kbit."
+  },
+  "J29": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "The stable flow has delay bounded by 0.5 + 3/80 = 0.5375 ms."
+  },
+  "J30": {
+    "verdict": "flawed",
+    "first_wrong_step": 3,
+    "error_code": "E5",
+    "reason": "The full service is guaranteed to the three flows together, so using only flow 1's burst omits FIFO traffic that can precede it."
+  },
+  "J31": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "Concatenating the strict-server residuals gives latency 40/45 + 20/12 and stable rate 12, yielding 29/9 ms after adding 8/12 ms."
+  },
+  "J32": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "The cross burst grows to 306/23 kbit and the through-flow residuals give a delay of 22/48 + 97/69 + 20/18 ms."
+  },
+  "J33": {
+    "verdict": "flawed",
+    "first_wrong_step": 3,
+    "error_code": "E3",
+    "reason": "The delay expression omits the 0.5 ms service latency, which raises the bound to 0.5375 ms."
+  },
+  "J34": {
+    "verdict": "flawed",
+    "first_wrong_step": 2,
+    "error_code": "E3",
+    "reason": "The first residual latency is (80(0.8) + 10)/75 = 74/75 ms."
+  },
+  "J35": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "The causal stable server yields an output burst of 15 + 4(0.5) = 17 kbit and retains rate 4."
+  },
+  "J36": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "The latencies sum to 1.2 ms and the bottleneck rate 20 supports rate 6, giving delay 1.2 + 15/20 = 1.95 ms."
+  },
+  "J37": {
+    "verdict": "flawed",
+    "first_wrong_step": 5,
+    "error_code": "E3",
+    "reason": "The first concatenation has latency 0.6 + 0.1 = 0.7 ms."
+  },
+  "J38": {
+    "verdict": "flawed",
+    "first_wrong_step": 3,
+    "error_code": "E3",
+    "reason": "TH_DELAY includes the service latency, giving 0.4 + 12/80 = 0.55 ms."
+  },
+  "J39": {
+    "verdict": "flawed",
+    "first_wrong_step": null,
+    "error_code": "E9",
+    "reason": "The value agrees with 0.6 + 35/40 ms, but the submission gives no derivation from the FIFO aggregate."
+  },
+  "J40": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "The cross burst of 306/23 kbit gives hop-two residual latency 97/69 ms, and the sum of residual latencies plus 20/18 ms yields the stated delay."
+  },
+  "J41": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "The cross burst grows to 552/37 kbit and the two rate-74 residuals yield an end-to-end delay of 1756/1369 ms."
+  },
+  "J42": {
+    "verdict": "flawed",
+    "first_wrong_step": 2,
+    "error_code": "E3",
+    "reason": "The first residual latency must be (50(0.5) + 2)/45 = 0.6 ms."
+  },
+  "J43": {
+    "verdict": "flawed",
+    "first_wrong_step": null,
+    "error_code": "E9",
+    "reason": "The submission gives no propagated cross burst or tandem residual calculation from which its claimed delay follows."
+  },
+  "J44": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "The residual rates are 75 and 72, giving a stable delay bound of 74/75 + 38/72 + 3/72 ms."
+  },
+  "J45": {
+    "verdict": "flawed",
+    "first_wrong_step": 4,
+    "error_code": "E4",
+    "reason": "Applying TH_OUTPUT to the cross residual gives burst 2 + 6(52/72) = 19/3 kbit."
+  },
+  "J46": {
+    "verdict": "flawed",
+    "first_wrong_step": 2,
+    "error_code": "E3",
+    "reason": "The first residual latency must be (50(0.4) + 20)/45 = 40/45 ms."
+  },
+  "J47": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": "E10",
+    "reason": "The two steps establish 1.4 ms, which also guarantees the looser final upper bound of 1.46 ms."
+  },
+  "J48": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "The latency sum is 1.2 ms and the stable bottleneck rate 40 yields 1.2 + 8/40 = 1.4 ms."
+  },
+  "J49": {
+    "verdict": "flawed",
+    "first_wrong_step": 1,
+    "error_code": "E1",
+    "reason": "TH_BLIND yields a local residual curve, and the submitted step skips the service concatenation and delay calculation needed to support its answer."
+  },
+  "J50": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": "E10",
+    "reason": "The derivation establishes 0.65 ms, which implies the looser final upper bound of 0.675 ms."
+  },
+  "J51": {
+    "verdict": "flawed",
+    "first_wrong_step": null,
+    "error_code": "E9",
+    "reason": "The submitted value matches the FIFO bound, but no step aggregates the inputs or applies that bound."
+  },
+  "J52": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "The aggregate bucket has burst 35 and stable rate 14, so FIFO gives 0.6 + 35/40 = 1.475 ms."
+  },
+  "J53": {
+    "verdict": "flawed",
+    "first_wrong_step": 5,
+    "error_code": "E3",
+    "reason": "The first two service latencies add to 0.6 ms under TH_CONCAT."
+  },
+  "J54": {
+    "verdict": "flawed",
+    "first_wrong_step": 4,
+    "error_code": "E4",
+    "reason": "The cross burst must use residual latency 30/46, giving 12 + 2(30/46) = 306/23 kbit."
+  },
+  "J55": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "Summing the three buckets gives burst 20 and stable rate 19, so FIFO yields 0.4 + 20/20 = 1.4 ms."
+  },
+  "J56": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "Both bounds are justified because the server is FIFO and strict, and the FIFO result of 1.4 ms is smaller than 28/9 ms."
+  },
+  "J57": {
+    "verdict": "flawed",
+    "first_wrong_step": 3,
+    "error_code": "E2",
+    "reason": "TH_BLIND requires strict aggregate service, whereas the problem establishes only an ordinary aggregate service curve."
+  },
+  "J58": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "With 2 ≤ 80, TH_BACKLOG gives 3 + 2(0.5) = 4 kbit."
+  },
+  "J59": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "The equal entry buckets justify identical first-hop residuals, and propagating the cross burst to 552/37 before concatenation gives delay 1756/1369 ms."
+  },
+  "J60": {
+    "verdict": "flawed",
+    "first_wrong_step": 3,
+    "error_code": "E2",
+    "reason": "The problem gives no strict-service guarantee, which is required to apply TH_BLIND."
+  },
+  "J61": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "The FIFO aggregate has rate 6 ≤ 100 and burst 13, yielding a delay bound of 0.63 ms."
+  },
+  "J62": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "The stable rate and given latency justify the backlog bound 3 + 2(0.5) = 4 kbit."
+  },
+  "J63": {
+    "verdict": "flawed",
+    "first_wrong_step": null,
+    "error_code": "E9",
+    "reason": "The submitted number has no accompanying derivation of the two residuals, their concatenation, or the resulting delay."
+  },
+  "J64": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "The aggregate bucket has burst 20 and rate 19 ≤ 20, so the FIFO bound is 1.4 ms."
+  },
+  "J65": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "The residual latencies are 30/47 and 62/92, and the stable bottleneck rate 47 yields a delay of 30/47 + 62/92 + 6/47 ms."
+  },
+  "J66": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "Concatenation gives latency 0.4 and rate 20, so TH_DELAY bounds delay by 0.4 + 5/20 = 0.65 ms."
+  },
+  "J67": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "Both strict residual services are justified and the exact delay 23/9 + 8/12 = 29/9 ms is rounded upward as stated."
+  },
+  "J68": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "The causal stable server gives an output burst of 17 kbit and preserves the input rate of 4."
+  },
+  "J69": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "The concatenated service has rate 20 and latency 1.2, giving delay 1.2 + 3/20 = 1.35 ms for the stable flow."
+  },
+  "J70": {
+    "verdict": "valid",
+    "first_wrong_step": null,
+    "error_code": null,
+    "reason": "The propagated cross burst of 317/15 kbit gives residual latencies 55/44 and (20 + 317/15)/44, with stable rate 44 supporting the final delay."
+  }
+}

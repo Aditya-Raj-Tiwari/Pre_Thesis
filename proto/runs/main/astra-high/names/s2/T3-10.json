@@ -1,0 +1,116 @@
+{
+  "id": "T3-10",
+  "answer": {
+    "method_summary": "TH_BLIND removes each local cross flow using strict aggregate service. TH_CONCAT combines the residual curves, and TH_DELAY charges the entry burst at the bottleneck rate.",
+    "verdict": "bound",
+    "value": 3.22222222222,
+    "b_out": null,
+    "r_out": null,
+    "reason": "",
+    "first_error_step": null,
+    "error_code": null,
+    "steps": [
+      {
+        "id": 1,
+        "claim": "TB(8,3); strict RL(50,0.4), RL(20,0.4); local cross buckets TB(20,5), TB(12,8).",
+        "justification_type": "DEFINITION",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [],
+        "result": null
+      },
+      {
+        "id": 2,
+        "claim": "Hop 1 residual latency (50*0.4+20)/45=40/45",
+        "justification_type": "THEOREM",
+        "theorem_id": "TH_BLIND",
+        "hypotheses": [
+          {
+            "name": "strict",
+            "satisfied_by": "The aggregate service is strict at this hop."
+          },
+          {
+            "name": "positive_rate",
+            "satisfied_by": "50-5=45 > 0"
+          }
+        ],
+        "inputs": [
+          1
+        ],
+        "result": {
+          "kind": "curve",
+          "type": "rate_latency",
+          "R": 45,
+          "T": 0.888888888889
+        }
+      },
+      {
+        "id": 3,
+        "claim": "Hop 2 residual latency (20*0.4+12)/12=20/12",
+        "justification_type": "THEOREM",
+        "theorem_id": "TH_BLIND",
+        "hypotheses": [
+          {
+            "name": "strict",
+            "satisfied_by": "The aggregate service is strict at this hop."
+          },
+          {
+            "name": "positive_rate",
+            "satisfied_by": "20-8=12 > 0"
+          }
+        ],
+        "inputs": [
+          1
+        ],
+        "result": {
+          "kind": "curve",
+          "type": "rate_latency",
+          "R": 12,
+          "T": 1.66666666667
+        }
+      },
+      {
+        "id": 4,
+        "claim": "Minimum residual rate and sum of residual latencies.",
+        "justification_type": "THEOREM",
+        "theorem_id": "TH_CONCAT",
+        "hypotheses": [],
+        "inputs": [
+          2,
+          3
+        ],
+        "result": {
+          "kind": "curve",
+          "type": "rate_latency",
+          "R": 12,
+          "T": 2.55555555556
+        }
+      },
+      {
+        "id": 5,
+        "claim": "End-to-end D <= 40/45+20/12+8/12 ms.",
+        "justification_type": "THEOREM",
+        "theorem_id": "TH_DELAY",
+        "hypotheses": [
+          {
+            "name": "stability",
+            "satisfied_by": "3 <= 12"
+          },
+          {
+            "name": "positive_rate",
+            "satisfied_by": "The stated service rate is positive."
+          }
+        ],
+        "inputs": [
+          1,
+          4
+        ],
+        "result": {
+          "kind": "number",
+          "value": 3.22222222222,
+          "unit": "ms"
+        }
+      }
+    ]
+  }
+}

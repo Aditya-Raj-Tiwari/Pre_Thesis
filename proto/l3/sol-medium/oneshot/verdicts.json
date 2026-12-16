@@ -1,0 +1,39 @@
+{
+ "frozen_ok": true,
+ "P1": [
+  "PROVED",
+  ""
+ ],
+ "P2": [
+  "FAILED",
+  "/var/folders/f5/nxyvydbs2t97tpnlvjrtvpjc0000gn/T/tmp_jpwqwlf/x.lean:15:29: error: Type mismatch"
+ ],
+ "P3": [
+  "PROVED",
+  ""
+ ],
+ "P4": [
+  "PROVED",
+  ""
+ ],
+ "P5": [
+  "FAILED",
+  "/var/folders/f5/nxyvydbs2t97tpnlvjrtvpjc0000gn/T/tmps0hkldd1/x.lean:15:29: error: Type mismatch"
+ ],
+ "P6": [
+  "PROVED",
+  ""
+ ],
+ "P7": [
+  "FAILED",
+  "/var/folders/f5/nxyvydbs2t97tpnlvjrtvpjc0000gn/T/tmpirt81e7w/x.lean:15:29: error: Type mismatch"
+ ],
+ "P8": [
+  "REFUTED",
+  ""
+ ],
+ "P9": [
+  "REFUTED",
+  ""
+ ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "FE-05",
+  "answer": {
+    "method_summary": "I checked TH_DELAY stability at the first submitted step. The input can sustain a rate larger than the service rate.",
+    "verdict": "claim_false",
+    "value": null,
+    "b_out": null,
+    "r_out": null,
+    "reason": "Step 1 violates the stability requirement of TH_DELAY.",
+    "first_error_step": 1,
+    "error_code": "E2",
+    "steps": [
+      {
+        "id": 1,
+        "claim": "TB(5,30) crosses RL(20,0.5).",
+        "justification_type": "DEFINITION",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [],
+        "result": null
+      },
+      {
+        "id": 2,
+        "claim": "30>20, so the stability test fails before the proposed delay formula can be used.",
+        "justification_type": "ALGEBRA",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [
+          1
+        ],
+        "result": null
+      }
+    ]
+  }
+}

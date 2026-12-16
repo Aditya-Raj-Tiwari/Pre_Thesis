@@ -1,0 +1,9 @@
+{"id":"S4-21","answer":{
+"method_summary":"Use TH_TB_SUM to compute the aggregate bucket. Check TH_FIFO_AGG and TH_BLIND, which require scheduling or service hypotheses beyond those given for the aggregate.",
+"verdict":"cannot_conclude","value":null,"b_out":null,"r_out":null,"reason":"Aggregate stability alone does not establish an individual delay bound. FIFO is not available for TH_FIFO_AGG and strict service is not established for TH_BLIND.",
+"first_error_step":null,"error_code":null,
+"steps":[
+{"id":1,"claim":"The aggregate has service (100,0.4) with no strictness assumption and no FIFO guarantee. Flow buckets are (15,3), (12,2) and (10,8).","justification_type":"DEFINITION","theorem_id":null,"hypotheses":[],"inputs":[],"result":null},
+{"id":2,"claim":"The three buckets give an aggregate burst of 15+12+10=37 kbit and an aggregate rate of 3+2+8=13 Mbit/s.","justification_type":"THEOREM","theorem_id":"TH_TB_SUM","hypotheses":[],"inputs":[1],"result":{"kind":"curve","type":"token_bucket","b":37.0000,"r":13.0000}},
+{"id":3,"claim":"The aggregate rate 13 is below the service rate 100.","justification_type":"ALGEBRA","theorem_id":null,"hypotheses":[],"inputs":[1,2],"result":null}
+]}}

@@ -1,0 +1,198 @@
+{
+  "id": "T3-14",
+  "answer": {
+    "method_summary": "At hop 1 I applied TH_BLIND in each direction and used TH_OUTPUT on the cross flow's own residual service. I used its updated bucket in TH_BLIND at hop 2, then applied TH_CONCAT and TH_DELAY to the flow of interest.",
+    "verdict": "bound",
+    "value": 2.97524154589,
+    "b_out": null,
+    "r_out": null,
+    "reason": "",
+    "first_error_step": null,
+    "error_code": null,
+    "steps": [
+      {
+        "id": 1,
+        "claim": "Flow of interest at entry.",
+        "justification_type": "DEFINITION",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [],
+        "result": {
+          "kind": "curve",
+          "type": "token_bucket",
+          "b": 20,
+          "r": 4
+        }
+      },
+      {
+        "id": 2,
+        "claim": "Cross traffic at entry.",
+        "justification_type": "DEFINITION",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [],
+        "result": {
+          "kind": "curve",
+          "type": "token_bucket",
+          "b": 12,
+          "r": 2
+        }
+      },
+      {
+        "id": 3,
+        "claim": "Both flows traverse the strict aggregate services (50,0.2),(20,0.6).",
+        "justification_type": "DEFINITION",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [],
+        "result": null
+      },
+      {
+        "id": 4,
+        "claim": "Residual (rate,latency) for cross flow: 50-4=46, (10+20)/46=30/46",
+        "justification_type": "THEOREM",
+        "theorem_id": "TH_BLIND",
+        "hypotheses": [
+          {
+            "name": "strict",
+            "satisfied_by": "Hop 1 is strict."
+          },
+          {
+            "name": "positive_rate",
+            "satisfied_by": "46 > 0"
+          }
+        ],
+        "inputs": [
+          1,
+          3
+        ],
+        "result": {
+          "kind": "curve",
+          "type": "rate_latency",
+          "R": 46,
+          "T": 0.652173913043
+        }
+      },
+      {
+        "id": 5,
+        "claim": "Cross rate is preserved and its output burst is b_x+r_x*T_x = 12+2(30/46)=306/23",
+        "justification_type": "THEOREM",
+        "theorem_id": "TH_OUTPUT",
+        "hypotheses": [
+          {
+            "name": "stability",
+            "satisfied_by": "2 < 46"
+          },
+          {
+            "name": "causal",
+            "satisfied_by": "Server maps arrivals to causal departures."
+          }
+        ],
+        "inputs": [
+          2,
+          4
+        ],
+        "result": {
+          "kind": "curve",
+          "type": "token_bucket",
+          "b": 13.3043478261,
+          "r": 2
+        }
+      },
+      {
+        "id": 6,
+        "claim": "Through flow residual at hop 1: 50-2=48, (10+12)/48=22/48",
+        "justification_type": "THEOREM",
+        "theorem_id": "TH_BLIND",
+        "hypotheses": [
+          {
+            "name": "strict",
+            "satisfied_by": "Hop 1 is strict."
+          },
+          {
+            "name": "positive_rate",
+            "satisfied_by": "48 > 0"
+          }
+        ],
+        "inputs": [
+          2,
+          3
+        ],
+        "result": {
+          "kind": "curve",
+          "type": "rate_latency",
+          "R": 48,
+          "T": 0.458333333333
+        }
+      },
+      {
+        "id": 7,
+        "claim": "Through flow residual at hop 2: 20-2=18, (12+306/23)/18=97/69",
+        "justification_type": "THEOREM",
+        "theorem_id": "TH_BLIND",
+        "hypotheses": [
+          {
+            "name": "strict",
+            "satisfied_by": "Hop 2 is strict."
+          },
+          {
+            "name": "positive_rate",
+            "satisfied_by": "18 > 0"
+          }
+        ],
+        "inputs": [
+          3,
+          5
+        ],
+        "result": {
+          "kind": "curve",
+          "type": "rate_latency",
+          "R": 18,
+          "T": 1.40579710145
+        }
+      },
+      {
+        "id": 8,
+        "claim": "Take the minimum of the residual rates and add the residual latencies.",
+        "justification_type": "THEOREM",
+        "theorem_id": "TH_CONCAT",
+        "hypotheses": [],
+        "inputs": [
+          6,
+          7
+        ],
+        "result": {
+          "kind": "curve",
+          "type": "rate_latency",
+          "R": 18,
+          "T": 1.86413043478
+        }
+      },
+      {
+        "id": 9,
+        "claim": "Delay <= T+b/R = 22/48+97/69+20/18 ms.",
+        "justification_type": "THEOREM",
+        "theorem_id": "TH_DELAY",
+        "hypotheses": [
+          {
+            "name": "stability",
+            "satisfied_by": "4 < 18"
+          },
+          {
+            "name": "positive_rate",
+            "satisfied_by": "18 > 0"
+          }
+        ],
+        "inputs": [
+          1,
+          8
+        ],
+        "result": {
+          "kind": "number",
+          "value": 2.97524154589,
+          "unit": "ms"
+        }
+      }
+    ]
+  }
+}

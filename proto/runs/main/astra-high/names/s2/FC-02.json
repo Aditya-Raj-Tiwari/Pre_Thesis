@@ -1,0 +1,35 @@
+{
+  "id": "FC-02",
+  "answer": {
+    "method_summary": "I checked the strictness requirement of TH_BLIND and the scheduling requirement of TH_FIFO_AGG. Neither supplies an individual flow guarantee from these premises.",
+    "verdict": "cannot_conclude",
+    "value": null,
+    "b_out": null,
+    "r_out": null,
+    "reason": "TH_BLIND requires strict aggregate service and TH_FIFO_AGG requires FIFO. Neither premise is established.",
+    "first_error_step": null,
+    "error_code": null,
+    "steps": [
+      {
+        "id": 1,
+        "claim": "RL(100,0.8) is an aggregate guarantee with unknown strictness and scheduling. Cross traffic has TB(10,2).",
+        "justification_type": "DEFINITION",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [],
+        "result": null
+      },
+      {
+        "id": 2,
+        "claim": "The available service applies to all flows together. No listed rule provides the necessary individual guarantee under the stated conditions.",
+        "justification_type": "ALGEBRA",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [
+          1
+        ],
+        "result": null
+      }
+    ]
+  }
+}

@@ -1,0 +1,10 @@
+{"id":"FC-01","answer":{
+"method_summary":"Check the stability requirement of TH_DELAY before using its formula. Test the proposed bound by arithmetic on a conforming constant-rate arrival and a server with the stated rate limit.",
+"verdict":"claim_false","value":null,"b_out":null,"r_out":null,"reason":"The permitted rate 60 Mbit/s exceeds the service rate 50 Mbit/s. A server that serves only at its stated rate can incur unbounded delay, which invalidates the claimed guarantee.",
+"first_error_step":null,"error_code":null,
+"steps":[
+{"id":1,"claim":"The given bucket is (12,60), the service curve is (50,0.3), and the claimed delay bound is 0.54 ms.","justification_type":"DEFINITION","theorem_id":null,"hypotheses":[],"inputs":[],"result":{"kind":"curve","type":"token_bucket","b":12.0000,"r":60.0000}},
+{"id":2,"claim":"The arrival rate 60 exceeds 50, so the stability hypothesis of TH_DELAY fails.","justification_type":"ALGEBRA","theorem_id":null,"hypotheses":[],"inputs":[1],"result":null},
+{"id":3,"claim":"An arrival of 60*t kbit by time t conforms without spending any burst. A FIFO server serving at 50 kbit/ms whenever backlogged offers the stated service because 50*u is at least 50*max(0,u-0.3) over any backlogged interval of length u.","justification_type":"ALGEBRA","theorem_id":null,"hypotheses":[],"inputs":[1],"result":null},
+{"id":4,"claim":"If delay were bounded by D, the 60*t kbit received by t would have departed by t+D. The server can send at most 50*(t+D) by then, requiring 10*t<=50*D for all t, which fails for every finite D, including 0.54 ms.","justification_type":"ALGEBRA","theorem_id":null,"hypotheses":[],"inputs":[3],"result":null}
+]}}

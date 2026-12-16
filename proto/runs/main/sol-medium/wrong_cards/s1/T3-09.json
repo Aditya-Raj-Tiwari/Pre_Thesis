@@ -1,0 +1,10 @@
+{"id":"T3-09","answer":{
+"method_summary":"Apply TH_BLIND to each strict aggregate service using its local cross traffic. Apply TH_CONCAT and then TH_DELAY to pay the entry burst once at the residual bottleneck rate.",
+"verdict":"bound","value":1.4398704902868,"b_out":null,"r_out":null,"reason":"","first_error_step":null,"error_code":null,
+"steps":[
+{"id":1,"claim":"The flow enters with b=6 kbit and r=3 Mbit/s. The strict aggregate services are (50,0.2) and (100,0.6), and their respective local cross buckets are (20,3) and (2,8).","justification_type":"DEFINITION","theorem_id":null,"hypotheses":[],"inputs":[],"result":{"kind":"curve","type":"token_bucket","b":6.00000,"r":3.00000}},
+{"id":2,"claim":"At server 1 the residual rate is 50-3=47 and the residual latency is (50*0.2+20)/47=30/47 ms.","justification_type":"THEOREM","theorem_id":"TH_BLIND","hypotheses":[{"name":"strict","satisfied_by":"Server 1 has strict aggregate service."},{"name":"positive_rate","satisfied_by":"50-3=47>0."}],"inputs":[1],"result":{"kind":"curve","type":"rate_latency","R":47.0000,"T":0.63829787234043}},
+{"id":3,"claim":"At server 2 the residual rate is 100-8=92 and the residual latency is (100*0.6+2)/92=62/92 ms.","justification_type":"THEOREM","theorem_id":"TH_BLIND","hypotheses":[{"name":"strict","satisfied_by":"Server 2 has strict aggregate service."},{"name":"positive_rate","satisfied_by":"100-8=92>0."}],"inputs":[1],"result":{"kind":"curve","type":"rate_latency","R":92.0000,"T":0.67391304347826}},
+{"id":4,"claim":"The serial residual services offer rate min(47,92)=47 and latency 30/47+62/92 ms.","justification_type":"THEOREM","theorem_id":"TH_CONCAT","hypotheses":[],"inputs":[2,3],"result":{"kind":"curve","type":"rate_latency","R":47.0000,"T":1.3122109158187}},
+{"id":5,"claim":"The delay bound is 30/47+62/92+6/47 ms.","justification_type":"THEOREM","theorem_id":"TH_DELAY","hypotheses":[{"name":"positive_rate","satisfied_by":"47>0."},{"name":"stability","satisfied_by":"3<=47."}],"inputs":[1,4],"result":{"kind":"number","value":1.4398704902868,"unit":"ms"}}
+]}}

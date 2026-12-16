@@ -1,0 +1,81 @@
+{
+  "id": "FC-05",
+  "answer": {
+    "method_summary": "I added the two buckets with TH_TB_SUM and applied TH_FIFO_AGG. The cross burst can precede flow 1 in FIFO order.",
+    "verdict": "claim_false",
+    "value": null,
+    "b_out": null,
+    "r_out": null,
+    "reason": "The 0.65 ms claim omits the time to serve 5 kbit ahead of flow 1.",
+    "first_error_step": null,
+    "error_code": null,
+    "steps": [
+      {
+        "id": 1,
+        "claim": "FIFO aggregate RL(20,0.5) serves TB(3,5) and TB(5,2).",
+        "justification_type": "DEFINITION",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [],
+        "result": null
+      },
+      {
+        "id": 2,
+        "claim": "Total burst 3+5=8 and rate 5+2=7.",
+        "justification_type": "THEOREM",
+        "theorem_id": "TH_TB_SUM",
+        "hypotheses": [],
+        "inputs": [
+          1
+        ],
+        "result": {
+          "kind": "curve",
+          "type": "token_bucket",
+          "b": 8,
+          "r": 7
+        }
+      },
+      {
+        "id": 3,
+        "claim": "Delay <= 0.5+8/20=0.9 ms.",
+        "justification_type": "THEOREM",
+        "theorem_id": "TH_FIFO_AGG",
+        "hypotheses": [
+          {
+            "name": "fifo",
+            "satisfied_by": "FIFO scheduling is given."
+          },
+          {
+            "name": "stability",
+            "satisfied_by": "7 < 20"
+          },
+          {
+            "name": "positive_rate",
+            "satisfied_by": "20 > 0"
+          }
+        ],
+        "inputs": [
+          1,
+          2
+        ],
+        "result": {
+          "kind": "number",
+          "value": 0.9,
+          "unit": "ms"
+        }
+      },
+      {
+        "id": 4,
+        "claim": "Let both bursts arrive together, with the cross burst first in tie order. A server taking its latency then draining at 20 delivers the last bit of flow 1 at 0.9 ms.",
+        "justification_type": "ALGEBRA",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [
+          1,
+          3
+        ],
+        "result": null
+      }
+    ]
+  }
+}

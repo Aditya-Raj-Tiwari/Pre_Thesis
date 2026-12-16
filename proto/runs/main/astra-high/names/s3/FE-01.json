@@ -1,0 +1,35 @@
+{
+  "id": "FE-01",
+  "answer": {
+    "method_summary": "I checked the first residual-service step against TH_BLIND. The input bucket is given, but the aggregate service premise for that step is missing.",
+    "verdict": "claim_false",
+    "value": null,
+    "b_out": null,
+    "r_out": null,
+    "reason": "Strict service at hop 1 is unknown.",
+    "first_error_step": 2,
+    "error_code": "E2",
+    "steps": [
+      {
+        "id": 1,
+        "claim": "Step 1 restates TB(10,2); neither aggregate service is known to be strict.",
+        "justification_type": "DEFINITION",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [],
+        "result": null
+      },
+      {
+        "id": 2,
+        "claim": "Step 2 needs a strict service curve for server 1 to invoke TH_BLIND. Its positive residual-rate calculation cannot supply strictness.",
+        "justification_type": "ALGEBRA",
+        "theorem_id": null,
+        "hypotheses": [],
+        "inputs": [
+          1
+        ],
+        "result": null
+      }
+    ]
+  }
+}
