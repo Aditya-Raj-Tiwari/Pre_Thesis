@@ -1,0 +1,7 @@
+{
+  "value_ms": "7",
+  "steps": [
+    {"rule": "concat", "rate": "min(R1,R2)", "latency": "T1+T2"},
+    {"rule": "delay", "bound": "T1+b/R1+b/R2"}
+  ]
+}

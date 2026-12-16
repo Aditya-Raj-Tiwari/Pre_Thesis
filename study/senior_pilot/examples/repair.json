@@ -1,0 +1,8 @@
+{
+  "first_error_step": 2,
+  "value_ms": "7",
+  "steps": [
+    {"rule": "concat", "latency": "T2+T1", "rate": "R2"},
+    {"rule": "shift", "bound": "(b+C*L)/C"}
+  ]
+}

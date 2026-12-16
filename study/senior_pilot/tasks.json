@@ -1,0 +1,38 @@
+[
+  {
+    "id": "A", "b": "20", "r": "2", "R1": "10", "T1": "1", "R2": "5", "T2": "2",
+    "request": "Can the path guarantee 7 ms of virtual delay or less? Derive the best bound from the two service curves and justify the method."
+  },
+  {
+    "id": "B", "b": "6", "r": "2", "R1": "4", "T1": "1/2", "R2": "12", "T2": "1",
+    "request": "The slower server is first. What end-to-end virtual delay can we guarantee? Give the best bound and justify the method."
+  },
+  {
+    "id": "C", "b": "3", "r": "3", "R1": "12", "T1": "0", "R2": "6", "T2": "1/4",
+    "request": "The first server has no latency. Give the best end-to-end virtual delay bound and justify why it holds."
+  },
+  {
+    "id": "D", "b": "20", "r": "2", "R1": "10", "T1": "1", "R2": "5", "T2": "2",
+    "request": "A reviewer doubts the method below, even though its final number looks right. Identify the first step that fails as a general rule and supply a complete corrected derivation.",
+    "draft": [
+      {"rule": "concat", "rate": "min(R1,R2)", "latency": "T1+T2"},
+      {"rule": "delay", "bound": "T1+b/R1+b/R2"}
+    ]
+  },
+  {
+    "id": "E", "b": "8", "r": "2", "R1": "8", "T1": "1/4", "R2": "16", "T2": "1/2",
+    "request": "Audit the claimed exact concatenation and resulting delay calculation. Locate the first wrong step and replace the derivation.",
+    "draft": [
+      {"rule": "concat", "rate": "max(R1,R2)", "latency": "T1+T2"},
+      {"rule": "delay", "bound": "L+b/C"}
+    ]
+  },
+  {
+    "id": "F", "b": "9", "r": "3", "R1": "15", "T1": "1/2", "R2": "6", "T2": "1",
+    "request": "Audit this two-hop calculation. Locate the first wrong step and return the best justified end-to-end virtual delay bound. You may change the method.",
+    "draft": [
+      {"rule": "output", "burst": "b"},
+      {"rule": "sum_hops", "first": "T1+b/R1", "second": "T2+B/R2", "bound": "T1+b/R1+T2+B/R2"}
+    ]
+  }
+]

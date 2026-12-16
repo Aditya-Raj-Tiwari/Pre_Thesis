@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Benchmark Status Update</title>
+<style>
+  @page { size: A4; margin: 18mm 18mm 18mm 18mm; }
+  :root { --ink:#1b1f24; --muted:#5a6270; --rule:#d5d9df; --accent:#1f4e79; --soft:#f3f6f9; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: "Charter","Georgia",serif; font-size: 10.4pt; line-height: 1.42; color: var(--ink); background:#fff; margin:0; }
+  h1 { font-family: "Helvetica Neue",Arial,sans-serif; font-size: 17pt; margin: 0 0 3pt; color: var(--accent); }
+  .sub { font-family: "Helvetica Neue",Arial,sans-serif; color: var(--muted); font-size: 9.3pt; margin-bottom: 12pt; }
+  h2 { font-family: "Helvetica Neue",Arial,sans-serif; font-size: 12pt; color: var(--accent); margin: 15pt 0 5pt; padding-bottom: 2pt; border-bottom: 1px solid var(--rule); break-after: avoid; }
+  p { margin: 0 0 6pt; }
+  ol, ul { margin: 0 0 7pt; padding-left: 17pt; }
+  li { margin-bottom: 3pt; }
+  table { width: 100%; border-collapse: collapse; font-size: 9.2pt; margin: 4pt 0 9pt; }
+  th { font-family: "Helvetica Neue",Arial,sans-serif; text-align: left; background: var(--soft); font-weight: 600; }
+  th, td { border: 1px solid var(--rule); padding: 3pt 5pt; vertical-align: top; }
+  td.c, th.c { text-align: center; }
+  tr { break-inside: avoid; }
+  a { color: var(--accent); text-decoration: none; }
+  code { font-family: Menlo, monospace; font-size: 8.8pt; background: var(--soft); padding: 0 2pt; }
+  .box { background: var(--soft); border-left: 3px solid var(--accent); padding: 6pt 9pt; margin: 6pt 0 9pt; break-inside: avoid; }
+  .small { font-size: 8.8pt; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<h1>Benchmark Status Update</h1>
+<div class="sub">Verifying LLM-generated network calculus proofs · Aditya Raj Tiwari · 6 December 2026</div>
+
+<p>I'm actively working on the benchmark pipeline. This note answers the open points from our meeting on 27 November and summarises a first pilot run that tests the setup. The pilot is small and the numbers are not final results.</p>
+
+<h2>1. Open points from the meeting on 27 November</h2>
+<table>
+<tr><th style="width:19%">Topic</th><th>Finding</th></tr>
+<tr><td>Open-source NC tool</td><td>Yes, one exists.
+  <ul>
+  <li><a href="https://github.com/anne-bou/panco">panco</a> (BSD 3-Clause, Python, A. Bouillard, last commit Sep 2026) has a CBS module based on Zhao et al., TIE 2021.</li>
+  <li><a href="https://github.com/NetCal/DNC">NCorg DNC v3</a> (LGPL 2.1; <a href="https://doi.org/10.4230/LIPIcs.ECRTS.2026.6">ECRTS 2026 paper</a>) and <a href="https://github.com/rzippo/nancy">Nancy</a> (MIT) cover generic NC without shapers.</li>
+  </ul>
+  I have not yet run panco on the TSNBench cases.</td></tr>
+<tr><td>TSNBench CBS ground truth</td><td>A short reconstruction from the public inputs of <a href="https://arxiv.org/abs/2605.09481">TSNBench</a> reproduces every flow exactly in 86 of 100 cases (734 of 853 flows); 10 cases differ. It is inferred from the outputs, so it may be my misreading. I have two modelling questions on it for the NC expert.</td></tr>
+<tr><td>Not only the WCD value</td><td>The pipeline checks the theorem used and its hypotheses, not just the final number (levels in §2).</td></tr>
+<tr><td>L2: step check</td><td>In a separate test, <a href="https://github.com/Z3Prover/z3">Z3</a> proved or refuted each derivation step, for all parameter values, in milliseconds, provided the model states a witness for every sup/inf. <a href="https://www.sympy.org">SymPy</a> handles plain algebra; Nancy handles the concrete curves.</td></tr>
+<tr><td>L3: Lean</td><td>
+  <ul>
+  <li>The statements are frozen by us, so the model cannot change what it proves. Lean rejects assumed theorems, <code>sorry</code> and extra axioms.</li>
+  <li>In the pilot the models proved the statements from the definitions. The plan is a small library of NC theorems that the model must apply, proving each hypothesis.</li>
+  <li>Lean 4 itself is independent (Lean FRO, <a href="https://lean-lang.org">lean-lang.org</a>). The Meta part is <a href="https://github.com/facebookresearch/atlas-lean">atlas-lean</a>, whose <a href="https://github.com/facebookresearch/atlas-lean/blob/main/LICENSE">licence</a> (line 1) carries a notice against use for ML evaluation, so I am writing my own small NC core instead.</li>
+  </ul></td></tr>
+<tr><td>n8n</td><td>Dropped. The pipeline is staged plain Python scripts with a config file, the same form as the released TSNBench code. n8n is also not open source; it is under a <a href="https://docs.n8n.io/sustainable-use-license/">Sustainable Use License</a>.</td></tr>
+<tr><td>L1 prompting and L4</td><td>Left for later, as agreed.</td></tr>
+</table>
+
+<h2>2. Pilot run (small, to test the setup)</h2>
+<ul>
+<li><strong>36 NC items:</strong>
+  <ul>
+  <li>24 derivations: single node, tandem, blind multiplexing with cross traffic, FIFO;</li>
+  <li>6 false claims;</li>
+  <li>6 find-the-error items.</li>
+  </ul></li>
+<li><strong>Models tested:</strong> three OpenAI GPT models, run through OpenAI's Codex CLI with different reasoning-effort settings, to get a spread from weak to strong. Each answered every item 3 times.
+  <ul>
+  <li>GPT-5.6 Luna (effort: low)</li>
+  <li>GPT-6.2 Sol (medium)</li>
+  <li>GPT-6.2 Astra (high)</li>
+  </ul>
+  Model and effort are confounded, and all three are from one company, so this says nothing yet about other model families.</li>
+<li><strong>Three checking levels:</strong> final value; derivation steps (deterministic checker); Lean proof.</li>
+</ul>
+
+<h2>3. Main numbers</h2>
+<table>
+<tr><th style="width:43%">Measure</th><th class="c">GPT-5.6 Luna</th><th class="c">GPT-6.2 Sol</th><th class="c">GPT-6.2 Astra</th></tr>
+<tr><td>Correct final value (20 numeric items × 3)</td><td class="c">63%</td><td class="c">100%</td><td class="c">100%</td></tr>
+<tr><td>Valid derivation (proof correctness)</td><td class="c">28%</td><td class="c">100%</td><td class="c">100%</td></tr>
+<tr><td>Right value but no valid derivation</td><td class="c">21 of 38</td><td class="c">0 of 60</td><td class="c">0 of 60</td></tr>
+<tr><td>False claims rejected</td><td class="c">18/18</td><td class="c">18/18</td><td class="c">18/18</td></tr>
+<tr><td>… with a correct reason</td><td class="c">6/18</td><td class="c">18/18</td><td class="c">18/18</td></tr>
+<tr><td>Find-the-error: first wrong step located</td><td class="c">14/18</td><td class="c">18/18</td><td class="c">18/18</td></tr>
+<tr><td>Lean: 9 statements (2 of them false), first try / after repair</td><td class="c">0/9 / 0/9</td><td class="c">6/9 / 9/9</td><td class="c">not run</td></tr>
+</table>
+<p><strong>LLM judges.</strong> Two judges were tested:</p>
+<ul>
+<li>GPT-6.2 Astra via Codex (OpenAI);</li>
+<li>Gemini 4 Neon via Antigravity (Google).</li>
+</ul>
+<p>Both scored 40/40 on a known-truth set of 20 correct derivations and 20 with seeded errors. On 30 natural model answers their agreement with my checker was κ = 0.87–1.00. GPT-6.2 Astra was both a tested model and a judge; for the thesis, judges should come from a different family than the models they judge.</p>
+
+<h2>4. What I learned</h2>
+<ol>
+<li>Textbook single-node and tandem problems are too easy for strong models. The benchmark needs harder tiers (FIFO networks, feed-forward, CBS) and weaker models from several companies, including open-weight models.</li>
+<li>The "right value, wrong proof" effect is real, but here it shows up mostly as missing or fake reasoning: answers with no steps, or a single boilerplate step.</li>
+<li>My automatic checker first reported 9/38 instead of 21/38 and needed several fixes once I read real model outputs. Human-labelled ground truth is essential.</li>
+</ol>
+
+<h2>5. Now: the proof standard</h2>
+<p>I am writing a rubric for what counts as a correct NC derivation. Every rule is tied to a theorem and page in <a href="https://leboudec.github.io/netcal/">Le Boudec &amp; Thiran</a>, and the rubric comes with 10 worked examples taken from real model answers.</p>
+<p>Three independent AI raters each applied it to the 10 examples:</p>
+<ul>
+<li>Claude Opus 5.5 (Anthropic);</li>
+<li>GPT-6.2 Astra (OpenAI);</li>
+<li>Gemini 4 Neon (Google).</li>
+</ul>
+<p>They agreed on 7 of 10. The 3 disagreements point to rules I still need to fix:</p>
+<ul>
+<li>how much a rater may fill in for a derivation written in prose;</li>
+<li>how to score a find-the-error answer with the right step but a less specific error code;</li>
+<li>whether refuting a claimed bound must state that the true bound is tight.</li>
+</ul>
+<p>That is why I need a human expert.</p>
+
+<div class="box"><strong>Request.</strong> Could the NC expert check the rubric, rate the 10 examples, and look at the two CBS modelling questions? I can send the documents or show them in our next meeting.</div>
+
+<p class="small">Tools: I use Claude (Anthropic), Codex (OpenAI) and Gemini (Google) as assistants for building the pipeline and as the raters and judges described above.</p>
+
+</body>
+</html>

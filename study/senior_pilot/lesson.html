@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why 7 ms can hide a wrong proof</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:740px;font:15px/1.48 var(--font-sans,system-ui,sans-serif);color:var(--foreground,CanvasText);color-scheme:light dark}
+main{width:100%}
+h2{font-size:1.15rem;line-height:1.25;letter-spacing:-.02em;margin:4px 0 8px}
+p{margin:6px 0 12px}
+.facts,.caption{font-size:.87em;opacity:.85}
+.controls,.label{display:flex;align-items:center;justify-content:space-between;gap:7px;flex-wrap:wrap}
+.controls{margin:14px 0 4px}
+button{color:inherit;background:transparent;font:inherit;font-size:.86em;border:1px solid var(--border,GrayText);padding:4px 9px;border-radius:var(--radius,7px);cursor:pointer}
+button[aria-pressed=true]{background:var(--secondary,ButtonFace);box-shadow:inset 0 0 0 1px currentColor}
+input{display:block;width:100%;margin:9px 0;accent-color:var(--chart-1,#147a8c);cursor:pointer}
+output,.n{font-variant-numeric:tabular-nums;font-weight:650}
+.label{margin-top:13px;font-size:.92em}
+.track{height:34px;background:var(--muted,rgba(115,125,133,.12));display:flex;border-radius:6px;overflow:hidden;position:relative;margin:5px 0}
+.segment{box-shadow:inset -2px 0 0 var(--background,Canvas);display:grid;place-items:center;overflow:hidden;font:600 13px var(--font-mono,monospace);white-space:nowrap;transition:width .18s ease}
+.a{width:10%;background:color-mix(in srgb,var(--chart-3,#6688a0) 37%,transparent)}
+.b{width:20%;background:color-mix(in srgb,var(--chart-1,#009480) 45%,transparent)}
+.c{width:40%;background:color-mix(in srgb,var(--chart-2,#6273d1) 37%,transparent)}
+.d{width:20%;background:repeating-linear-gradient(130deg,color-mix(in srgb,var(--chart-4,#bf7837) 45%,transparent) 0 5px,color-mix(in srgb,var(--chart-4,#bf7837) 25%,transparent) 5px 10px)}
+.note{border-top:1px solid var(--border,GrayText);margin-top:15px;padding-top:10px;font-size:.94em}
+#why{margin-bottom:4px;min-height:3em}
+@media (prefers-reduced-motion:reduce){.segment{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<h2>How two methods get the same 7 ms</h2>
+<p class="facts">A 20 kbit burst enters two servers. Their rates are 10 and 5 kbit/ms. The sustained input rate is 2 kbit/ms. The first server has 1 ms of latency.</p>
+<div class="controls"><label for="latency">Second latency T₂ = <output id="v" for="latency">2 ms</output></label>
+<div><button data-v="2" aria-pressed="true">Original</button> <button data-v="3" aria-pressed="false">Add 1 ms</button></div></div>
+<input id="latency" type="range" min="0" max="5" step="1" value="2" aria-label="Second server latency in milliseconds">
+<div class="label"><strong>Combined service</strong><span>1 + <b id="term">2</b> + 20/5 = <span class="n" id="good">7 ms</span></span></div>
+<div class="track" aria-hidden="true"><div class="segment a">1</div><div class="segment b" id="change">2</div><div class="segment c">4</div></div>
+<div class="caption">Both latencies plus one burst at the bottleneck rate.</div>
+<div class="label"><strong>Faulty formula</strong><span>1 + 20/10 + 20/5 = <span class="n">7 ms</span></span></div>
+<div class="track" aria-hidden="true"><div class="segment a">1</div><div class="segment d">2</div><div class="segment c">4</div></div>
+<div class="caption">The striped segment pays for the burst again at server 1. The second latency is missing.</div>
+<div class="note" aria-live="polite"><strong id="headline">Why they agree</strong>
+<p id="why">Here T₂ happens to equal 20/10. Select “Add 1 ms” to see which formula responds.</p></div>
+</main>
+<script>
+const el = id => document.getElementById(id);
+function update() {
+ const t = Number(el('latency').value);
+ el('v').textContent = t+' ms';
+ el('term').textContent = t;
+ el('good').textContent = (5+t)+' ms';
+ el('change').textContent = t || '';
+ el('change').style.width = (10*t)+'%';
+ document.querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed', Number(button.dataset.v)===t));
+ const gap = Math.abs(t-2);
+ el('headline').textContent = t===2?'Why they agree':t<2?'7 ms is a looser upper bound':'The faulty formula is '+gap+' ms too low';
+ el('why').textContent = t===2?'Here T₂ happens to equal 20/10. Select “Add 1 ms” to see which formula responds.':
+ t<2?'A guarantee of '+(5+t)+' ms also implies 7 ms. The printed number is safe in this case, even though its derivation is wrong.':
+ t===3?'A concrete counterexample has 20 kbit in by 0.5 ms and only 17.5 kbit out by 7.5 ms. Seven milliseconds of waiting did not suffice. Lean checked this example.':
+ 'The exact combined-service bound grows with T₂. For a 20 kbit burst just after zero, the bottleneck can finish at '+(5+t)+' ms. The faulty formula always returns 7 ms.';
+}
+el('latency').addEventListener('input',update);
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{el('latency').value=b.dataset.v;update()});
+update();
+</script>
+</body></html>
