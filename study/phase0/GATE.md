@@ -1,6 +1,6 @@
-# Phase 0 gate: proof standard. Waiting for your approval.
+# Phase 0 gate: proof standard (decisions pending)
 
-*AI involvement: this rubric, its citations and the worked-example ratings were drafted by Claude Opus 5.5 and reviewed independently by Codex (gpt-6.2-astra, xhigh) and Gemini 4 Neon (xhigh). Nothing here has been checked by a human yet. The decisions below are yours and the NC expert's.*
+*AI involvement: this rubric, its citations and the worked-example ratings were drafted by Claude Opus 5.5 and reviewed independently by Codex (gpt-6.2-astra, xhigh) and Gemini 4 Neon (xhigh). Nothing here has been checked by a human yet. The decisions below are the student's and the NC expert's.*
 
 ## Files
 
@@ -9,7 +9,7 @@
 | `phase0/RUBRIC.md` | The proof standard, v0.2 |
 | `sources/CITATIONS.md` | Verbatim LBT statements with book and PDF pages. Source PDF SHA-256 `4b822851…`, per-page text in `sources/lbt/text/` |
 | `phase0/examples/W01–W10.md` | 10 real model answers, raw and unedited. Sources listed in `examples/INDEX.md` |
-| `phase0/coordinator_verdicts.json` | My ratings, written before reading either review |
+| `phase0/coordinator_verdicts.json` | The coordinator's (Claude's) ratings, written before reading either review |
 | `phase0/review_codex.md`, `phase0/review_neon.md` | Independent rubric critiques and blind ratings |
 
 ## Independent ratings of the 10 worked examples
@@ -66,10 +66,10 @@
 1. Check the derived closed forms and the TH_FIFO_AGG argument against `sources/CITATIONS.md`, especially the "derived results" section.
 2. Rate W01–W10 under the final rubric, blind to the table above.
 3. The FIFO aggregate step (TH_FIFO_AGG) is justified by Def. 1.1.1 plus Thm 1.4.2 on the aggregate, which is not a numbered LBT theorem. Confirm it is acceptable as stated.
-4. The second textbook, Bouillard–Boyer–Le Corronc, was not accessible to me. Citations from it need your library copy.
+4. The second textbook, Bouillard–Boyer–Le Corronc, was not accessible to the coordinator. Citations from it need a library copy.
 
 ## Not done (by design: the gate)
 
 Phases 1–4 have not started. The prototype's runs and items are reused here only as worked examples; the study will generate new items with fresh seeds.
 
-**Reply with your choices for Q1–Q8 (or "accept proposals"), and I will freeze the rubric as v1.0 and start Phase 1.**
+**Next step:** decide Q1–Q8 (or accept the proposals) with the NC expert, then freeze the rubric as v1.0 and start Phase 1.

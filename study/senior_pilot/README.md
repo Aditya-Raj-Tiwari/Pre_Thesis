@@ -62,11 +62,11 @@ The old four levels have different jobs. **L1** compares the reported value with
 | Senior SWE-Bench | What we try here | Why |
 |---|---|---|
 | Design-and-Build | Derive a reusable bound for a stated scenario | Tests constructive reasoning without prescribing a single proof route. |
-| Investigate-and-Fix | Find the first wrong step and deliver a complete repair | A guessed step number alone cannot earn a full solve. A guess plus an independently correct proof still can: always answering "step 1" solves E and F. A stated reason for the failure is still needed. |
+| Investigate-and-Fix | Find the first wrong step and give a corrected derivation (only as evidence that the error was understood; the goal is to evaluate models, not to repair proofs) | A guessed step number alone cannot earn a full solve. A guess plus an independently correct proof still can: always answering "step 1" solves E and F. A stated reason for the failure is still needed. |
 | Behavioral tests | Replay the mathematical claims at the given inputs and three variants | A coincidental number becomes visible. |
 | Pass-to-pass checks | Keep the draft's steps that were already correct. Only D's draft also prints the right value (E's gives 1.25 ms, F's 3.6 ms) | A repair should keep what already works. |
 | Fail-to-pass checks | The violated rule must fail before correction and pass afterwards | This is the evidence that the repair addressed the error. |
-| Adaptive validation | A separate model transcribes prose into stated operations, with quoted evidence | The aim is to accept different wording without letting the translator silently improve the proof. The code only checks that each quote exists; fidelity was checked by hand on five synthetic examples. |
+| Adaptive validation | A separate model transcribes prose into stated operations, with quoted evidence | The aim is to accept different wording without letting the translator silently improve the proof. The code only checks that each quote exists; fidelity was checked one by one on five synthetic examples (AI-assisted). |
 | Rubrics and expert review | Human review for ambiguity, explanation quality and disputed conventions | Fluency cannot rescue an incorrect identity. |
 | Oracle and no-op controls | Sound reference and alternate methods, answer-only submissions, and unchanged faulty drafts | We evaluate the grader before drawing conclusions about solvers. |
 

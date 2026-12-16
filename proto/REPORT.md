@@ -4,10 +4,11 @@
 
 > **What this is, and what it is not.** This is an AI-built feasibility prototype. It runs the whole pipeline once, at small scale, to show which parts work, which are hard, and where the thesis effort should go.
 > - **Built by:** Claude Opus 5.5 as coordinator, with Codex models as test subjects and Codex and Gemini as verifiers.
+> - **Voice:** "I" and "me" in this report mean Claude, the coordinator; "the student" means Aditya.
 > - **What it is not:** the thesis, or thesis results.
-> - **Not done here, and still to be done by me:**
+> - **Not done here, and left to the student:**
 >   - the NC expert's gold labels;
->   - your own blind labels on 25 answers (sheet in `human_labels/`);
+>   - the student's own blind labels on 25 answers (sheet in `human_labels/`);
 >   - the rubric decisions listed in §6;
 >   - the design decisions;
 >   - the thesis text.
@@ -38,7 +39,7 @@
    - On 30 natural answers they agreed with L2 at κ = 0.87 and κ = 1.00.
    - Two answers expose a **rubric ambiguity** (§4.6) that a human must settle.
 6. **The wrong-theorem-card manipulation (H3) had no effect**, but only two cards were altered, with one sample each, and the weak model answered that condition with boilerplate.
-7. **Models found errors in my benchmark.** Two find-the-error items have a second wrong step; one model said so. Also, the find-the-error prompt lacked an error-code explanation that the judges were given (§4.3).
+7. **Models found errors in the benchmark.** Two find-the-error items have a second wrong step; one model said so. Also, the find-the-error prompt lacked an error-code explanation that the judges were given (§4.3).
 
 ---
 
@@ -57,7 +58,7 @@ proto/
   l3/                      Lean checker (frozen-file hashes, statement-type probe, forbidden tokens incl. #exit,
                            axiom whitelist, refutations) and prover runs
   stats/analyse.py         descriptive statistics
-  human_labels/            blind sheet with 25 natural answers for YOU to label
+  human_labels/            blind sheet with 25 natural answers for the student to label
   results/main/            l1l2.jsonl, stats.md, judges.md, adjudication.md, overrides.json
   audit_codex.md, audit_neon.md   the two independent audits
 NCProofs/NC/               Lean NC core; frozen statements p1–p7 (true), p8–p9 (false)
@@ -271,7 +272,7 @@ Leak control: pilot proofs, atlas-lean and the reference refutations were moved 
   - The judges agree with each other at κ = 0.87, but agreement is not accuracy. The real test is human labels on harder items.
 - **H3 (a wrong card induces errors).** Not supported for the two altered cards (§4.4 limits).
 
-**Rubric decisions for you and the NC expert:**
+**Rubric decisions for the student and the NC expert:**
 1. Is a final answer weaker than what the steps derive (J47, J50) valid, or an error?
 2. Is a derivation that is correct but written only in prose (luna-low s1 T3a) acceptable, or must it follow the step schema?
 3. Is FE-04 E1 or E5?
@@ -286,7 +287,7 @@ Leak control: pilot proofs, atlas-lean and the reference refutations were moved 
 3. **Make "no or fake reasoning" a first-class error class.** Here it dominates the value–proof gap. Track it separately from mathematical errors (E1–E9).
 4. **L3 is the most discriminating layer**, but the false-statement test must be blind (neutral names), and the checker should import the submission or use comparator. The "repair" effect needs proper control: measure what changed between attempts.
 5. **L2 design.** Recompute each step from its cited inputs (Nancy or the exact rational engine) instead of matching against an enumerated valid set. Enforce result types. Never grade free-text reasons with regex.
-6. **Labels.** The ~150-proof expert gold set in the design is necessary. Start with your 25-item blind sheet, which also tells you the labelling time per proof.
+6. **Labels.** The ~150-proof expert gold set in the design is necessary. Start with the student's 25-item blind sheet, which also gives the labelling time per proof.
 7. **Infrastructure.** Plain Python with seeded configs and JSON logs was sufficient.
 
 **Comparison with the two external reports** (their claims were not re-verified here except where noted):
@@ -323,13 +324,11 @@ Not independently verifiable within the audits' evidence:
 
 ---
 
-## 9. What you have to do yourself
+## 9. Still to do (by the student)
 
 1. **Label the 25 blind answers** in `human_labels/sheet.md` (into `labels.csv`) before opening `results/` or `judges/`, and record the minutes per answer.
 2. Settle the four rubric decisions in §6, with the supervisor or the NC expert.
-3. Be able to explain `check/score.py` and `l3/check_l3.py` line by line.
-4. Take the design's Part F decisions to the supervisor: CBS reference, framing, expert hours, L3 scope, atlas-lean, budget.
-5. Disclose that this prototype was AI-built.
+3. Take the design's Part F decisions to the supervisor: CBS reference, framing, expert hours, L3 scope, atlas-lean, budget.
 
 ## 10. Limitations
 
