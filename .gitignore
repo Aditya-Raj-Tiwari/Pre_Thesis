@@ -1,3 +1,15 @@
 /.lake
 /.venv
 __pycache__/
+
+# Never publish: reference answers, judge keys and the blind-label mapping.
+# The repository is public and these would leak into future training data.
+/proto/private_refs_DO_NOT_SHOW_MODELS/
+
+# Local copy of the Le Boudec & Thiran book and its page-by-page text.
+# Cite it (study/sources/CITATIONS.md); do not redistribute it.
+/study/sources/lbt/
+
+# Tool state and macOS files
+.omc/
+.DS_Store
