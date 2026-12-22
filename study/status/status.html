@@ -28,7 +28,14 @@
 <body>
 
 <h1>Benchmark Status Update</h1>
-<div class="sub">Verifying LLM-generated network calculus proofs · Aditya Raj Tiwari · 6 December 2026</div>
+<div class="sub">Verifying LLM-generated network calculus proofs · Aditya Raj Tiwari · 6 December 2026, corrected 22 December 2026</div>
+
+<div class="box"><strong>Corrected on 22 December 2026.</strong> Two numbers below do not hold as written. The original text is kept and marked with *.
+<ul>
+<li><strong>"21 of 38"</strong> is not an error rate. In the three attempts it is 0 of 12, 9 of 14 and 12 of 12. In attempts 2 and 3 the model mostly wrote one step or none, so the number shows how it wrote its answers, not how often its reasoning fails.</li>
+<li><strong>"86 of 100 cases"</strong> is withdrawn. It came from a rule that was too simple. A later version gives the published values of all 100 cases to six significant digits. It was found by fitting, and the authors have not confirmed it.</li>
+</ul>
+Details: <a href="https://github.com/Aditya-Raj-Tiwari/Pre_Thesis/blob/main/study/CORRECTIONS.md">study/CORRECTIONS.md</a> in the repository.</div>
 
 <p>I'm actively working on the benchmark pipeline. This note answers the open points from our meeting on 27 November and summarises a first pilot run that tests the setup. The pilot is small and the numbers are not final results.</p>
 
@@ -41,7 +48,7 @@
   <li><a href="https://github.com/NetCal/DNC">NCorg DNC v3</a> (LGPL 2.1; <a href="https://doi.org/10.4230/LIPIcs.ECRTS.2026.6">ECRTS 2026 paper</a>) and <a href="https://github.com/rzippo/nancy">Nancy</a> (MIT) cover generic NC without shapers.</li>
   </ul>
   I have not yet run panco on the TSNBench cases.</td></tr>
-<tr><td>TSNBench CBS ground truth</td><td>A short reconstruction from the public inputs of <a href="https://arxiv.org/abs/2605.09481">TSNBench</a> reproduces every flow exactly in 86 of 100 cases (734 of 853 flows); 10 cases differ. It is inferred from the outputs, so it may be my misreading. I have two modelling questions on it for the NC expert.</td></tr>
+<tr><td>TSNBench CBS ground truth</td><td>A short reconstruction from the public inputs of <a href="https://arxiv.org/abs/2605.09481">TSNBench</a> reproduces every flow exactly in 86 of 100 cases* (734 of 853 flows); 10 cases differ. It is inferred from the outputs, so it may be my misreading. I have two modelling questions on it for the NC expert.</td></tr>
 <tr><td>Not only the WCD value</td><td>The pipeline checks the theorem used and its hypotheses, not just the final number (levels in §2).</td></tr>
 <tr><td>L2: step check</td><td>In a separate test, <a href="https://github.com/Z3Prover/z3">Z3</a> proved or refuted each derivation step, for all parameter values, in milliseconds, provided the model states a witness for every sup/inf. <a href="https://www.sympy.org">SymPy</a> handles plain algebra; Nancy handles the concrete curves.</td></tr>
 <tr><td>L3: Lean</td><td>
@@ -77,7 +84,7 @@
 <tr><th style="width:43%">Measure</th><th class="c">GPT-5.6 Luna</th><th class="c">GPT-6.2 Sol</th><th class="c">GPT-6.2 Astra</th></tr>
 <tr><td>Correct final value (20 numeric items × 3)</td><td class="c">63%</td><td class="c">100%</td><td class="c">100%</td></tr>
 <tr><td>Valid derivation (proof correctness)</td><td class="c">28%</td><td class="c">100%</td><td class="c">100%</td></tr>
-<tr><td>Right value but no valid derivation</td><td class="c">21 of 38</td><td class="c">0 of 60</td><td class="c">0 of 60</td></tr>
+<tr><td>Right value but no valid derivation</td><td class="c">21 of 38*</td><td class="c">0 of 60</td><td class="c">0 of 60</td></tr>
 <tr><td>False claims rejected</td><td class="c">18/18</td><td class="c">18/18</td><td class="c">18/18</td></tr>
 <tr><td>… with a correct reason</td><td class="c">6/18</td><td class="c">18/18</td><td class="c">18/18</td></tr>
 <tr><td>Find-the-error: first wrong step located</td><td class="c">14/18</td><td class="c">18/18</td><td class="c">18/18</td></tr>
@@ -93,8 +100,8 @@
 <h2>4. What I learned</h2>
 <ol>
 <li>Textbook single-node and tandem problems are too easy for strong models. The benchmark needs harder tiers (FIFO networks, feed-forward, CBS) and weaker models from several companies, including open-weight models.</li>
-<li>The "right value, wrong proof" effect is real, but here it shows up mostly as missing or fake reasoning: answers with no steps, or a single boilerplate step.</li>
-<li>My automatic checker first reported 9/38 instead of 21/38 and needed several fixes once I read real model outputs. Human-labelled ground truth is essential.</li>
+<li>The "right value, wrong proof" effect is real, but here it shows up mostly as missing or fake reasoning: answers with no steps, or a single boilerplate step.*</li>
+<li>My automatic checker first reported 9/38 instead of 21/38* and needed several fixes once I read real model outputs. Human-labelled ground truth is essential.</li>
 </ol>
 
 <h2>5. Now: the proof standard</h2>

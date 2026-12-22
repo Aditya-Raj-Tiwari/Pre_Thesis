@@ -15,6 +15,8 @@ In the order the work happened:
 - **30 November — first prototype** (36 tasks, three GPT models, value, step and Lean checks): [proto/REPORT.md](proto/REPORT.md)
 - **6 December — status update:** [PDF](study/status/Status_Update_2026-12-06.pdf)
 - **13 December — Senior SWE-Bench-style pilot:** design, checks and evidence in [study/senior_pilot/STUDY.md](study/senior_pilot/STUDY.md); the 7 ms example (wrong method, right number) in [study/senior_pilot/README.md](study/senior_pilot/README.md)
+- **18 December — new step checker and 12 harder tasks:** what the checker does and what it still gets wrong in [study/grader/README.md](study/grader/README.md), its tests in [study/grader/REPORT.md](study/grader/REPORT.md), the tasks in [study/tasks/probe/README.md](study/tasks/probe/README.md)
+- **22 December — corrections:** numbers in the earlier reports that do not hold as written: [study/CORRECTIONS.md](study/CORRECTIONS.md)
 
 ## What is where
 
@@ -25,12 +27,15 @@ In the order the work happened:
 | `proto/` | First prototype: task generator, L1/L2/L3 checkers, model answers, LLM judges, statistics |
 | `study/phase0/` | Draft rubric for a valid NC derivation (v0.2) and its open decisions |
 | `study/senior_pilot/` | Six two-server tasks, an exact step checker with 48 control answers and 12 tests, and a Lean proof of the 7 ms example |
+| `study/grader/` | Second step checker: recomputes each supported step with exact fractions; tests with planted errors; known weaknesses |
+| `study/tasks/probe/` | 12 harder practice tasks, the prompts, and a cross-check with panco |
 | `docs/` | Findings report (PDF and HTML source) |
 | `tools/` | Smoke test for the Python NC tools (panco, SymPy, Z3) |
 
 **Not in this repository:** reference answers, judge keys and the blind-label mapping
-(kept private so they cannot leak into model training data), and the textbook copy
-(Le Boudec & Thiran is cited instead).
+(kept private so they cannot leak into model training data), the stored model answers to the
+12 harder tasks (they contain right results), and the textbook copy (Le Boudec & Thiran is
+cited instead).
 
 ## Setup
 

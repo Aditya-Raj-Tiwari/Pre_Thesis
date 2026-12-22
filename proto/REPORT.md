@@ -15,6 +15,11 @@
 > - **AI assistance:** the prototype and this report were produced with the AI tools named above. No number here is a thesis result.
 >
 > Every number below was audited independently by Codex (gpt-6.2-astra) and Gemini 4 Neon against the raw files, and corrected afterwards (§8).
+>
+> **Corrected on 22 December 2026.** Later checks changed how three points must be read. Details: [study/CORRECTIONS.md](../study/CORRECTIONS.md).
+> - **luna-low's "21 of 38" is not an error rate.** By attempt it is 0 of 12, 9 of 14 and 12 of 12. It shows how the model wrote its answers in two of three attempts.
+> - **The "86/100" CBS count is withdrawn.**
+> - **The L2 checker described here accepts some faulty derivations.** `study/grader/` replaces it.
 
 ---
 
@@ -265,7 +270,7 @@ Leak control: pilot proofs, atlas-lean and the reference refutations were moved 
 
 ## 6. Hypotheses, and decisions only a human can make
 
-- **H1 (value overstates proof correctness).** Supported for the weak model (21/38 correct values without a valid proof); absent for the two strong models on T1–T4.
+- **H1 (value overstates proof correctness).** Supported for the weak model (21/38 correct values without a valid proof); absent for the two strong models on T1–T4. *(Corrected on 22 December 2026: the 21 come from two of three attempts, in which the model mostly wrote one step or none. This is not enough to support H1. See the note at the top.)*
 - **H2 (checkers are reliable).**
   - On easy known-truth items, L2 and both judges are perfect.
   - On natural output, L2 needed 11 fixes. Its first version would have reported 9/38 instead of 21/38, so **unaudited deterministic checkers can understate the effect by more than half.**
@@ -296,7 +301,7 @@ Leak control: pilot proofs, atlas-lean and the reference refutations were moved 
 |---|---|---|---|
 | L2 engine | Nancy recomputation; Z3 too slow on nonlinear terms | Z3 with model-supplied witnesses | Instance-level exact checking works, but matching against an enumerated valid set was the main source of L2 errors. Prefer step recomputation from inputs. |
 | atlas-lean v1 licence | "Share-Alike" | – | Contradicted by our repository check (`verify/final_report.md`): `v1/LICENSE:1-2` is "CC BY-NC 4.0 with a no-training rider … evaluate … prohibited". |
-| CBS reference | panco CBS; calibrate against the in-house solver | 86/100 TSNBench CBS cases reproduced by a reconstruction | Not tested here. The 86/100 count has not been reproduced since, so it is not relied on. |
+| CBS reference | panco CBS; calibrate against the in-house solver | 86/100 TSNBench CBS cases reproduced by a reconstruction | Not tested here. The 86/100 count is withdrawn (22 December 2026, see the note at the top). |
 
 ---
 
