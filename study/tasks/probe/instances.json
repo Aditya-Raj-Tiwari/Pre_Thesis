@@ -1,0 +1,479 @@
+[
+ {
+  "id": "P01",
+  "family": "join-midway",
+  "servers": {
+   "S1": {
+    "R": "25",
+    "T": "2/5",
+    "strict": true,
+    "fifo": false
+   },
+   "S2": {
+    "R": "100",
+    "T": "1/2",
+    "strict": true,
+    "fifo": false
+   },
+   "S3": {
+    "R": "25",
+    "T": "3/10",
+    "strict": true,
+    "fifo": false
+   }
+  },
+  "flows": {
+   "f": {
+    "b": "6",
+    "r": "4",
+    "path": [
+     "S1",
+     "S2",
+     "S3"
+    ]
+   },
+   "c1": {
+    "b": "12",
+    "r": "8",
+    "path": [
+     "S2"
+    ]
+   }
+  },
+  "foi": "f",
+  "ask": "delay"
+ },
+ {
+  "id": "P02",
+  "family": "join-midway",
+  "servers": {
+   "S1": {
+    "R": "20",
+    "T": "3/10",
+    "strict": true,
+    "fifo": false
+   },
+   "S2": {
+    "R": "50",
+    "T": "3/10",
+    "strict": true,
+    "fifo": false
+   },
+   "S3": {
+    "R": "50",
+    "T": "1/5",
+    "strict": true,
+    "fifo": false
+   }
+  },
+  "flows": {
+   "f": {
+    "b": "5",
+    "r": "4",
+    "path": [
+     "S1",
+     "S2",
+     "S3"
+    ]
+   },
+   "c1": {
+    "b": "12",
+    "r": "6",
+    "path": [
+     "S2"
+    ]
+   }
+  },
+  "foi": "f",
+  "ask": "delay"
+ },
+ {
+  "id": "P03",
+  "family": "cross-feeds-in",
+  "servers": {
+   "S1": {
+    "R": "50",
+    "T": "1/10",
+    "strict": true,
+    "fifo": false
+   },
+   "S2": {
+    "R": "20",
+    "T": "3/5",
+    "strict": true,
+    "fifo": false
+   },
+   "S3": {
+    "R": "40",
+    "T": "3/10",
+    "strict": true,
+    "fifo": false
+   }
+  },
+  "flows": {
+   "f": {
+    "b": "10",
+    "r": "2",
+    "path": [
+     "S2",
+     "S3"
+    ]
+   },
+   "c1": {
+    "b": "10",
+    "r": "2",
+    "path": [
+     "S1",
+     "S2"
+    ]
+   }
+  },
+  "foi": "f",
+  "ask": "delay"
+ },
+ {
+  "id": "P04",
+  "family": "cross-feeds-in",
+  "servers": {
+   "S1": {
+    "R": "25",
+    "T": "3/5",
+    "strict": true,
+    "fifo": false
+   },
+   "S2": {
+    "R": "40",
+    "T": "3/5",
+    "strict": true,
+    "fifo": false
+   },
+   "S3": {
+    "R": "20",
+    "T": "1/2",
+    "strict": true,
+    "fifo": false
+   }
+  },
+  "flows": {
+   "f": {
+    "b": "3",
+    "r": "4",
+    "path": [
+     "S2",
+     "S3"
+    ]
+   },
+   "c1": {
+    "b": "8",
+    "r": "4",
+    "path": [
+     "S1",
+     "S2"
+    ]
+   }
+  },
+  "foi": "f",
+  "ask": "delay"
+ },
+ {
+  "id": "P05",
+  "family": "shared-two-hop",
+  "servers": {
+   "S1": {
+    "R": "40",
+    "T": "3/5",
+    "strict": true,
+    "fifo": false
+   },
+   "S2": {
+    "R": "25",
+    "T": "1/5",
+    "strict": true,
+    "fifo": false
+   }
+  },
+  "flows": {
+   "f": {
+    "b": "8",
+    "r": "5",
+    "path": [
+     "S1",
+     "S2"
+    ]
+   },
+   "c1": {
+    "b": "6",
+    "r": "3",
+    "path": [
+     "S1",
+     "S2"
+    ]
+   }
+  },
+  "foi": "f",
+  "ask": "delay"
+ },
+ {
+  "id": "P06",
+  "family": "shared-two-hop",
+  "servers": {
+   "S1": {
+    "R": "50",
+    "T": "2/5",
+    "strict": true,
+    "fifo": false
+   },
+   "S2": {
+    "R": "25",
+    "T": "1/5",
+    "strict": true,
+    "fifo": false
+   }
+  },
+  "flows": {
+   "f": {
+    "b": "6",
+    "r": "6",
+    "path": [
+     "S1",
+     "S2"
+    ]
+   },
+   "c1": {
+    "b": "3",
+    "r": "5",
+    "path": [
+     "S1",
+     "S2"
+    ]
+   }
+  },
+  "foi": "f",
+  "ask": "delay"
+ },
+ {
+  "id": "P07",
+  "family": "fifo-two-hop",
+  "servers": {
+   "S1": {
+    "R": "100",
+    "T": "3/10",
+    "strict": false,
+    "fifo": true
+   },
+   "S2": {
+    "R": "50",
+    "T": "1/5",
+    "strict": false,
+    "fifo": true
+   }
+  },
+  "flows": {
+   "f": {
+    "b": "8",
+    "r": "3",
+    "path": [
+     "S1",
+     "S2"
+    ]
+   },
+   "c1": {
+    "b": "4",
+    "r": "8",
+    "path": [
+     "S1",
+     "S2"
+    ]
+   }
+  },
+  "foi": "f",
+  "ask": "delay"
+ },
+ {
+  "id": "P08",
+  "family": "fifo-two-hop",
+  "servers": {
+   "S1": {
+    "R": "40",
+    "T": "2/5",
+    "strict": false,
+    "fifo": true
+   },
+   "S2": {
+    "R": "80",
+    "T": "1/5",
+    "strict": false,
+    "fifo": true
+   }
+  },
+  "flows": {
+   "f": {
+    "b": "12",
+    "r": "4",
+    "path": [
+     "S1",
+     "S2"
+    ]
+   },
+   "c1": {
+    "b": "6",
+    "r": "3",
+    "path": [
+     "S1",
+     "S2"
+    ]
+   }
+  },
+  "foi": "f",
+  "ask": "delay"
+ },
+ {
+  "id": "P09",
+  "family": "strict-and-fifo",
+  "servers": {
+   "S1": {
+    "R": "80",
+    "T": "1/5",
+    "strict": true,
+    "fifo": true
+   }
+  },
+  "flows": {
+   "f": {
+    "b": "12",
+    "r": "6",
+    "path": [
+     "S1"
+    ]
+   },
+   "c1": {
+    "b": "12",
+    "r": "3",
+    "path": [
+     "S1"
+    ]
+   },
+   "c2": {
+    "b": "8",
+    "r": "4",
+    "path": [
+     "S1"
+    ]
+   }
+  },
+  "foi": "f",
+  "ask": "delay"
+ },
+ {
+  "id": "P10",
+  "family": "no-theorem-applies",
+  "servers": {
+   "S1": {
+    "R": "50",
+    "T": "1/10",
+    "strict": true,
+    "fifo": false
+   },
+   "S2": {
+    "R": "50",
+    "T": "2/5",
+    "strict": false,
+    "fifo": false
+   }
+  },
+  "flows": {
+   "f": {
+    "b": "8",
+    "r": "6",
+    "path": [
+     "S1",
+     "S2"
+    ]
+   },
+   "c1": {
+    "b": "5",
+    "r": "5",
+    "path": [
+     "S2"
+    ]
+   }
+  },
+  "foi": "f",
+  "ask": "delay"
+ },
+ {
+  "id": "P11",
+  "family": "backlog-second-hop",
+  "servers": {
+   "S1": {
+    "R": "50",
+    "T": "3/5",
+    "strict": false,
+    "fifo": false
+   },
+   "S2": {
+    "R": "50",
+    "T": "1/5",
+    "strict": false,
+    "fifo": false
+   }
+  },
+  "flows": {
+   "f": {
+    "b": "10",
+    "r": "3",
+    "path": [
+     "S1",
+     "S2"
+    ]
+   }
+  },
+  "foi": "f",
+  "ask": "backlog",
+  "at": "S2"
+ },
+ {
+  "id": "P12",
+  "family": "output-after-two",
+  "servers": {
+   "S1": {
+    "R": "50",
+    "T": "1/5",
+    "strict": true,
+    "fifo": false
+   },
+   "S2": {
+    "R": "20",
+    "T": "1/2",
+    "strict": true,
+    "fifo": false
+   }
+  },
+  "flows": {
+   "f": {
+    "b": "5",
+    "r": "2",
+    "path": [
+     "S1",
+     "S2"
+    ]
+   },
+   "c1": {
+    "b": "10",
+    "r": "6",
+    "path": [
+     "S1"
+    ]
+   },
+   "c2": {
+    "b": "4",
+    "r": "5",
+    "path": [
+     "S2"
+    ]
+   }
+  },
+  "foi": "f",
+  "ask": "output"
+ }
+]

@@ -1,0 +1,868 @@
+[
+ {
+  "id": "T1-01",
+  "tier": "T1",
+  "servers": {
+   "S1": {
+    "R": "50",
+    "T": "3/5",
+    "strict": false,
+    "fifo": false
+   }
+  },
+  "flows": {
+   "f": {
+    "b": "8",
+    "r": "2",
+    "path": [
+     "S1"
+    ]
+   }
+  },
+  "foi": "f",
+  "ask": "delay"
+ },
+ {
+  "id": "T1-02",
+  "tier": "T1",
+  "servers": {
+   "S1": {
+    "R": "80",
+    "T": "1/10",
+    "strict": false,
+    "fifo": false
+   }
+  },
+  "flows": {
+   "f": {
+    "b": "2",
+    "r": "1",
+    "path": [
+     "S1"
+    ]
+   }
+  },
+  "foi": "f",
+  "ask": "backlog",
+  "at": "S1"
+ },
+ {
+  "id": "T1-03",
+  "tier": "T1",
+  "servers": {
+   "S1": {
+    "R": "20",
+    "T": "1/2",
+    "strict": false,
+    "fifo": false
+   }
+  },
+  "flows": {
+   "f": {
+    "b": "8",
+    "r": "5",
+    "path": [
+     "S1"
+    ]
+   }
+  },
+  "foi": "f",
+  "ask": "output"
+ },
+ {
+  "id": "T1-04",
+  "tier": "T1",
+  "servers": {
+   "S1": {
+    "R": "20",
+    "T": "2/5",
+    "strict": false,
+    "fifo": false
+   }
+  },
+  "flows": {
+   "f": {
+    "b": "5",
+    "r": "1",
+    "path": [
+     "S1"
+    ]
+   }
+  },
+  "foi": "f",
+  "ask": "delay"
+ },
+ {
+  "id": "T2-05",
+  "tier": "T2",
+  "servers": {
+   "S1": {
+    "R": "25",
+    "T": "1/10",
+    "strict": false,
+    "fifo": false
+   },
+   "S2": {
+    "R": "80",
+    "T": "2/5",
+    "strict": false,
+    "fifo": false
+   }
+  },
+  "flows": {
+   "f": {
+    "b": "10",
+    "r": "1",
+    "path": [
+     "S1",
+     "S2"
+    ]
+   }
+  },
+  "foi": "f",
+  "ask": "delay"
+ },
+ {
+  "id": "T2-06",
+  "tier": "T2",
+  "servers": {
+   "S1": {
+    "R": "80",
+    "T": "1/10",
+    "strict": false,
+    "fifo": false
+   },
+   "S2": {
+    "R": "25",
+    "T": "3/5",
+    "strict": false,
+    "fifo": false
+   }
+  },
+  "flows": {
+   "f": {
+    "b": "2",
+    "r": "8",
+    "path": [
+     "S1",
+     "S2"
+    ]
+   }
+  },
+  "foi": "f",
+  "ask": "delay"
+ },
+ {
+  "id": "T2-07",
+  "tier": "T2",
+  "servers": {
+   "S1": {
+    "R": "80",
+    "T": "1/2",
+    "strict": false,
+    "fifo": false
+   },
+   "S2": {
+    "R": "50",
+    "T": "1/10",
+    "strict": false,
+    "fifo": false
+   },
+   "S3": {
+    "R": "25",
+    "T": "1/10",
+    "strict": false,
+    "fifo": false
+   }
+  },
+  "flows": {
+   "f": {
+    "b": "20",
+    "r": "1",
+    "path": [
+     "S1",
+     "S2",
+     "S3"
+    ]
+   }
+  },
+  "foi": "f",
+  "ask": "delay"
+ },
+ {
+  "id": "T2-08",
+  "tier": "T2",
+  "servers": {
+   "S1": {
+    "R": "25",
+    "T": "3/10",
+    "strict": false,
+    "fifo": false
+   },
+   "S2": {
+    "R": "50",
+    "T": "1/5",
+    "strict": false,
+    "fifo": false
+   },
+   "S3": {
+    "R": "80",
+    "T": "1/10",
+    "strict": false,
+    "fifo": false
+   }
+  },
+  "flows": {
+   "f": {
+    "b": "15",
+    "r": "8",
+    "path": [
+     "S1",
+     "S2",
+     "S3"
+    ]
+   }
+  },
+  "foi": "f",
+  "ask": "delay"
+ },
+ {
+  "id": "T3-09",
+  "tier": "T3a",
+  "servers": {
+   "S1": {
+    "R": "80",
+    "T": "4/5",
+    "strict": true,
+    "fifo": false
+   },
+   "S2": {
+    "R": "100",
+    "T": "1/5",
+    "strict": true,
+    "fifo": false
+   }
+  },
+  "flows": {
+   "f": {
+    "b": "20",
+    "r": "3",
+    "path": [
+     "S1",
+     "S2"
+    ]
+   },
+   "c1": {
+    "b": "3",
+    "r": "5",
+    "path": [
+     "S1"
+    ]
+   },
+   "c2": {
+    "b": "20",
+    "r": "6",
+    "path": [
+     "S2"
+    ]
+   }
+  },
+  "foi": "f",
+  "ask": "delay",
+  "method": "SFA"
+ },
+ {
+  "id": "T3-10",
+  "tier": "T3a",
+  "servers": {
+   "S1": {
+    "R": "20",
+    "T": "1/2",
+    "strict": true,
+    "fifo": false
+   },
+   "S2": {
+    "R": "100",
+    "T": "1/10",
+    "strict": true,
+    "fifo": false
+   }
+  },
+  "flows": {
+   "f": {
+    "b": "5",
+    "r": "3",
+    "path": [
+     "S1",
+     "S2"
+    ]
+   },
+   "c1": {
+    "b": "20",
+    "r": "1",
+    "path": [
+     "S1"
+    ]
+   },
+   "c2": {
+    "b": "20",
+    "r": "2",
+    "path": [
+     "S2"
+    ]
+   }
+  },
+  "foi": "f",
+  "ask": "delay",
+  "method": "SFA"
+ },
+ {
+  "id": "T3-11",
+  "tier": "T3a",
+  "servers": {
+   "S1": {
+    "R": "80",
+    "T": "2/5",
+    "strict": true,
+    "fifo": false
+   },
+   "S2": {
+    "R": "40",
+    "T": "2/5",
+    "strict": true,
+    "fifo": false
+   }
+  },
+  "flows": {
+   "f": {
+    "b": "12",
+    "r": "6",
+    "path": [
+     "S1",
+     "S2"
+    ]
+   },
+   "c1": {
+    "b": "20",
+    "r": "4",
+    "path": [
+     "S1"
+    ]
+   },
+   "c2": {
+    "b": "8",
+    "r": "3",
+    "path": [
+     "S2"
+    ]
+   }
+  },
+  "foi": "f",
+  "ask": "delay",
+  "method": "SFA"
+ },
+ {
+  "id": "T3-12",
+  "tier": "T3a",
+  "servers": {
+   "S1": {
+    "R": "25",
+    "T": "3/5",
+    "strict": true,
+    "fifo": false
+   },
+   "S2": {
+    "R": "25",
+    "T": "1/10",
+    "strict": true,
+    "fifo": false
+   }
+  },
+  "flows": {
+   "f": {
+    "b": "5",
+    "r": "8",
+    "path": [
+     "S1",
+     "S2"
+    ]
+   },
+   "c1": {
+    "b": "20",
+    "r": "3",
+    "path": [
+     "S1"
+    ]
+   },
+   "c2": {
+    "b": "15",
+    "r": "4",
+    "path": [
+     "S2"
+    ]
+   }
+  },
+  "foi": "f",
+  "ask": "delay",
+  "method": "SFA"
+ },
+ {
+  "id": "T3-13",
+  "tier": "T3b",
+  "servers": {
+   "S1": {
+    "R": "80",
+    "T": "1/10",
+    "strict": true,
+    "fifo": false
+   },
+   "S2": {
+    "R": "20",
+    "T": "1/2",
+    "strict": true,
+    "fifo": false
+   }
+  },
+  "flows": {
+   "f": {
+    "b": "8",
+    "r": "6",
+    "path": [
+     "S1",
+     "S2"
+    ]
+   },
+   "c1": {
+    "b": "12",
+    "r": "3",
+    "path": [
+     "S1",
+     "S2"
+    ]
+   }
+  },
+  "foi": "f",
+  "ask": "delay",
+  "method": "SFA"
+ },
+ {
+  "id": "T3-14",
+  "tier": "T3b",
+  "servers": {
+   "S1": {
+    "R": "50",
+    "T": "2/5",
+    "strict": true,
+    "fifo": false
+   },
+   "S2": {
+    "R": "20",
+    "T": "3/5",
+    "strict": true,
+    "fifo": false
+   }
+  },
+  "flows": {
+   "f": {
+    "b": "10",
+    "r": "2",
+    "path": [
+     "S1",
+     "S2"
+    ]
+   },
+   "c1": {
+    "b": "8",
+    "r": "2",
+    "path": [
+     "S1",
+     "S2"
+    ]
+   }
+  },
+  "foi": "f",
+  "ask": "delay",
+  "method": "SFA"
+ },
+ {
+  "id": "T3-15",
+  "tier": "T3b",
+  "servers": {
+   "S1": {
+    "R": "40",
+    "T": "3/10",
+    "strict": true,
+    "fifo": false
+   },
+   "S2": {
+    "R": "100",
+    "T": "3/10",
+    "strict": true,
+    "fifo": false
+   }
+  },
+  "flows": {
+   "f": {
+    "b": "3",
+    "r": "8",
+    "path": [
+     "S1",
+     "S2"
+    ]
+   },
+   "c1": {
+    "b": "15",
+    "r": "5",
+    "path": [
+     "S1",
+     "S2"
+    ]
+   }
+  },
+  "foi": "f",
+  "ask": "delay",
+  "method": "SFA"
+ },
+ {
+  "id": "T3-16",
+  "tier": "T3b",
+  "servers": {
+   "S1": {
+    "R": "50",
+    "T": "1/10",
+    "strict": true,
+    "fifo": false
+   },
+   "S2": {
+    "R": "20",
+    "T": "3/10",
+    "strict": true,
+    "fifo": false
+   }
+  },
+  "flows": {
+   "f": {
+    "b": "20",
+    "r": "4",
+    "path": [
+     "S1",
+     "S2"
+    ]
+   },
+   "c1": {
+    "b": "20",
+    "r": "8",
+    "path": [
+     "S1",
+     "S2"
+    ]
+   }
+  },
+  "foi": "f",
+  "ask": "delay",
+  "method": "SFA"
+ },
+ {
+  "id": "T4-17",
+  "tier": "T4",
+  "servers": {
+   "S1": {
+    "R": "80",
+    "T": "3/5",
+    "strict": false,
+    "fifo": true
+   }
+  },
+  "flows": {
+   "f1": {
+    "b": "12",
+    "r": "6",
+    "path": [
+     "S1"
+    ]
+   },
+   "f2": {
+    "b": "3",
+    "r": "1",
+    "path": [
+     "S1"
+    ]
+   },
+   "f3": {
+    "b": "6",
+    "r": "6",
+    "path": [
+     "S1"
+    ]
+   }
+  },
+  "foi": "f1",
+  "ask": "delay"
+ },
+ {
+  "id": "T4-18",
+  "tier": "T4",
+  "servers": {
+   "S1": {
+    "R": "50",
+    "T": "3/10",
+    "strict": false,
+    "fifo": true
+   }
+  },
+  "flows": {
+   "f1": {
+    "b": "12",
+    "r": "3",
+    "path": [
+     "S1"
+    ]
+   },
+   "f2": {
+    "b": "10",
+    "r": "6",
+    "path": [
+     "S1"
+    ]
+   },
+   "f3": {
+    "b": "8",
+    "r": "1",
+    "path": [
+     "S1"
+    ]
+   }
+  },
+  "foi": "f1",
+  "ask": "delay"
+ },
+ {
+  "id": "T4-19",
+  "tier": "T4",
+  "servers": {
+   "S1": {
+    "R": "40",
+    "T": "1/5",
+    "strict": true,
+    "fifo": true
+   }
+  },
+  "flows": {
+   "f1": {
+    "b": "4",
+    "r": "5",
+    "path": [
+     "S1"
+    ]
+   },
+   "f2": {
+    "b": "3",
+    "r": "4",
+    "path": [
+     "S1"
+    ]
+   },
+   "f3": {
+    "b": "2",
+    "r": "2",
+    "path": [
+     "S1"
+    ]
+   }
+  },
+  "foi": "f1",
+  "ask": "delay"
+ },
+ {
+  "id": "T4-20",
+  "tier": "T4",
+  "servers": {
+   "S1": {
+    "R": "25",
+    "T": "2/5",
+    "strict": true,
+    "fifo": true
+   }
+  },
+  "flows": {
+   "f1": {
+    "b": "5",
+    "r": "4",
+    "path": [
+     "S1"
+    ]
+   },
+   "f2": {
+    "b": "10",
+    "r": "8",
+    "path": [
+     "S1"
+    ]
+   },
+   "f3": {
+    "b": "12",
+    "r": "1",
+    "path": [
+     "S1"
+    ]
+   }
+  },
+  "foi": "f1",
+  "ask": "delay"
+ },
+ {
+  "id": "S3-09",
+  "tier": "T3a-sibling",
+  "servers": {
+   "S1": {
+    "R": "80",
+    "T": "4/5",
+    "strict": false,
+    "fifo": false
+   },
+   "S2": {
+    "R": "100",
+    "T": "1/5",
+    "strict": false,
+    "fifo": false
+   }
+  },
+  "flows": {
+   "f": {
+    "b": "20",
+    "r": "3",
+    "path": [
+     "S1",
+     "S2"
+    ]
+   },
+   "c1": {
+    "b": "3",
+    "r": "5",
+    "path": [
+     "S1"
+    ]
+   },
+   "c2": {
+    "b": "20",
+    "r": "6",
+    "path": [
+     "S2"
+    ]
+   }
+  },
+  "foi": "f",
+  "ask": "delay"
+ },
+ {
+  "id": "S3-10",
+  "tier": "T3a-sibling",
+  "servers": {
+   "S1": {
+    "R": "20",
+    "T": "1/2",
+    "strict": false,
+    "fifo": false
+   },
+   "S2": {
+    "R": "100",
+    "T": "1/10",
+    "strict": false,
+    "fifo": false
+   }
+  },
+  "flows": {
+   "f": {
+    "b": "5",
+    "r": "3",
+    "path": [
+     "S1",
+     "S2"
+    ]
+   },
+   "c1": {
+    "b": "20",
+    "r": "1",
+    "path": [
+     "S1"
+    ]
+   },
+   "c2": {
+    "b": "20",
+    "r": "2",
+    "path": [
+     "S2"
+    ]
+   }
+  },
+  "foi": "f",
+  "ask": "delay"
+ },
+ {
+  "id": "S4-21",
+  "tier": "T4-sibling",
+  "servers": {
+   "S1": {
+    "R": "80",
+    "T": "3/10",
+    "strict": false,
+    "fifo": false
+   }
+  },
+  "flows": {
+   "f1": {
+    "b": "10",
+    "r": "5",
+    "path": [
+     "S1"
+    ]
+   },
+   "f2": {
+    "b": "6",
+    "r": "2",
+    "path": [
+     "S1"
+    ]
+   },
+   "f3": {
+    "b": "10",
+    "r": "8",
+    "path": [
+     "S1"
+    ]
+   }
+  },
+  "foi": "f1",
+  "ask": "delay"
+ },
+ {
+  "id": "S2-22",
+  "tier": "T2-sibling",
+  "servers": {
+   "S1": {
+    "R": "80",
+    "T": "3/10",
+    "strict": false,
+    "fifo": false
+   },
+   "S2": {
+    "R": "50",
+    "T": "3/5",
+    "strict": false,
+    "fifo": false
+   }
+  },
+  "flows": {
+   "f": {
+    "b": "10",
+    "r": "60",
+    "path": [
+     "S1",
+     "S2"
+    ]
+   }
+  },
+  "foi": "f",
+  "ask": "delay"
+ }
+]
