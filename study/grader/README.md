@@ -76,8 +76,10 @@ There are two policy switches. The default is the strictest setting of both.
 
 Harder tests after the report showed what the checker still gets wrong. None of this is fixed yet.
 
-1. **It does not check explanations.** It ignores the text around a step, the cited inputs and the evidence
-   given for a condition.
+1. **It does not check explanations or formulas.** It ignores the text around a step, the cited inputs and the
+   evidence given for a condition. It compares results. So a wrong formula passes if its value happens to be
+   right. Example: after the right combined curve, a step that names the delay theorem and its condition and
+   says 1 + 20/10 + 20/5 = 7 ms is accepted, also with strict grading. (The right step is 3 + 20/5 = 7 ms.)
 2. **It accepts some wrong steps:** a changed unit (ms to s), a step that names neither its theorem nor its
    conditions, or a false extra step that cites a theorem outside the list.
 3. **Its tolerance (at most 0.1%) can hide a small error.** A certificate would need exact numbers, or
